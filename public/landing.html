@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CarSuggest helps buyers in India find, compare and cost out the right car: 200+ models, AI recommendations and a 5-year ownership calculator.">
+<title>CarSuggest: The Right Car for Indian Roads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/landing.css"></head>
+<body><canvas id="c" aria-hidden="true"></canvas>
+<nav><a class="logo" href="#top">Car<b>Suggest</b><span>India 2026</span></a><div class="nl"><a href="#brands">3D Showroom</a><a href="#fx">Buying Truths</a><a href="#how">How It Works</a><a href="#try">AI Finder</a><a href="#own">5-Yr Ownership</a><a href="#vs">Showdowns</a><a href="#faq">FAQ</a></div><div class="nv"><a class="btn g" href="/app">Sign in</a><a class="btn" href="/app">Launch AI App →</a></div></nav>
+<main id="top">
+<section id="hero"><div>
+<h1><span class="ln"><span style="--d:.25s">Find the right car</span></span><span class="ln"><span style="--d:.45s">for how you actually</span></span><span class="ln"><span style="--d:.65s">drive in India.</span></span></h1>
+<p class="sub">Cut through misleading brochure claims. CarSuggest evaluates 200+ Indian cars on real-world city mileage, true on-road state taxes, verified Bharat NCAP crash safety, and 5-year total cost of ownership.</p>
+<form class="qs" id="qs" role="search"><input id="qi" type="search" placeholder="Search by model, need, or budget (e.g. Creta, 7-seater, EV under 15L)" aria-label="Search cars"><button class="btn" type="submit">Search</button></form>
+<div class="pop" id="pop"><button class="chip" type="button" data-q="Automatic SUV under 15 Lakh">🚙 Automatic SUV under ₹15 Lakh</button><button class="chip" type="button" data-q="Family 7-Seater with 6 Airbags">🛡️ 7-Seater with 6 Airbags</button><button class="chip" type="button" data-q="Best City Mileage Hatchback">⛽ Best City Mileage 25+ km/l</button><button class="chip" type="button" data-q="EV with 400km Real Range">⚡ EV with 400km+ Real Range</button></div>
+<div class="row rv" style="--d:1.45s"><a class="btn" href="/app">Start AI Car Finder →</a><a class="btn g" href="/app">Explore 200+ Models</a><a class="btn g" href="#own">5-Year TCO Calculator</a></div>
+<div class="pop rv" id="seg" style="--d:1.55s" role="group" aria-label="See a segment in 3D"><button class="chip" type="button" data-i="3">Hatchback (Swift/Polo)</button><button class="chip" type="button" data-i="1">Compact SUV (Creta)</button><button class="chip on" type="button" data-i="0">Full-size SUV (Fortuner)</button><button class="chip" type="button" data-i="4">Urban CUV (Safari)</button></div>
+<div class="cue rv" style="--d:1.5s"><i></i>Scroll to drive through website</div>
+</div></section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<div class="stats">
+<div><div class="st-tag"><i></i>Verified Database</div><b>200<span>+</span></b><span class="st-desc">Indian models mapped with live ex-showroom & state on-road price breakdowns</span></div>
+<div><div class="st-tag"><i></i>Crash Integrity</div><b>5<span>-Star</span></b><span class="st-desc">Bharat NCAP & Global NCAP adult and child safety ratings audited</span></div>
+<div><div class="st-tag"><i></i>Budget Coverage</div><b>₹5L<span>–50L+</span></b><span class="st-desc">From first-time city hatchbacks to executive luxury 7-seaters</span></div>
+<div><div class="st-tag"><i></i>True Ownership</div><b>5<span>-Year</span></b><span class="st-desc">Real TCO studio: depreciation curves, service schedule & fuel expenses</span></div>
+</div>
+<section id="brands"><div class="rv"><span class="badge" style="margin-bottom:12px">Interactive 3D Showroom</span><h2>Pick your favourite brand.</h2><p class="lead" style="margin-inline:auto">Tap any brand below to watch their flagship model drive live in the background. The 3D car switches instantly — scroll up to see it roam the hero canvas in real-time.</p></div><div class="bg5 rv"><button class="bb" type="button" data-b="toyota" aria-label="Toyota, open Fortuner 3D model"><svg viewBox="0 0 100 100" role="img" aria-label="Toyota logo"><g fill="none" stroke="#eb0a1e" stroke-width="5"><ellipse cx="50" cy="50" rx="46" ry="30"/><ellipse cx="50" cy="39" rx="27" ry="14"/><ellipse cx="50" cy="52" rx="12" ry="23"/></g></svg><span>Toyota</span><small>Fortuner & Hycross</small></button><button class="bb" type="button" data-b="suzuki" aria-label="Suzuki, open Swift 3D model"><svg viewBox="0 0 100 100" role="img" aria-label="Suzuki logo"><path d="M80 24L22 32L78 64L20 78" fill="none" stroke="#e30613" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="12"/></svg><span>Suzuki</span><small>Swift & Grand Vitara</small></button><button class="bb" type="button" data-b="honda" aria-label="Honda, open City 3D model"><svg viewBox="0 0 100 100" role="img" aria-label="Honda logo"><path d="M20 22H42V38H58V22H80L74 78H58V54H42V78H26Z" fill="#cc0000"/></svg><span>Honda</span><small>City & Elevate</small></button><button class="bb" type="button" data-b="vw" aria-label="Volkswagen, open Polo 3D model"><svg viewBox="0 0 100 100" role="img" aria-label="Volkswagen logo"><circle cx="50" cy="50" r="45" fill="none" stroke="#001e50" stroke-width="6"/><g fill="none" stroke="#001e50" stroke-width="7" stroke-linejoin="miter"><path d="M27 18L50 62L73 18"/><path d="M16 40L34 82L50 54L66 82L84 40"/></g></svg><span>Volkswagen</span><small>Virtus & Taigun</small></button><button class="bb" type="button" data-b="tata" aria-label="Tata, open Safari 3D model"><svg viewBox="0 0 100 100" role="img" aria-label="Tata logo"><circle cx="50" cy="50" r="45" fill="none" stroke="#1f3f95" stroke-width="6"/><path d="M24 36Q50 22 76 36" fill="none" stroke="#1f3f95" stroke-width="9" stroke-linecap="round"/><path d="M50 30V76" stroke="#1f3f95" stroke-width="11"/></svg><span>Tata</span><small>Safari & Nexon</small></button></div></section>
+<section id="fx"><div class="fx"><div class="rv"><span class="badge">Authoritative Buying Intelligence</span><h2>Everything Indian car buyers argue about, settled with data.</h2><p class="lead">From confusing state road taxes to unrealistic ARAI claims and speed-breaker clearance, we replace speculation with verified real-world metrics.</p></div>
+<div class="fx-grid" id="fx-cards"></div>
+</div></section>
+<section id="how"><div class="how"><div class="rv"><span class="badge">Streamlined Decision Engine</span><h2>From budget to ideal car shortlist in four steps.</h2><p class="lead">No pushy sales pitches. Just objective evaluation of your budget, commute pattern, family space, and safety expectations.</p></div>
+<ol class="steps" id="steps"></ol>
+<div class="row rv" style="margin-top:2em"><a class="btn" href="/app">Start AI Finder Wizard →</a><a class="btn g" href="/app">Explore All 200+ Cars</a></div>
+</div></section>
+<section id="try"><div class="try"><div class="panel rv" role="group" aria-label="Interactive Car Finder">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<h2>Live Car Finder</h2>
+<span class="badge green" id="match-count">16 Matching Cars</span>
+</div>
+<p style="color:var(--mut);font-size:.9rem;margin:.4em 0 1.2em">Adjust the filters below to preview matching cars instantly. Every car is scored for Indian driving reality.</p>
+<div class="big"><span id="ex">15</span> <small>₹ Lakhs Ex-Showroom budget (₹5 L to ₹50 L+)</small></div>
+<input id="rg" type="range" min="5" max="50" step="1" value="15" aria-label="Budget in ₹ Lakhs">
+<span class="lb">Fuel Type</span><div class="chips" data-g="f"><button class="chip on" data-v="P">Petrol</button><button class="chip" data-v="D">Diesel</button><button class="chip" data-v="H">Strong Hybrid</button><button class="chip" data-v="E">Electric (EV)</button><button class="chip" data-v="C">CNG</button></div>
+<span class="lb">Transmission</span><div class="chips" data-g="t"><button class="chip on" data-v="M">Manual</button><button class="chip" data-v="A">Automatic (AT / CVT / DCT)</button></div>
+<span class="lb">Seating Capacity</span><div class="chips" data-g="s"><button class="chip on" data-v="5">5-Seater</button><button class="chip" data-v="7">6 / 7-Seater Family</button></div>
+<span class="lb">Primary Driving Usage</span><div class="chips" data-g="u"><button class="chip on" data-v="c">City Commute & Traffic</button><button class="chip" data-v="h">Highway Trips (100 km/h)</button><button class="chip" data-v="r">Rough / Broken Monsoon Roads</button></div>
+<span class="lb" style="margin-top:1.4em">Shortlisted Recommendations</span>
+<div class="shortlist-box" id="sl" aria-live="polite"></div>
+<div class="row" style="margin-top:1.4em"><a class="btn" href="/app" style="width:100%;text-align:center">Open Full AI Recommendation Studio in App →</a></div>
+</div></div></section>
+<section id="own"><div class="own"><div class="rv"><span class="badge amber">True Cost Transparency</span><h2>Know the real 5-year cost before you sign.</h2>
+<p class="lead">The showroom sticker price is only the beginning. Between state road taxes, scheduled service intervals, fuel consumption, and resale depreciation, a cheaper car often costs significantly more over 5 years.</p></div>
+
+<div class="tco-card rv">
+<div class="tco-head">
+<div><h3 style="margin:0;font:700 1.15rem 'Unbounded',sans-serif">5-Year TCO Comparison</h3><small style="color:var(--mut)">Based on ₹15L Mid-SUV Segment</small></div>
+<div class="tco-toggles"><button class="tco-btn on" id="tb-10" type="button">10,000 km/yr</button><button class="tco-btn" id="tb-20" type="button">20,000 km/yr</button></div>
+</div>
+
+<div class="tco-table" id="tco-content"></div>
+
+<div class="tco-callout" id="tco-callout">
+<i>💡</i>
+<div><b>Strong Hybrid & EV Advantage:</b> At 20,000 km/year, an EV or Strong Hybrid saves over ₹3,80,000 in fuel and periodic service over 5 years.</div>
+</div>
+
+<div class="row" style="margin-top:1.6em"><a class="btn" href="/app">Customize with Your Exact Monthly KM in App →</a></div>
+</div>
+
+<div class="rows" id="cost" style="margin-top:2em"></div>
+</div></section>
+<section id="vs" class="vs-sec"><div class="rv"><span class="badge">Head-to-Head Showdowns</span><h2>Iconic Indian car buyer dilemmas, settled.</h2><p class="lead">We pit segment arch-rivals against each other across structural crash safety, real-world mileage, boot space in actual bags, and 5-year resale retention.</p></div>
+<div class="vs-grid" id="vs-cards"></div>
+</section>
+<section id="faq"><div><div class="rv"><span class="badge">Frequently Asked Questions</span><h2>Clear answers to the toughest buyer questions.</h2><p class="lead">Unbiased advice drawn from verified Indian automotive data, road tests, and owner ownership records.</p></div>
+<div class="faq rv" id="faq-list"></div>
+</div></section>
+<section class="cta" id="go"><div class="rv">
+<span class="badge" style="margin-bottom:14px">Your Smart Car Buying Journey</span>
+<h2 style="font-size:clamp(2rem,5.2vw,4.2rem)">Stop guessing. Buy your next car with complete confidence.</h2>
+<p class="sub" style="margin-inline:auto;margin-top:.8em">Join thousands of Indian car buyers who used CarSuggest to evaluate real on-road pricing, crash test ratings, and 5-year cost of ownership.</p>
+<div class="row" style="--d:.4s;margin-top:2em"><a class="btn" href="/app">Launch Free AI Finder →</a><a class="btn g" href="/app">Side-by-Side Compare</a><a class="btn g" href="/app">Browse 200+ Cars</a></div>
+</div></section>
+</main>
+<footer><div class="ft"><div><a class="logo" href="#top">Car<b>Suggest</b><span>India 2026</span></a><p>Independent automotive intelligence engineered for Indian road realities, state taxes, and family requirements.</p></div><div><h4>Explore Tools</h4><a href="/app">AI Car Finder Wizard</a><a href="/app">State-Wise On-Road Calculator</a><a href="/app">5-Year TCO Ownership Studio</a><a href="/app">Bharat NCAP Safety Index</a></div><div><h4>Browse Segments</h4><a href="/app">Top Micro & Compact SUVs</a><a href="/app">Best City Mileage Hybrids</a><a href="/app">Long-Range Electric EVs</a><a href="/app">Family 7-Seater Cruisers</a></div><div><h4>Resources & Company</h4><a href="#faq">Buyer FAQ</a><a href="#brands">3D Showroom Models</a><a href="/app">About DriveAI Consultant</a><a href="/app">Privacy & Disclaimers</a></div></div><div class="fb"><div>© 2026 CarSuggest / DriveAI. All vehicle specifications, pricing, ARAI figures and crash ratings are indicative Indian market data.</div><div>Built for Indian Car Buyers 🇮🇳</div></div></footer>
+<div class="cs" id="cs" role="group" aria-label="Switch brand"><button class="chip on" type="button" data-i="0" data-b="toyota" style="order:1">Toyota</button><button class="chip" type="button" data-i="1" hidden>Hyundai Creta</button><button class="chip" type="button" data-i="2" data-b="vw" style="order:4">Volkswagen</button><button class="chip" type="button" data-i="3" data-b="suzuki" style="order:2">Suzuki</button><button class="chip" type="button" data-i="4" data-b="tata" style="order:5">Tata</button><button class="chip" type="button" data-i="5" data-b="honda" style="order:3">Honda</button></div>
+<div id="vw" hidden><div class="vh"><span id="vl"></span><div><h2 id="vn"></h2><p class="sub" id="vs"></p></div></div><div><p class="sub" id="vm">Loading 3D model…</p><p class="sub">Drag to rotate. Tap the car to change its colour.</p><button class="btn g" id="vb" type="button">All brands</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="/landing.js" defer></script>
+</body></html>
