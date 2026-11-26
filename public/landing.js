@@ -448,6 +448,18 @@ const arch=put(new THREE.CircleGeometry(.48,32,0,Math.PI),archM,q[0],.45,side*1.
 const shC=document.createElement('canvas');shC.width=shC.height=128;const shG=shC.getContext('2d'),shR=shG.createRadialGradient(64,64,4,64,64,64);shR.addColorStop(0,'rgba(0,0,0,.55)');shR.addColorStop(1,'rgba(0,0,0,0)');shG.fillStyle=shR;shG.fillRect(0,0,128,128);
 const shadow=put(new THREE.PlaneGeometry(6,3.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shC),transparent:true,depthWrite:false}),0,.015,0);shadow.rotation.x=-Math.PI/2;
 let hazard=null,fort=null,crt=null,plo=null,swt=null,safari=null,sel=0,want=0,loading=false,fw=[],cw=[],pw=[],tw=[],swPaintMats=[],hazP=null,hazS=null;
+const loadingMap={};
+function setLoaderPill(msg){
+  let el=document.getElementById('model-loader-pill');
+  if(!msg){if(el)el.remove();return;}
+  if(!el){
+    el=document.createElement('div');
+    el.id='model-loader-pill';
+    el.style.cssText='position:fixed;top:76px;left:5vw;z-index:98;padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--acc);color:var(--fg);font:600 .85rem "Hanken Grotesk",sans-serif;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px -6px var(--acc-glow);pointer-events:none;';
+    document.body.appendChild(el);
+  }
+  el.textContent=msg;
+}
 if(THREE.GLTFLoader){try{
 const proc=car.children.filter(o=>o!==shadow&&!o.userData.keep);
 
@@ -456,7 +468,7 @@ const amber=new THREE.MeshStandardMaterial({color:0x6b3a00,emissive:0xff9a00,emi
 const MT={carpaint:body,black:std(0x101114,.2,.5),chrome:chrome,chrome_only:chrome,o:chrome,rim:std(0xc2c7d0,.9,.28,1.2),tire:std(0x121216,0,.92),'Material #18':std(0x2a2c31,.7,.5),grey:std(0x9aa0a8,.6,.4),windows_glass:glassM,r_glass:glassM,'Material #8':lens,r_tailight:lamp(0xd0121f,1),ind_tailighjt:amber,indicator_signal:amber,indicator_arrow:amber,'Material #164':plastic};
 body.side=glassM.side=THREE.DoubleSide;
 loadGLB('/models/fortuner.glb',g=>{g.scene.traverse(o=>{if(o.isMesh)o.material=MT[o.material.name]||plastic});
-proc.forEach(o=>o.visible=false);wheels.length=0;g.scene.traverse(o=>{if(/^wheel/.test(o.name))wheels.push(o)});fw=wheels.slice();car.add(fort=g.scene);
+proc.forEach(o=>o.visible=false);const fwheels=[];g.scene.traverse(o=>{if(/^wheel/.test(o.name))fwheels.push(o)});fw=fwheels.slice();fort=g.scene;fort.visible=(want===0);car.add(fort);if(want===0){wheels.length=0;wheels.push(...fw);sel=0;}
 const gt=document.createElement('canvas');gt.width=gt.height=64;const gc=gt.getContext('2d'),gg=gc.createRadialGradient(32,32,0,32,32,32);
 gg.addColorStop(0,'rgba(255,230,160,1)');gg.addColorStop(.25,'rgba(255,170,20,.8)');gg.addColorStop(1,'rgba(255,140,0,0)');gc.fillStyle=gg;gc.fillRect(0,0,64,64);
 const gm=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gt),transparent:true,depthWrite:false,blending:BL,opacity:0});
@@ -475,11 +487,11 @@ const gm=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gt),transparent:t
 [[1.84,.54,.65,.34],[1.84,.54,-.65,.34],[-1.9,1.03,.63,.34],[-1.9,1.03,-.63,.34],[.66,1.07,.86,.22],[.66,1.07,-.86,.22]].forEach(q=>{const sp=new THREE.Sprite(gm);sp.position.set(q[0],q[1],q[2]);sp.scale.set(q[3],q[3],1);car.add(sp)});
 const hf=new THREE.PointLight(0xffa000,0,4),hr=new THREE.PointLight(0xffa000,0,4);hf.position.set(2.05,.55,0);hr.position.set(-2.05,1,0);car.add(hf,hr);
 hazC={m:amberC,gm,l:[hf,hr],k:[.4,.45,.35]}}   /* k scales lamp glow, halo and point light: a calmer flash than the Fortuner's */
-function loadCreta(){if(loading||!THREE.GLTFLoader)return;loading=true;
+function loadCreta(){if(loadingMap.creta||!THREE.GLTFLoader)return;loadingMap.creta=true;setLoaderPill('Loading Hyundai Creta 3D…');
 
 loadGLB('/models/creta.glb',g=>{const amberC=new THREE.MeshStandardMaterial({color:0x6b3a00,emissive:0xff9a00,emissiveIntensity:0,roughness:.35,metalness:0});
 g.scene.traverse(o=>{if(o.isMesh){const n=o.material.name;if(n==='BODYY')o.material=body;else if(n==='glass')o.material=glassM;else if(n==='indicator')o.material=amberC}});
-cw=[];g.scene.traverse(o=>{if(/^wheel/.test(o.name))cw.push(o)});crt=g.scene;crt.visible=false;car.add(crt);makeCretaHazard(amberC);loading=false;setCar(want)},e=>{loading=false;console.warn('Creta model failed',e)})}
+cw=[];g.scene.traverse(o=>{if(/^wheel/.test(o.name))cw.push(o)});crt=g.scene;crt.visible=false;car.add(crt);makeCretaHazard(amberC);loadingMap.creta=false;setCar(want)},e=>{loadingMap.creta=false;setLoaderPill(null);console.warn('Creta model failed',e)})}
 /* Volkswagen Polo GTI: parsed on first pick, like the Creta. Same wheels-roll, click-to-repaint and hazard behaviour. Its glow sprites and lights sit on the Polo's own
    indicators: the LED strips under the headlights, the lower bars of the tail lamps and the mirror caps. */
 function makePoloHazard(amberP){
@@ -489,12 +501,12 @@ const gm=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gt),transparent:t
 [[1.64,.6,.62,.3],[1.64,.6,-.62,.3],[-1.68,.765,.61,.3],[-1.68,.765,-.61,.3],[.46,.93,.87,.2],[.46,.93,-.87,.2]].forEach(q=>{const sp=new THREE.Sprite(gm);sp.position.set(q[0],q[1],q[2]);sp.scale.set(q[3],q[3],1);car.add(sp)});
 const hf=new THREE.PointLight(0xffa000,0,4),hr=new THREE.PointLight(0xffa000,0,4);hf.position.set(1.95,.6,0);hr.position.set(-1.95,.8,0);car.add(hf,hr);
 hazP={m:amberP,gm,l:[hf,hr],k:[.4,.45,.35]}}
-function loadPolo(){if(loading||!THREE.GLTFLoader)return;loading=true;
+function loadPolo(){if(loadingMap.polo||!THREE.GLTFLoader)return;loadingMap.polo=true;setLoaderPill('Loading Volkswagen Polo 3D…');
 
 loadGLB('/models/polo.glb',g=>{const amberP=new THREE.MeshStandardMaterial({color:0x6b3a00,emissive:0xff9a00,emissiveIntensity:0,roughness:.35,metalness:0});
 g.scene.traverse(o=>{if(o.isMesh){const n=o.material.name;if(n==='BODYY')o.material=body;else if(n==='glass')o.material=glassM;else if(n==='indicator')o.material=amberP}});
-pw=[];g.scene.traverse(o=>{if(/^wheel/.test(o.name))pw.push(o)});plo=g.scene;plo.visible=false;car.add(plo);makePoloHazard(amberP);loading=false;setCar(want)},e=>{loading=false;console.warn('Polo model failed',e)})}
-function loadSwift(){if(loading||!THREE.GLTFLoader)return;loading=true;
+pw=[];g.scene.traverse(o=>{if(/^wheel/.test(o.name))pw.push(o)});plo=g.scene;plo.visible=false;car.add(plo);makePoloHazard(amberP);loadingMap.polo=false;setCar(want)},e=>{loadingMap.polo=false;setLoaderPill(null);console.warn('Polo model failed',e)})}
+function loadSwift(){if(loadingMap.swift||!THREE.GLTFLoader)return;loadingMap.swift=true;setLoaderPill('Loading Maruti Suzuki Swift 3D…');
 
 loadGLB('/models/swift.glb',g=>{const bounds=new THREE.Box3().setFromObject(g.scene),center=bounds.getCenter(new THREE.Vector3()),floor=bounds.min.y;
 g.scene.position.set(-center.x,-floor,-center.z);swt=new THREE.Group();swt.scale.setScalar(.01);swt.rotation.y=Math.PI/2;swt.add(g.scene);swt.visible=false;car.add(swt);
@@ -503,14 +515,14 @@ const amberS=new THREE.MeshStandardMaterial({color:0x6b3a00,emissive:0xff9a00,em
 const gt=document.createElement('canvas');gt.width=gt.height=64;const gc=gt.getContext('2d'),gg=gc.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,230,160,1)');gg.addColorStop(.25,'rgba(255,170,20,.8)');gg.addColorStop(1,'rgba(255,140,0,0)');gc.fillStyle=gg;gc.fillRect(0,0,64,64);
 const gm=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gt),transparent:true,depthWrite:false,blending:BL,opacity:0});
 [[1.72,.56,.62,.32],[1.72,.56,-.62,.32],[-1.72,.72,.62,.32],[-1.72,.72,-.62,.32],[.48,1.05,.88,.2],[.48,1.05,-.88,.2]].forEach(q=>{const sp=new THREE.Sprite(gm);sp.position.set(q[0],q[1],q[2]);sp.scale.set(q[3],q[3],1);car.add(sp)});
-const hf=new THREE.PointLight(0xffa000,0,4),hr=new THREE.PointLight(0xffa000,0,4);hf.position.set(1.9,.55,0);hr.position.set(-1.9,.75,0);car.add(hf,hr);hazS={m:amberS,gm,l:[hf,hr],k:[.5,.5,.4]};loading=false;setCar(want)},e=>{loading=false;console.warn('Swift model failed',e)})}
+const hf=new THREE.PointLight(0xffa000,0,4),hr=new THREE.PointLight(0xffa000,0,4);hf.position.set(1.9,.55,0);hr.position.set(-1.9,.75,0);car.add(hf,hr);hazS={m:amberS,gm,l:[hf,hr],k:[.5,.5,.4]};loadingMap.swift=false;setCar(want)},e=>{loadingMap.swift=false;setLoaderPill(null);console.warn('Swift model failed',e)})}
 const SAFARI_PAINT={black:0x090b0f,gold:0xb28636,white:0xe9e7e1};
 const SAFARI_FINISH={black:{metalness:.14,roughness:.31},gold:{metalness:.43,roughness:.29},white:{metalness:.1,roughness:.34}};
 let safariPaintKind='black',safariPaintMats=[];
 function setSafariPaint(kind){safariPaintKind=Object.prototype.hasOwnProperty.call(SAFARI_PAINT,kind)?kind:'black';const spec=SAFARI_FINISH[safariPaintKind];safariPaintMats.forEach(m=>{m.color.setHex(SAFARI_PAINT[safariPaintKind]);m.metalness=spec.metalness;m.roughness=spec.roughness;m.envMapIntensity=1.05});}
-function loadSafari(){if(loading||!THREE.GLTFLoader)return;loading=true;loadGLB('/models/safari.glb',g=>{const bounds=new THREE.Box3().setFromObject(g.scene),center=bounds.getCenter(new THREE.Vector3()),floor=bounds.min.y;g.scene.position.set(-center.x,-floor,-center.z);safariPaintMats=[];g.scene.traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.name==='primary'){safariPaintMats.push(m)}if(/front.*light|headlight|headlamp/i.test(m.name)){m.map=null;m.color.setHex(0xfff3dc);m.emissive.setHex(0xffdda6);m.emissiveIntensity=.9;m.needsUpdate=true}if(/rear.*light|tailight|taillight/i.test(m.name)){m.color.setHex(0xff3025);m.emissive.setHex(0xff241a);m.emissiveIntensity=.42}})}});const lightGlassNames=['headlight_glass','lights_1','safari_bo_lights_glass'];lightGlassNames.forEach(n=>{const q=g.scene.getObjectByName(n);if(q&&q.isMesh){q.material=Array.isArray(q.material)?q.material.map(m=>m.clone()):q.material.clone();const arr=Array.isArray(q.material)?q.material:[q.material];arr.forEach(m=>{m.map=null;m.color.setHex(0xffffff);m.transparent=true;m.opacity=.22;m.depthWrite=false;m.metalness=0;m.roughness=.2;m.needsUpdate=true})}});setSafariPaint(safariPaintKind);safari=new THREE.Group();safari.scale.setScalar(.0088);safari.rotation.y=-Math.PI/2;safari.add(g.scene);
+function loadSafari(){if(loadingMap.safari||!THREE.GLTFLoader)return;loadingMap.safari=true;setLoaderPill('Loading Tata Safari 3D…');loadGLB('/models/safari.glb',g=>{const bounds=new THREE.Box3().setFromObject(g.scene),center=bounds.getCenter(new THREE.Vector3()),floor=bounds.min.y,sz=bounds.getSize(new THREE.Vector3()),maxDim=Math.max(sz.x,sz.y,sz.z)||1;g.scene.position.set(-center.x,-floor,-center.z);safariPaintMats=[];g.scene.traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.name==='primary'){safariPaintMats.push(m)}if(/front.*light|headlight|headlamp/i.test(m.name)){m.map=null;m.color.setHex(0xfff3dc);m.emissive.setHex(0xffdda6);m.emissiveIntensity=.9;m.needsUpdate=true}if(/rear.*light|tailight|taillight/i.test(m.name)){m.color.setHex(0xff3025);m.emissive.setHex(0xff241a);m.emissiveIntensity=.42}})}});const lightGlassNames=['headlight_glass','lights_1','safari_bo_lights_glass'];lightGlassNames.forEach(n=>{const q=g.scene.getObjectByName(n);if(q&&q.isMesh){q.material=Array.isArray(q.material)?q.material.map(m=>m.clone()):q.material.clone();const arr=Array.isArray(q.material)?q.material:[q.material];arr.forEach(m=>{m.map=null;m.color.setHex(0xffffff);m.transparent=true;m.opacity=.22;m.depthWrite=false;m.metalness=0;m.roughness=.2;m.needsUpdate=true})}});setSafariPaint(safariPaintKind);safari=new THREE.Group();safari.scale.setScalar(4.65/maxDim);safari.rotation.y=-Math.PI/2;safari.add(g.scene);
 
-safari.visible=false;car.add(safari);tw=[];g.scene.traverse(o=>{if(/^wheel_(?:fr|fl|rr|rl)$/i.test(o.name))tw.push(o)});loading=false;setCar(want)},e=>{loading=false;console.warn('Safari model failed',e)})}const hon=new THREE.Group(),hw=[];hon.visible=false;car.add(hon);
+safari.visible=false;car.add(safari);tw=[];g.scene.traverse(o=>{if(/^wheel_(?:fr|fl|rr|rl)$/i.test(o.name))tw.push(o)});loadingMap.safari=false;setCar(want)},e=>{loadingMap.safari=false;setLoaderPill(null);console.warn('Safari model failed',e)})}const hon=new THREE.Group(),hw=[];hon.visible=false;car.add(hon);
 const hp=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);hon.add(o);return o};
 hp(ex(p=>{p.moveTo(-2.1,.36);p.lineTo(2.05,.36);p.quadraticCurveTo(2.22,.38,2.22,.55);p.lineTo(2.2,.74);p.quadraticCurveTo(2.15,.88,1.9,.9);p.lineTo(1.1,.96);p.lineTo(-1.55,.98);p.lineTo(-2,.96);p.quadraticCurveTo(-2.24,.92,-2.24,.7);p.lineTo(-2.22,.5);p.quadraticCurveTo(-2.2,.36,-2.1,.36)},1.72,.08,.14),body);
 hp(ex(p=>{p.moveTo(1.12,1);p.lineTo(.5,1.45);p.quadraticCurveTo(.4,1.5,.2,1.5);p.lineTo(-.55,1.5);p.quadraticCurveTo(-.8,1.48,-1,1.34);p.lineTo(-1.5,1)},1.42,.03,.04),glassM);
@@ -531,7 +543,7 @@ addEventListener('pointermove',e=>{if(vdrag){vyaw+=(e.clientX-lx)*.012;vmv+=Math
 addEventListener('pointerup',()=>{if(vdrag&&vmv>4)addEventListener('click',e=>e.stopImmediatePropagation(),{capture:true,once:true});vdrag=false});
 const seg=$('#seg');seg.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;seg.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));setCar(+b.dataset.i)};
 function setCar(i){want=i;sw.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
-if(i===1&&!crt)return loadCreta();if(i===2&&!plo)return loadPolo();if(i===3&&!swt)return loadSwift();if(i===4&&!safari)return loadSafari();sel=i;if(fort)fort.visible=i===0;if(crt)crt.visible=i===1;if(plo)plo.visible=i===2;if(swt)swt.visible=i===3;if(safari)safari.visible=i===4;if(hon)hon.visible=i===5;wheels.length=0;wheels.push(...(i===0?fw:i===1?cw:i===2?pw:i===4?tw:i===5?hw:[]))}
+if(i===1&&!crt)return loadCreta();if(i===2&&!plo)return loadPolo();if(i===3&&!swt)return loadSwift();if(i===4&&!safari)return loadSafari();setLoaderPill(null);sel=i;if(fort)fort.visible=i===0;if(crt)crt.visible=i===1;if(plo)plo.visible=i===2;if(swt)swt.visible=i===3;if(safari)safari.visible=i===4;if(hon)hon.visible=i===5;wheels.length=0;wheels.push(...(i===0?fw:i===1?cw:i===2?pw:i===4?tw:i===5?hw:[]))}
 sw.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.b?showBrand(b.dataset.b):setCar(+b.dataset.i)};
 const flC=document.createElement('canvas');flC.width=flC.height=256;const flX=flC.getContext('2d'),flG=flX.createRadialGradient(128,128,0,128,128,128);
 flG.addColorStop(0,dk?'rgba(120,145,190,.30)':'rgba(255,255,255,.9)');flG.addColorStop(.55,dk?'rgba(120,145,190,.10)':'rgba(255,255,255,.35)');flG.addColorStop(1,'rgba(255,255,255,0)');flX.fillStyle=flG;flX.fillRect(0,0,256,256);
