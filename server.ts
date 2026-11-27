@@ -759,7 +759,16 @@ Would you like to compare specific variants or calculate monthly loan EMIs?`,
     }
   });
 
-  // Vite middleware setup
+  // ═══════════════════════════════════════════════════════════════
+  //  LANDING PAGE: serve public/landing.html at "/"
+  // ═══════════════════════════════════════════════════════════════
+  const publicDir = path.join(process.cwd(), 'public');
+
+  app.get('/', (_req, res) => {
+    res.sendFile(path.join(publicDir, 'landing.html'));
+  });
+
+  // Vite middleware setup (React SPA loads at /app and all other paths)
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
