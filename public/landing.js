@@ -389,8 +389,12 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{
     x.target.classList.add('in');
     io.unobserve(x.target);
   }
-}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}),{threshold:.02,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.rv').forEach(e=>{
+  const r=e.getBoundingClientRect();
+  if(r.top<innerHeight)e.classList.add('in');
+  else io.observe(e);
+});
 
 let tmx=0,tmy=0,mx=0,my=0,boost=0;
 addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1});
@@ -508,8 +512,8 @@ g.scene.traverse(o=>{if(o.isMesh){const n=o.material.name;if(n==='BODYY')o.mater
 pw=[];g.scene.traverse(o=>{if(/^wheel/.test(o.name))pw.push(o)});plo=g.scene;plo.visible=false;car.add(plo);makePoloHazard(amberP);loadingMap.polo=false;setCar(want)},e=>{loadingMap.polo=false;setLoaderPill(null);console.warn('Polo model failed',e)})}
 function loadSwift(){if(loadingMap.swift||!THREE.GLTFLoader)return;loadingMap.swift=true;setLoaderPill('Loading Maruti Suzuki Swift 3D…');
 
-loadGLB('/models/swift.glb',g=>{const bounds=new THREE.Box3().setFromObject(g.scene),center=bounds.getCenter(new THREE.Vector3()),floor=bounds.min.y;
-g.scene.position.set(-center.x,-floor,-center.z);swt=new THREE.Group();swt.scale.setScalar(.01);swt.rotation.y=Math.PI/2;swt.add(g.scene);swt.visible=false;car.add(swt);
+loadGLB('/models/swift.glb',g=>{const bounds=new THREE.Box3().setFromObject(g.scene),center=bounds.getCenter(new THREE.Vector3()),floor=bounds.min.y,sz=bounds.getSize(new THREE.Vector3()),maxDim=Math.max(sz.x,sz.y,sz.z)||1;
+g.scene.position.set(-center.x,-floor,-center.z);swt=new THREE.Group();swt.scale.setScalar(3.84/maxDim);swt.rotation.y=Math.PI/2;swt.add(g.scene);swt.visible=false;car.add(swt);
 swPaintMats=[];g.scene.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{if(/carpaint/i.test(m.name||'')){m.emissive.setRGB(0,0,0);swPaintMats.push(m)}if(m.name==='Plast_Parts'||m.name==='Black_Plst_Parts'){m.emissive.setRGB(0,0,0);m.color.setHex(m.name==='Plast_Parts'?0x171a1f:0x101216);m.roughness=.62}if(m.emissive&&m.emissive.b>m.emissive.r*1.25&&m.emissive.b>m.emissive.g*1.15)m.emissive.setRGB(0,0,0);if(m.name==='Light_Black_Plst_AO'){m.color.setHex(0x101216)}if(m.name==='HeadLight'){m.color.setHex(0xfff5dc);m.emissive.setHex(0xffdfa0);m.emissiveIntensity=1.1}})}});swPaintMats.forEach(m=>m.color.copy(SWRED));
 const amberS=new THREE.MeshStandardMaterial({color:0x6b3a00,emissive:0xff9a00,emissiveIntensity:0,roughness:.35,metalness:0});
 const gt=document.createElement('canvas');gt.width=gt.height=64;const gc=gt.getContext('2d'),gg=gc.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,230,160,1)');gg.addColorStop(.25,'rgba(255,170,20,.8)');gg.addColorStop(1,'rgba(255,140,0,0)');gc.fillStyle=gg;gc.fillRect(0,0,64,64);
@@ -536,15 +540,18 @@ let VIEW=false,vyaw=-.6,vdrag=false,lx=0,vmv=0;const vw=$('#vw');
 function showBrand(k){const b=BR[k];setCar(b[0]);$('#vn').textContent=b[1];$('#vs').textContent=b[2];$('#vl').innerHTML=document.querySelector('.bb[data-b="'+k+'"] svg').outerHTML;const m=$('#vm');m.hidden=false;const t=setInterval(()=>{if(sel===b[0]||!VIEW){m.hidden=true;clearInterval(t)}},150)}
 function openBrand(k){VIEW=true;vyaw=-.6;document.body.classList.add('vwing');vw.hidden=false;showBrand(k);$('#vb').focus()}
 function closeBrand(){VIEW=false;document.body.classList.remove('vwing');vw.hidden=true}
-function switchBg(k){const b=BR[k];setCar(b[0]);document.querySelectorAll('.bb').forEach(x=>x.classList.remove('active'));const btn=document.querySelector('.bb[data-b="'+k+'"]');if(btn)btn.classList.add('active');document.querySelectorAll('#cs .chip[data-b]').forEach(c=>{c.classList.toggle('on',c.dataset.b===k);});window.scrollTo({top:0,behavior:'smooth'});}document.querySelectorAll('.bb').forEach(b=>b.onclick=()=>switchBg(b.dataset.b));$('#vb').onclick=closeBrand;
+function switchBg(k){const b=BR[k];setCar(b[0]);window.scrollTo({top:0,behavior:'smooth'});}document.querySelectorAll('.bb').forEach(b=>b.onclick=()=>switchBg(b.dataset.b));$('#vb').onclick=closeBrand;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&VIEW)closeBrand()});
 vw.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;vdrag=true;vmv=0;lx=e.clientX});
 addEventListener('pointermove',e=>{if(vdrag){vyaw+=(e.clientX-lx)*.012;vmv+=Math.abs(e.clientX-lx);lx=e.clientX}});
 addEventListener('pointerup',()=>{if(vdrag&&vmv>4)addEventListener('click',e=>e.stopImmediatePropagation(),{capture:true,once:true});vdrag=false});
-const seg=$('#seg');seg.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;seg.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));setCar(+b.dataset.i)};
+const seg=$('#seg');seg.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;setCar(+b.dataset.i)};
+const IDX_TO_BRAND={0:'toyota',2:'vw',3:'suzuki',4:'tata',5:'honda'};
 function setCar(i){want=i;sw.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
+seg.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));
+const bk=IDX_TO_BRAND[i];document.querySelectorAll('.bb').forEach(x=>x.classList.toggle('active',x.dataset.b===bk));
 if(i===1&&!crt)return loadCreta();if(i===2&&!plo)return loadPolo();if(i===3&&!swt)return loadSwift();if(i===4&&!safari)return loadSafari();setLoaderPill(null);sel=i;if(fort)fort.visible=i===0;if(crt)crt.visible=i===1;if(plo)plo.visible=i===2;if(swt)swt.visible=i===3;if(safari)safari.visible=i===4;if(hon)hon.visible=i===5;wheels.length=0;wheels.push(...(i===0?fw:i===1?cw:i===2?pw:i===4?tw:i===5?hw:[]))}
-sw.onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.b?showBrand(b.dataset.b):setCar(+b.dataset.i)};
+sw.onclick=e=>{const b=e.target.closest('button');if(b){if(VIEW&&b.dataset.b)showBrand(b.dataset.b);else setCar(+b.dataset.i)}};
 const flC=document.createElement('canvas');flC.width=flC.height=256;const flX=flC.getContext('2d'),flG=flX.createRadialGradient(128,128,0,128,128,128);
 flG.addColorStop(0,dk?'rgba(120,145,190,.30)':'rgba(255,255,255,.9)');flG.addColorStop(.55,dk?'rgba(120,145,190,.10)':'rgba(255,255,255,.35)');flG.addColorStop(1,'rgba(255,255,255,0)');flX.fillStyle=flG;flX.fillRect(0,0,256,256);
 const studioFloor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(flC),transparent:true,depthWrite:false}));studioFloor.rotation.x=-Math.PI/2;studioFloor.position.y=.004;S.add(studioFloor);
@@ -554,7 +561,7 @@ const cl=(a,l,h)=>Math.min(Math.max(a,l),h),ss=a=>a*a*(3-2*a);
    PTS are the spots on screen (-1..1) where the car touches the ground; they are projected onto
    the ground plane, so the path keeps its shape on every screen size. */
 const CAM={h:4.2,d:12.5,ly:.2},CB=new THREE.PerspectiveCamera(38,1,.1,200),PL=new THREE.Plane(new THREE.Vector3(0,1,0),0),RR=new THREE.Raycaster(),q2=new THREE.Vector2();
-const PTS=[[-.54,.12],[-.28,.02],[-.04,-.10],[.10,-.28],[.08,-.58]];
+const PTS=[[.34,-.06],[-.36,-.05],[.32,-.12],[-.36,-.18],[.32,-.25],[.06,-.52]];
 const crm=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
 const curve=u=>{const n=PTS.length-1,f=cl(u,0,1)*n,i=Math.min(Math.floor(f),n-1),t=f-i,P=j=>PTS[cl(j,0,n)];return[0,1].map(k=>crm(P(i-1)[k],P(i)[k],P(i+1)[k],P(i+2)[k],t))};
 let XS=1;
@@ -596,7 +603,7 @@ C.position.set(CB.position.x+mx*.7,CB.position.y-my*.4,CB.position.z);C.lookAt(0
 /* wheels roll by the real distance driven: forward when scrolling down, backward when scrolling up */
 const spin=cl(ds/((sel===2?.292:.34)*sc),-.6,.6);wheels.forEach(w=>{if(sel===4)w.rotation.x-=spin;else w.rotation.z-=spin});
 const hv=reduce?.8:cl(Math.sin(now/111.4)*3+.5,0,1);   /* hazards blink on the car on show; the other car's glow and lights are held at zero */
-[[hazard,sel===0],[hazC,sel===1],[hazP,sel===2],[hazS,false]].forEach(([h,on])=>{if(h){const v=on?hv:0,k=h.k||[1,1,1];h.m.emissiveIntensity=v*2.2*k[0];h.gm.opacity=v*(dk?.75:.45)*k[1];h.l.forEach(l=>l.intensity=v*.9*k[2])}});
+[[hazard,sel===0],[hazC,sel===1],[hazP,sel===2],[hazS,sel===3]].forEach(([h,on])=>{if(h){const v=on?hv:0,k=h.k||[1,1,1];h.m.emissiveIntensity=v*2.2*k[0];h.gm.opacity=v*(dk?.75:.45)*k[1];h.l.forEach(l=>l.intensity=v*.9*k[2])}});
 if(Math.abs(paintT-paint)>.002){paint+=(paintT-paint)*(1-Math.exp(-dt*7));body.color.copy(PW).lerp(PB,paint);body.roughness=.32-.12*paint;body.metalness=.1+.25*paint}swiftPaint+=(swiftPaintT-swiftPaint)*(1-Math.exp(-dt*7));swPaintMats.forEach(m=>m.color.copy(SWRED).lerp(SWBLUE,swiftPaint));
 R.render(S,C)}
 requestAnimationFrame(frame);
