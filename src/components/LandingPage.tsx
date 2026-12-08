@@ -1,11 +1,16 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, Suspense, lazy } from 'react';
 import {
   Sparkles,
   Search,
 } from 'lucide-react';
 import { Car } from '../types';
-import { InteractiveCar3D } from './InteractiveCar3D';
 import { CarImage } from './CarImage';
+
+// three.js is ~600 kB; load the showroom scene after the page shell paints
+// instead of blocking first render on it.
+const InteractiveCar3D = lazy(() =>
+  import('./InteractiveCar3D').then((mod) => ({ default: mod.InteractiveCar3D })),
+);
 
 export interface LandingPageProps {
   cars: Car[];
@@ -209,10 +214,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   return (
     <div className="relative min-h-screen bg-[#d9dfe8] dark:bg-[#0a1020] text-[#101624] dark:text-[#eef2fb] font-['Hanken_Grotesk',system-ui,sans-serif] overflow-x-hidden selection:bg-[#ff5a1f]/20 selection:text-[#ff5a1f]">
       {/* 3D Scene in background */}
-      <InteractiveCar3D
-        selectedCarIndex={selectedCar3D}
-        onCarSelect={(idx) => setSelectedCar3D(idx)}
-      />
+      <Suspense fallback={null}>
+        <InteractiveCar3D
+          selectedCarIndex={selectedCar3D}
+          onCarSelect={(idx) => setSelectedCar3D(idx)}
+        />
+      </Suspense>
 
       {/* Radial glow follower */}
       <div

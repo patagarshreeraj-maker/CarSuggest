@@ -1,4 +1,4 @@
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
 export interface AuthConfig {
   configured: boolean;
@@ -49,6 +49,9 @@ export async function getBrowserSupabase(): Promise<SupabaseClient | null> {
   if (!config.url || !config.anonKey) return null;
 
   try {
+    // Imported on demand: the SDK is only needed once someone starts a Google
+    // redirect, so auth pages should not download it.
+    const { createClient } = await import('@supabase/supabase-js');
     browserClient = createClient(config.url, config.anonKey, {
       auth: {
         flowType: 'pkce',
