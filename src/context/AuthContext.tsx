@@ -1,12 +1,9 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { getBrowserSupabase } from '../lib/supabaseBrowser';
-import { friendlyAuthError } from '../lib/authValidation';
 
 export interface AuthUser {
   id: string;
   email: string;
   fullName: string;
-  phone?: string | null;
   avatarUrl?: string | null;
   createdAt?: string;
 }
@@ -17,23 +14,12 @@ interface AuthSession {
   expires_at?: number;
 }
 
-export interface AuthResult {
-  error: string | null;
-  needsConfirmation?: boolean;
-}
-
 interface AuthContextType {
   user: AuthUser | null;
   loading: boolean;
-  signIn: (email: string, password: string) => Promise<AuthResult>;
-  signUp: (email: string, password: string, fullName?: string) => Promise<AuthResult>;
+  signIn: (email: string, password: string) => Promise<{ error: string | null }>;
+  signUp: (email: string, password: string, fullName?: string) => Promise<{ error: string | null; needsConfirmation?: boolean }>;
   signOut: () => Promise<void>;
-  signInWithGoogle: () => Promise<AuthResult>;
-  completeOAuthSignIn: () => Promise<AuthResult>;
-  sendPhoneOtp: (phone: string) => Promise<AuthResult>;
-  verifyPhoneOtp: (phone: string, token: string) => Promise<AuthResult>;
-  requestPasswordReset: (email: string) => Promise<AuthResult>;
-  resetPassword: (accessToken: string, password: string) => Promise<AuthResult>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -41,14 +27,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const TOKEN_KEY = 'driveai_access_token';
 const REFRESH_KEY = 'driveai_refresh_token';
 
-const GOOGLE_NOT_CONFIGURED =
-  'Google sign-in is not configured yet. Add SUPABASE_ANON_KEY to .env.local and restart the server.';
-
 function storeSession(session: AuthSession) {
   localStorage.setItem(TOKEN_KEY, session.access_token);
-  if (session.refresh_token) {
-    localStorage.setItem(REFRESH_KEY, session.refresh_token);
-  }
+  localStorage.setItem(REFRESH_KEY, session.refresh_token);
 }
 
 function clearSession() {
@@ -118,7 +99,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
   }, []);
 
-  const signIn = useCallback(async (email: string, password: string): Promise<AuthResult> => {
+  const signIn = useCallback(async (email: string, password: string) => {
     try {
       const res = await fetch('/api/auth/signin', {
         method: 'POST',
@@ -126,38 +107,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         body: JSON.stringify({ email, password })
       });
       const data = await res.json();
-      if (!res.ok) return { error: friendlyAuthError(data.error) };
+      if (!res.ok) return { error: data.error || 'Sign-in failed' };
 
       storeSession(data.session);
       setUser(data.user);
       return { error: null };
     } catch {
-      return { error: 'Network error. Check your connection and try again.' };
+      return { error: 'Network error' };
     }
   }, []);
 
-  const signUp = useCallback(
-    async (email: string, password: string, fullName?: string): Promise<AuthResult> => {
-      try {
-        const res = await fetch('/api/auth/signup', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password, fullName })
-        });
-        const data = await res.json();
-        if (!res.ok) return { error: friendlyAuthError(data.error) };
+  const signUp = useCallback(async (email: string, password: string, fullName?: string) => {
+    try {
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password, fullName })
+      });
+      const data = await res.json();
+      if (!res.ok) return { error: data.error || 'Sign-up failed' };
 
-        if (data.session) {
-          storeSession(data.session);
-          setUser(data.user);
-        }
-        return { error: null, needsConfirmation: data.needsConfirmation };
-      } catch {
-        return { error: 'Network error. Check your connection and try again.' };
+      if (data.session) {
+        storeSession(data.session);
+        setUser(data.user);
       }
-    },
-    []
-  );
+      return { error: null, needsConfirmation: data.needsConfirmation };
+    } catch {
+      return { error: 'Network error' };
+    }
+  }, []);
 
   const signOut = useCallback(async () => {
     const token = getStoredToken();
@@ -171,137 +149,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
   }, []);
 
-  /**
-   * Google OAuth leaves the app for accounts.google.com. We keep the PKCE
-   * verifier in this browser and finish on /auth/callback.
-   */
-  const signInWithGoogle = useCallback(async (): Promise<AuthResult> => {
-    const client = await getBrowserSupabase();
-    if (!client) return { error: GOOGLE_NOT_CONFIGURED };
-
-    const { error } = await client.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-        queryParams: { prompt: 'select_account' },
-      },
-    });
-
-    return { error: error ? friendlyAuthError(error.message) : null };
-  }, []);
-
-  /** Called on /auth/callback once Supabase has parsed the OAuth response. */
-  const completeOAuthSignIn = useCallback(async (): Promise<AuthResult> => {
-    const client = await getBrowserSupabase();
-    if (!client) return { error: GOOGLE_NOT_CONFIGURED };
-
-    const { data, error } = await client.auth.getSession();
-    if (error) return { error: friendlyAuthError(error.message) };
-    if (!data.session) {
-      return { error: 'We could not complete Google sign-in. Please try again.' };
-    }
-
-    try {
-      const res = await fetch('/api/auth/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          access_token: data.session.access_token,
-          refresh_token: data.session.refresh_token,
-        }),
-      });
-      const payload = await res.json();
-      if (!res.ok) return { error: friendlyAuthError(payload.error) };
-
-      storeSession(payload.session);
-      setUser(payload.user);
-      // The app keeps its own tokens; drop the duplicate browser session.
-      await client.auth.signOut({ scope: 'local' }).catch(() => {});
-      return { error: null };
-    } catch {
-      return { error: 'Network error. Check your connection and try again.' };
-    }
-  }, []);
-
-  const sendPhoneOtp = useCallback(async (phone: string): Promise<AuthResult> => {
-    try {
-      const res = await fetch('/api/auth/phone/send-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone }),
-      });
-      const data = await res.json();
-      return { error: res.ok ? null : friendlyAuthError(data.error) };
-    } catch {
-      return { error: 'Network error. Check your connection and try again.' };
-    }
-  }, []);
-
-  const verifyPhoneOtp = useCallback(async (phone: string, token: string): Promise<AuthResult> => {
-    try {
-      const res = await fetch('/api/auth/phone/verify-otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone, token }),
-      });
-      const data = await res.json();
-      if (!res.ok) return { error: friendlyAuthError(data.error) };
-
-      storeSession(data.session);
-      setUser(data.user);
-      return { error: null };
-    } catch {
-      return { error: 'Network error. Check your connection and try again.' };
-    }
-  }, []);
-
-  const requestPasswordReset = useCallback(async (email: string): Promise<AuthResult> => {
-    try {
-      const res = await fetch('/api/auth/forgot-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-      return { error: res.ok ? null : friendlyAuthError(data.error) };
-    } catch {
-      return { error: 'Network error. Check your connection and try again.' };
-    }
-  }, []);
-
-  const resetPassword = useCallback(
-    async (accessToken: string, password: string): Promise<AuthResult> => {
-      try {
-        const res = await fetch('/api/auth/reset-password', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ access_token: accessToken, password }),
-        });
-        const data = await res.json();
-        return { error: res.ok ? null : friendlyAuthError(data.error) };
-      } catch {
-        return { error: 'Network error. Check your connection and try again.' };
-      }
-    },
-    []
-  );
-
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        loading,
-        signIn,
-        signUp,
-        signOut,
-        signInWithGoogle,
-        completeOAuthSignIn,
-        sendPhoneOtp,
-        verifyPhoneOtp,
-        requestPasswordReset,
-        resetPassword,
-      }}
-    >
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut }}>
       {children}
     </AuthContext.Provider>
   );
