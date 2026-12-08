@@ -10,8 +10,13 @@ dotenv.config({ path: '.env.local' });
 dotenv.config();
 
 // ─── Supabase Backend Client ──────────────────────────────────────
-const SUPABASE_URL = process.env.SUPABASE_URL || '';
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+// Accept the value copied from the dashboard even when it includes a path
+// such as "/rest/v1/" — the SDK needs the bare project origin.
+const SUPABASE_URL = (process.env.SUPABASE_URL || '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/rest\/v1$/, '');
+const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 
 let supabase: SupabaseClient | null = null;
 function getSupabase(): SupabaseClient | null {
@@ -29,6 +34,21 @@ function createAuthClient(): SupabaseClient | null {
   return createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
     auth: { autoRefreshToken: false, persistSession: false }
   });
+}
+
+function toAuthUser(user: any) {
+  return {
+    id: user.id,
+    email: user.email || '',
+    phone: user.phone || null,
+    fullName: user.user_metadata?.full_name || user.user_metadata?.name || '',
+    avatarUrl: user.user_metadata?.avatar_url || user.user_metadata?.picture || null,
+    createdAt: user.created_at
+  };
+}
+
+function publicAppUrl(): string {
+  return (process.env.APP_URL || 'http://localhost:3000').replace(/\/$/, '');
 }
 
 interface AuthenticatedRequest extends Request {
@@ -109,6 +129,8 @@ async function startServer() {
       if (data.user) {
         const db = getSupabase();
         if (db) {
+          // The auth.users trigger also creates this row; a failure here must
+          // not fail a sign-up that Supabase already completed.
           const { error: profileError } = await db.from('profiles').upsert({
             id: data.user.id,
             email,
@@ -116,7 +138,7 @@ async function startServer() {
             updated_at: new Date().toISOString()
           });
           if (profileError) {
-            return res.status(500).json({ error: profileError.message });
+            console.error('Profile upsert skipped:', profileError.message);
           }
         }
       }
@@ -232,6 +254,158 @@ async function startServer() {
       return res.json({ success: true });
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Sign-out failed' });
+    }
+  });
+
+  // ─── Public auth configuration (URL + publishable anon key) ────
+  // The anon key is designed to be public and is required by the browser
+  // for the Google OAuth redirect flow. The service-role key never leaves
+  // the server.
+  app.get('/api/auth/config', (_req: Request, res: Response) => {
+    res.json({
+      configured: Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY),
+      url: SUPABASE_URL || null,
+      anonKey: process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || null,
+      appUrl: publicAppUrl()
+    });
+  });
+
+  // Exchange a Supabase session obtained in the browser (Google OAuth, phone
+  // OTP) for the app's own normalized user object.
+  app.post('/api/auth/session', async (req: Request, res: Response) => {
+    const sb = getSupabase();
+    if (!sb) return res.status(503).json({ error: 'Auth service not configured' });
+
+    const { access_token, refresh_token } = req.body || {};
+    if (!access_token) return res.status(400).json({ error: 'access_token is required' });
+
+    try {
+      const { data, error } = await sb.auth.getUser(access_token);
+      if (error || !data.user) {
+        return res.status(401).json({ error: 'This sign-in link has expired. Please try again.' });
+      }
+
+      const user = toAuthUser(data.user);
+
+      // Keep the profile row in sync for OAuth / phone accounts
+      await sb.from('profiles').upsert({
+        id: user.id,
+        email: user.email || null,
+        phone: user.phone,
+        full_name: user.fullName,
+        avatar_url: user.avatarUrl,
+        updated_at: new Date().toISOString()
+      }).then(() => undefined, () => undefined);
+
+      return res.json({
+        user,
+        session: { access_token, refresh_token: refresh_token || null }
+      });
+    } catch (err: any) {
+      console.error('Session exchange error:', err);
+      return res.status(500).json({ error: 'Could not complete sign-in' });
+    }
+  });
+
+  // ─── Phone OTP (Supabase Phone Auth, server-side) ──────────────
+  app.post('/api/auth/phone/send-otp', async (req: Request, res: Response) => {
+    const authClient = createAuthClient();
+    if (!authClient) return res.status(503).json({ error: 'Auth service not configured' });
+
+    const { phone } = req.body || {};
+    if (!phone || !/^\+[1-9]\d{7,14}$/.test(String(phone))) {
+      return res.status(400).json({ error: 'Enter a valid phone number with country code' });
+    }
+
+    try {
+      const { error } = await authClient.auth.signInWithOtp({
+        phone: String(phone),
+        options: { shouldCreateUser: true }
+      });
+      if (error) return res.status(400).json({ error: error.message });
+      return res.json({ success: true });
+    } catch (err: any) {
+      console.error('Phone OTP error:', err);
+      return res.status(500).json({ error: 'Could not send the verification code' });
+    }
+  });
+
+  app.post('/api/auth/phone/verify-otp', async (req: Request, res: Response) => {
+    const authClient = createAuthClient();
+    if (!authClient) return res.status(503).json({ error: 'Auth service not configured' });
+
+    const { phone, token } = req.body || {};
+    if (!phone || !token) return res.status(400).json({ error: 'Phone number and code are required' });
+
+    try {
+      const { data, error } = await authClient.auth.verifyOtp({
+        phone: String(phone),
+        token: String(token),
+        type: 'sms'
+      });
+      if (error || !data.session) {
+        return res.status(401).json({ error: error?.message || 'That code is invalid or has expired' });
+      }
+      return res.json({
+        user: toAuthUser(data.user),
+        session: {
+          access_token: data.session.access_token,
+          refresh_token: data.session.refresh_token,
+          expires_at: data.session.expires_at
+        }
+      });
+    } catch (err: any) {
+      console.error('Phone verify error:', err);
+      return res.status(500).json({ error: 'Could not verify the code' });
+    }
+  });
+
+  // ─── Password recovery ─────────────────────────────────────────
+  app.post('/api/auth/forgot-password', async (req: Request, res: Response) => {
+    const authClient = createAuthClient();
+    if (!authClient) return res.status(503).json({ error: 'Auth service not configured' });
+
+    const { email } = req.body || {};
+    if (!email) return res.status(400).json({ error: 'Email is required' });
+
+    try {
+      // Always answer with success so the endpoint cannot be used to test
+      // whether an email address has an account.
+      await authClient.auth.resetPasswordForEmail(String(email), {
+        redirectTo: `${publicAppUrl()}/reset-password`
+      });
+    } catch (err) {
+      console.error('Password reset request error:', err);
+    }
+    return res.json({ success: true });
+  });
+
+  app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
+    const sb = getSupabase();
+    if (!sb) return res.status(503).json({ error: 'Auth service not configured' });
+
+    const { access_token, password } = req.body || {};
+    if (!access_token) return res.status(400).json({ error: 'Reset link is missing its token' });
+    if (!password || String(password).length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    }
+
+    try {
+      // The recovery access token proves control of the email address
+      const { data, error } = await sb.auth.getUser(String(access_token));
+      if (error || !data.user) {
+        return res.status(401).json({ error: 'This reset link has expired. Request a new one.' });
+      }
+
+      const { error: updateError } = await sb.auth.admin.updateUserById(data.user.id, {
+        password: String(password)
+      });
+      if (updateError) return res.status(400).json({ error: updateError.message });
+
+      return res.json({ success: true });
+    } catch (err: any) {
+      console.error('Password reset error:', err);
+      return res.status(500).json({ error: 'Could not update the password' });
     }
   });
 
