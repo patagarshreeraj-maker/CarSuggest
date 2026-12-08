@@ -7,10 +7,13 @@ export interface AuthConfig {
   appUrl: string;
 }
 
+const envUrl = (import.meta as any).env?.VITE_SUPABASE_URL || null;
+const envAnonKey = (import.meta as any).env?.VITE_SUPABASE_ANON_KEY || null;
+
 const FALLBACK_CONFIG: AuthConfig = {
-  configured: false,
-  url: null,
-  anonKey: null,
+  configured: Boolean(envUrl && envAnonKey),
+  url: envUrl,
+  anonKey: envAnonKey,
   appUrl: typeof window === 'undefined' ? '' : window.location.origin,
 };
 
@@ -24,7 +27,15 @@ let browserClient: SupabaseClient | null = null;
 export function loadAuthConfig(): Promise<AuthConfig> {
   if (!configRequest) {
     configRequest = fetch('/api/auth/config')
-      .then((res) => (res.ok ? (res.json() as Promise<AuthConfig>) : FALLBACK_CONFIG))
+      .then(async (res) => {
+        if (!res.ok) return FALLBACK_CONFIG;
+        const data = (await res.json()) as AuthConfig;
+        return {
+          ...data,
+          url: data.url || envUrl,
+          anonKey: data.anonKey || envAnonKey,
+        };
+      })
       .catch(() => FALLBACK_CONFIG);
   }
   return configRequest;

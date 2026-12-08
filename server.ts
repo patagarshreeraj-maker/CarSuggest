@@ -94,9 +94,8 @@ function getGenAI(): GoogleGenAI | null {
   return aiClient;
 }
 
-async function startServer() {
+export async function createApp() {
   const app = express();
-  const PORT = 3000;
 
   app.use(express.json());
 
@@ -933,33 +932,43 @@ Would you like to compare specific variants or calculate monthly loan EMIs?`,
     }
   });
 
-  // ═══════════════════════════════════════════════════════════════
-  //  LANDING PAGE: serve public/landing.html at "/"
-  // ═══════════════════════════════════════════════════════════════
-  const publicDir = path.join(process.cwd(), 'public');
+  if (!process.env.VERCEL) {
+    // ═══════════════════════════════════════════════════════════════
+    //  LANDING PAGE: serve public/landing.html at "/"
+    // ═══════════════════════════════════════════════════════════════
+    const publicDir = path.join(process.cwd(), 'public');
 
-  app.get('/', (_req, res) => {
-    res.sendFile(path.join(publicDir, 'landing.html'));
-  });
+    app.get('/', (_req, res) => {
+      res.sendFile(path.join(publicDir, 'landing.html'));
+    });
 
-  // Vite middleware setup (React SPA loads at /app and all other paths)
-  if (process.env.NODE_ENV !== 'production') {
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa'
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
+    // Vite middleware setup (React SPA loads at /app and all other paths)
+    if (process.env.NODE_ENV !== 'production') {
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa'
+      });
+      app.use(vite.middlewares);
+    } else {
+      const distPath = path.join(process.cwd(), 'dist');
+      app.use(express.static(distPath));
+      app.get('*', (req, res) => {
+        res.sendFile(path.join(distPath, 'index.html'));
+      });
+    }
   }
 
+  return app;
+}
+
+async function startServer() {
+  const PORT = Number(process.env.PORT) || 3000;
+  const app = await createApp();
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`DriveAI server running at http://localhost:${PORT}`);
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
