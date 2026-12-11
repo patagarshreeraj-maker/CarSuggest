@@ -51,25 +51,25 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
   const formatRupees = (val: number) => '₹' + Math.round(val).toLocaleString('en-IN');
 
   return (
-    <div className={`p-5 md:p-8 rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-xl ${className}`}>
+    <div className={`p-5 md:p-8 rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-xl ${className}`}>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-[#1d4ed8] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[#0f4c81]/10 border border-[#0f4c81]/20 text-[#0f4c81] flex items-center justify-center">
             <MapPin className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif] flex items-center gap-2">
+            <h3 className="text-lg font-bold text-[#0c1b2a] dark:text-[#e7eef6] font-['Unbounded',sans-serif] flex items-center gap-2">
               <span>State-Wise On-Road Price Estimator</span>
               {carName && <span className="text-xs font-normal text-slate-500 font-sans">for {carName}</span>}
             </h3>
-            <p className="text-xs text-[#475569] dark:text-[#9aa7bd]">
+            <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8]">
               Accurate state RTO registration taxes, FASTag, insurance & TCS calculations
             </p>
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-[#1d4ed8] text-xs font-bold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4c81]/10 border border-[#0f4c81]/20 text-[#0f4c81] text-xs font-bold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>2025-2026 RTO Slabs</span>
         </div>
@@ -80,14 +80,14 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
         {/* Left Column: State, Fuel & Price Selectors */}
         <div className="space-y-4">
           {/* State Selector */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
-            <label className="text-xs font-semibold text-[#475569] dark:text-[#9aa7bd] mb-1.5 block">
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
+            <label className="text-xs font-semibold text-[#4b5c6b] dark:text-[#94a6b8] mb-1.5 block">
               Registration State / RTO Jurisdiction:
             </label>
             <select
               value={selectedStateCode}
               onChange={(e) => setSelectedStateCode(e.target.value)}
-              className="w-full bg-white dark:bg-slate-800 border border-[#172033]/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-[#172033] dark:text-white font-semibold focus:outline-none focus:border-[#1d4ed8] cursor-pointer"
+              className="w-full bg-white dark:bg-slate-800 border border-[#0c1b2a]/15 dark:border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-[#0c1b2a] dark:text-white font-semibold focus:outline-none focus:border-[#0f4c81] cursor-pointer"
             >
               {INDIAN_STATES.map((s) => (
                 <option key={s.code} value={s.code}>
@@ -98,8 +98,8 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
           </div>
 
           {/* Fuel Category Selector */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
-            <label className="text-xs font-semibold text-[#475569] dark:text-[#9aa7bd] mb-2 block">
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
+            <label className="text-xs font-semibold text-[#4b5c6b] dark:text-[#94a6b8] mb-2 block">
               Powertrain / Fuel Type:
             </label>
             <div className="flex flex-wrap gap-2">
@@ -109,11 +109,11 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
                   onClick={() => setSelectedFuel(fuel)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                     selectedFuel === fuel
-                      ? 'border-[#1d4ed8] bg-[#1d4ed8]/15 text-[#1d4ed8]'
+                      ? 'border-[#0f4c81] bg-[#0f4c81]/15 text-[#0f4c81]'
                       : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-400'
                   }`}
                 >
-                  {fuel === 'Electric' && <Zap className="w-3 h-3 inline mr-1 text-[#1d4ed8]" />}
+                  {fuel === 'Electric' && <Zap className="w-3 h-3 inline mr-1 text-[#0f4c81]" />}
                   <span>{fuel}</span>
                 </button>
               ))}
@@ -121,10 +121,10 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
           </div>
 
           {/* Ex-Showroom Slider */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
             <div className="flex items-center justify-between text-xs font-semibold mb-2">
-              <span className="text-[#475569] dark:text-[#9aa7bd]">Ex-Showroom Price</span>
-              <span className="text-[#172033] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">
+              <span className="text-[#4b5c6b] dark:text-[#94a6b8]">Ex-Showroom Price</span>
+              <span className="text-[#0c1b2a] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">
                 {formatRupees(breakdown.exShowroomRupees)} <small className="font-sans font-normal text-xs text-slate-500">({priceLakh.toFixed(2)}L)</small>
               </span>
             </div>
@@ -135,7 +135,7 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
               step="0.25"
               value={priceLakh}
               onChange={(e) => setPriceLakh(parseFloat(e.target.value))}
-              className="w-full accent-[#1d4ed8] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+              className="w-full accent-[#0f4c81] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
             <div className="flex justify-between text-[10px] text-slate-400 mt-1.5 font-medium">
               <span>₹3L</span>
@@ -146,30 +146,30 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
           </div>
 
           {/* Accessories Checkbox */}
-          <label className="flex items-center gap-2 text-xs text-[#475569] dark:text-[#9aa7bd] cursor-pointer select-none px-1">
+          <label className="flex items-center gap-2 text-xs text-[#4b5c6b] dark:text-[#94a6b8] cursor-pointer select-none px-1">
             <input
               type="checkbox"
               checked={includeAccessories}
               onChange={(e) => setIncludeAccessories(e.target.checked)}
-              className="rounded accent-[#1d4ed8]"
+              className="rounded accent-[#0f4c81]"
             />
             <span>Include basic dealer essential kit & accessory pack (~₹15,000)</span>
           </label>
         </div>
 
         {/* Right Column: Price Breakdown Card */}
-        <div className="flex flex-col justify-between p-6 rounded-3xl bg-[#f7f9fc]/80 dark:bg-slate-800/80 border border-[#172033]/10 dark:border-white/10">
+        <div className="flex flex-col justify-between p-6 rounded-3xl bg-[#f5f7fa]/80 dark:bg-slate-800/80 border border-[#0c1b2a]/10 dark:border-white/10">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-[#475569] dark:text-[#9aa7bd] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-[#4b5c6b] dark:text-[#94a6b8] uppercase tracking-wider">
                 Total On-Road Price ({breakdown.stateCode})
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-[10px] font-bold text-[#172033] dark:text-white">
+              <span className="px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-[10px] font-bold text-[#0c1b2a] dark:text-white">
                 {breakdown.fuelCategory}
               </span>
             </div>
 
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#1d4ed8] font-['Unbounded',sans-serif] tracking-tight mt-1 mb-5">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#0f4c81] font-['Unbounded',sans-serif] tracking-tight mt-1 mb-5">
               {formatRupees(breakdown.totalOnRoadRupees)}
               <span className="text-xs font-normal text-slate-500 font-sans tracking-normal ml-2">
                 (~{breakdown.totalOnRoadLakh} Lakhs)
@@ -177,10 +177,10 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
             </div>
 
             {/* Itemized Cost Breakdown */}
-            <div className="space-y-3 text-xs pb-5 border-b border-[#172033]/10 dark:border-white/10">
+            <div className="space-y-3 text-xs pb-5 border-b border-[#0c1b2a]/10 dark:border-white/10">
               <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
                 <span>1. Ex-Showroom:</span>
-                <span className="font-bold text-[#172033] dark:text-white">{formatRupees(breakdown.exShowroomRupees)}</span>
+                <span className="font-bold text-[#0c1b2a] dark:text-white">{formatRupees(breakdown.exShowroomRupees)}</span>
               </div>
 
               <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
@@ -192,14 +192,14 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
                     </span>
                   )}
                 </span>
-                <span className={`font-bold ${breakdown.rtoAmountRupees === 0 ? 'text-blue-500' : 'text-[#1d4ed8]'}`}>
+                <span className={`font-bold ${breakdown.rtoAmountRupees === 0 ? 'text-blue-500' : 'text-[#0f4c81]'}`}>
                   {breakdown.rtoAmountRupees === 0 ? '₹0 (0% Tax)' : formatRupees(breakdown.rtoAmountRupees)}
                 </span>
               </div>
 
               <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
                 <span>3. Insurance (1-Yr OD + 3-Yr TP + GST):</span>
-                <span className="font-bold text-[#172033] dark:text-white">{formatRupees(breakdown.insuranceAmountRupees)}</span>
+                <span className="font-bold text-[#0c1b2a] dark:text-white">{formatRupees(breakdown.insuranceAmountRupees)}</span>
               </div>
 
               {breakdown.tcsAmountRupees > 0 && (
@@ -213,14 +213,14 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
 
               <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
                 <span>5. RTO Reg, Smart Card & FASTag:</span>
-                <span className="font-bold text-[#172033] dark:text-white">{formatRupees(breakdown.fastagAndRegFees)}</span>
+                <span className="font-bold text-[#0c1b2a] dark:text-white">{formatRupees(breakdown.fastagAndRegFees)}</span>
               </div>
             </div>
           </div>
 
           {/* State Specific Savings or Exemption Badge */}
           {breakdown.savingsNote && (
-            <div className="mt-5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#172033]/10 dark:border-white/10 flex items-start gap-2.5">
+            <div className="mt-5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#0c1b2a]/10 dark:border-white/10 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
                 {breakdown.savingsNote}
@@ -231,8 +231,8 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
       </div>
 
       {/* State Comparison Strip */}
-      <div className="mt-8 pt-5 border-t border-[#172033]/10 dark:border-white/10">
-        <div className="flex items-center justify-between mb-3 text-xs font-bold text-[#172033] dark:text-white">
+      <div className="mt-8 pt-5 border-t border-[#0c1b2a]/10 dark:border-white/10">
+        <div className="flex items-center justify-between mb-3 text-xs font-bold text-[#0c1b2a] dark:text-white">
           <span>Compare On-Road Price in Other Major States:</span>
           <span className="text-[11px] font-normal text-slate-500">Same Ex-Showroom & Powertrain</span>
         </div>
@@ -246,7 +246,7 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
                 onClick={() => setSelectedStateCode(item.stateCode)}
                 className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                   isCurrent
-                    ? 'border-[#1d4ed8] bg-[#1d4ed8]/10 shadow-sm'
+                    ? 'border-[#0f4c81] bg-[#0f4c81]/10 shadow-sm'
                     : 'border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 hover:border-slate-400'
                 }`}
               >
@@ -254,7 +254,7 @@ export const OnRoadPriceWidget: React.FC<OnRoadPriceWidgetProps> = ({
                   <span>{item.stateName.split(' ')[0]}</span>
                   <span className="text-[10px] text-slate-400">{item.rtoRatePercent}% RTO</span>
                 </div>
-                <div className="text-xs font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif]">
+                <div className="text-xs font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif]">
                   ₹{item.totalOnRoadLakh}L
                 </div>
               </button>

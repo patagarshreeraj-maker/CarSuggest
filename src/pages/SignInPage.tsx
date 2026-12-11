@@ -73,7 +73,7 @@ export const SignInPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signup')}
-            className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+            className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
           >
             Create an account
           </button>
@@ -121,7 +121,7 @@ export const SignInPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigate('/forgot-password')}
-                  className="cursor-pointer text-[11.5px] font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+                  className="cursor-pointer text-[11.5px] font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
                 >
                   Forgot password?
                 </button>
@@ -131,7 +131,7 @@ export const SignInPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0f4c81] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#0f4c81] transition-all hover:bg-[#0b3a63] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/70 border-t-transparent" />
@@ -151,7 +151,7 @@ export const SignInPage: React.FC = () => {
           />
         )}
 
-        <p className="text-center text-[11px] leading-relaxed text-[#64748b] dark:text-[#8494ac]">
+        <p className="text-center text-[11px] leading-relaxed text-[#5b6b7c] dark:text-[#8fa1b3]">
           Protected by Supabase Auth. We never store your password in this app.
         </p>
       </div>

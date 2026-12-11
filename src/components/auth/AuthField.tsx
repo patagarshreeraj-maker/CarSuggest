@@ -10,9 +10,9 @@ interface AuthFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement
 }
 
 const INPUT_BASE =
-  'h-12 w-full rounded-2xl border bg-white/80 text-[14px] text-[#172033] outline-none transition-all placeholder:text-[#64748b] ' +
-  'border-[#172033]/12 focus:border-[#1d4ed8] focus:ring-4 focus:ring-[#1d4ed8]/15 ' +
-  'dark:border-white/12 dark:bg-slate-900/60 dark:text-[#e7ecf5] dark:placeholder:text-[#8494ac] ' +
+  'h-12 w-full rounded-2xl border bg-white/80 text-[14px] text-[#0c1b2a] outline-none transition-all placeholder:text-[#5b6b7c] ' +
+  'border-[#0c1b2a]/12 focus:border-[#0f4c81] focus:ring-4 focus:ring-[#0f4c81]/15 ' +
+  'dark:border-white/12 dark:bg-slate-900/60 dark:text-[#e7eef6] dark:placeholder:text-[#8fa1b3] ' +
   'disabled:cursor-not-allowed disabled:opacity-60';
 
 export const AuthField: React.FC<AuthFieldProps> = ({
@@ -37,7 +37,7 @@ export const AuthField: React.FC<AuthFieldProps> = ({
       <div className="mb-1.5 flex items-center justify-between gap-3">
         <label
           htmlFor={inputId}
-          className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#475569] dark:text-[#9aa7bd]"
+          className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#4b5c6b] dark:text-[#94a6b8]"
         >
           {label}
         </label>
@@ -48,7 +48,7 @@ export const AuthField: React.FC<AuthFieldProps> = ({
         {Icon && (
           <Icon
             className={`pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 ${
-              hasError ? 'text-rose-500' : 'text-[#64748b]'
+              hasError ? 'text-rose-500' : 'text-[#5b6b7c]'
             }`}
           />
         )}
@@ -68,7 +68,7 @@ export const AuthField: React.FC<AuthFieldProps> = ({
           <button
             type="button"
             onClick={() => setRevealed((prev) => !prev)}
-            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[#64748b] transition hover:bg-[#172033]/5 hover:text-[#172033] dark:hover:bg-white/10 dark:hover:text-[#e7ecf5]"
+            className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-[#5b6b7c] transition hover:bg-[#0c1b2a]/5 hover:text-[#0c1b2a] dark:hover:bg-white/10 dark:hover:text-[#e7eef6]"
             aria-label={revealed ? 'Hide password' : 'Show password'}
           >
             {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -81,7 +81,7 @@ export const AuthField: React.FC<AuthFieldProps> = ({
           {error}
         </p>
       ) : (
-        hint && <p className="mt-1.5 text-[11.5px] text-[#64748b] dark:text-[#8494ac]">{hint}</p>
+        hint && <p className="mt-1.5 text-[11.5px] text-[#5b6b7c] dark:text-[#8fa1b3]">{hint}</p>
       )}
     </div>
   );

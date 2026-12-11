@@ -46,7 +46,7 @@ export const ForgotPasswordPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin')}
-            className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+            className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
           >
             Back to sign in
           </button>
@@ -57,8 +57,8 @@ export const ForgotPasswordPage: React.FC = () => {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600/15 text-emerald-700 dark:text-emerald-300">
               <MailCheck className="h-6 w-6" />
             </span>
-            <p className="text-[13px] font-bold text-[#172033] dark:text-[#e7ecf5]">{sentTo}</p>
-            <p className="max-w-xs text-[12px] leading-relaxed text-[#475569] dark:text-[#9aa7bd]">
+            <p className="text-[13px] font-bold text-[#0c1b2a] dark:text-[#e7eef6]">{sentTo}</p>
+            <p className="max-w-xs text-[12px] leading-relaxed text-[#4b5c6b] dark:text-[#94a6b8]">
               The link expires in one hour and can only be used once. Check spam if it has not
               arrived within a few minutes.
             </p>
@@ -70,10 +70,10 @@ export const ForgotPasswordPage: React.FC = () => {
             type="button"
             onClick={() => send(sentTo)}
             disabled={submitting}
-            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-[#172033]/12 bg-white text-[13px] font-bold text-[#172033] transition hover:border-[#172033]/25 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:bg-slate-900/70 dark:text-[#e7ecf5]"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-[#0c1b2a]/12 bg-white text-[13px] font-bold text-[#0c1b2a] transition hover:border-[#0c1b2a]/25 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:bg-slate-900/70 dark:text-[#e7eef6]"
           >
             {submitting ? (
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#172033]/50 border-t-transparent dark:border-white/50 dark:border-t-transparent" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#0c1b2a]/50 border-t-transparent dark:border-white/50 dark:border-t-transparent" />
             ) : (
               'Send the link again'
             )}
@@ -85,7 +85,7 @@ export const ForgotPasswordPage: React.FC = () => {
               setSentTo(null);
               setEmail('');
             }}
-            className="mx-auto flex cursor-pointer items-center gap-1 text-[12px] font-semibold text-[#475569] transition hover:text-[#172033] dark:text-[#9aa7bd] dark:hover:text-[#e7ecf5]"
+            className="mx-auto flex cursor-pointer items-center gap-1 text-[12px] font-semibold text-[#4b5c6b] transition hover:text-[#0c1b2a] dark:text-[#94a6b8] dark:hover:text-[#e7eef6]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Use a different email
@@ -106,7 +106,7 @@ export const ForgotPasswordPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin')}
-            className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+            className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
           >
             Back to sign in
           </button>
@@ -131,7 +131,7 @@ export const ForgotPasswordPage: React.FC = () => {
         <button
           type="submit"
           disabled={submitting}
-          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0f4c81] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#0f4c81] transition-all hover:bg-[#0b3a63] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/70 border-t-transparent" />

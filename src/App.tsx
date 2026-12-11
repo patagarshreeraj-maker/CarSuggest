@@ -50,11 +50,11 @@ export default function App() {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
-      document.body.style.background = '#0b1220';
+      document.body.style.background = '#071320';
       localStorage.setItem('carsuggest_theme', 'dark');
     } else {
       root.classList.remove('dark');
-      document.body.style.background = '#f7f9fc';
+      document.body.style.background = '#f5f7fa';
       localStorage.setItem('carsuggest_theme', 'light');
     }
   }, [isDark]);
@@ -446,7 +446,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9fc] dark:bg-[#0b1220] text-[#172033] dark:text-[#e7ecf5] flex flex-col font-['Hanken_Grotesk',system-ui,sans-serif] selection:bg-[#1d4ed8]/20 selection:text-[#1d4ed8]">
+    <div className="min-h-screen bg-[#f5f7fa] dark:bg-[#071320] text-[#0c1b2a] dark:text-[#e7eef6] flex flex-col font-['Hanken_Grotesk',system-ui,sans-serif] selection:bg-[#0f4c81]/20 selection:text-[#0f4c81]">
       {/* Top Main Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -582,19 +582,19 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#172033]/10 dark:border-white/10 bg-[#f7f9fc]/90 dark:bg-[#0b1220]/90 py-8 text-xs text-[#475569] dark:text-[#9aa7bd] mt-auto">
+      <footer className="border-t border-[#0c1b2a]/10 dark:border-white/10 bg-[#f5f7fa]/90 dark:bg-[#071320]/90 py-8 text-xs text-[#4b5c6b] dark:text-[#94a6b8] mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded-full bg-[#172033] dark:bg-white flex items-center justify-center font-bold text-white dark:text-[#172033] text-[10px]">
-              <span className="text-[#1d4ed8]">C</span>
+            <div className="w-6 h-6 rounded-full bg-[#0c1b2a] dark:bg-white flex items-center justify-center font-bold text-white dark:text-[#0c1b2a] text-[10px]">
+              <span className="text-[#0f4c81]">C</span>
             </div>
-            <span className="font-['Unbounded',sans-serif] font-bold text-[#172033] dark:text-[#e7ecf5]">
-              Car<b className="text-[#1d4ed8]">Suggest</b>
+            <span className="font-['Unbounded',sans-serif] font-bold text-[#0c1b2a] dark:text-[#e7eef6]">
+              Car<b className="text-[#0f4c81]">Suggest</b>
             </span>
             <span>— The right car for Indian roads</span>
           </div>
 
-          <div className="flex items-center gap-4 text-[#475569] dark:text-[#9aa7bd]">
+          <div className="flex items-center gap-4 text-[#4b5c6b] dark:text-[#94a6b8]">
             <span>Verified Indian Market Specs (2025-2026)</span>
             <span>•</span>
             <span>Bharat NCAP & ARAI Standards</span>
@@ -607,9 +607,9 @@ export default function App() {
         <button
           id="floating-ai-chat-btn"
           onClick={() => setIsChatOpen(true)}
-          className="fixed bottom-6 right-6 z-40 px-5 py-3 rounded-full bg-[#172033] dark:bg-[#e7ecf5] hover:bg-black dark:hover:bg-white text-white dark:text-[#172033] font-bold text-xs shadow-2xl hover:shadow-[0_12px_32px_-6px_#1d4ed8] hover:scale-105 transition-all flex items-center gap-2 cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 px-5 py-3 rounded-full bg-[#0c1b2a] dark:bg-[#e7eef6] hover:bg-black dark:hover:bg-white text-white dark:text-[#0c1b2a] font-bold text-xs shadow-2xl hover:shadow-[0_12px_32px_-6px_#0f4c81] hover:scale-105 transition-all flex items-center gap-2 cursor-pointer"
         >
-          <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
+          <Sparkles className="w-4 h-4 text-[#0f4c81]" />
           <span>Ask CarSuggest AI</span>
         </button>
       )}

@@ -38,10 +38,10 @@ export const GoogleButton: React.FC<GoogleButtonProps> = ({
     type="button"
     onClick={onClick}
     disabled={disabled || loading}
-    className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl border border-[#172033]/12 bg-white text-[13.5px] font-bold text-[#172033] transition-all hover:-translate-y-px hover:border-[#172033]/20 hover:shadow-[0_10px_24px_-16px_rgba(23,32,51,0.6)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 dark:border-white/15 dark:bg-slate-900/70 dark:text-[#e7ecf5] dark:hover:border-white/25"
+    className="flex h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-2xl border border-[#0c1b2a]/12 bg-white text-[13.5px] font-bold text-[#0c1b2a] transition-all hover:-translate-y-px hover:border-[#0c1b2a]/20 hover:shadow-[0_10px_24px_-16px_rgba(12,27,42,0.6)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 dark:border-white/15 dark:bg-slate-900/70 dark:text-[#e7eef6] dark:hover:border-white/25"
   >
     {loading ? (
-      <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#172033]/60 border-t-transparent dark:border-white/60 dark:border-t-transparent" />
+      <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#0c1b2a]/60 border-t-transparent dark:border-white/60 dark:border-t-transparent" />
     ) : (
       <GoogleMark />
     )}

@@ -98,24 +98,24 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
   const formatRupees = (val: number) => '₹' + Math.round(val).toLocaleString('en-IN');
 
   return (
-    <div className={`p-5 md:p-8 rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-xl ${className}`}>
+    <div className={`p-5 md:p-8 rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-xl ${className}`}>
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-[#1d4ed8] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[#0f4c81]/10 border border-[#0f4c81]/20 text-[#0f4c81] flex items-center justify-center">
             <Zap className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif] flex items-center gap-2">
+            <h3 className="text-lg font-bold text-[#0c1b2a] dark:text-[#e7eef6] font-['Unbounded',sans-serif] flex items-center gap-2">
               <span>EV vs Petrol Break-Even Simulator</span>
             </h3>
-            <p className="text-xs text-[#475569] dark:text-[#9aa7bd]">
+            <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8]">
               Discover exactly when the extra price tag of an EV pays for itself through fuel savings
             </p>
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-[#1d4ed8] text-xs font-bold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4c81]/10 border border-[#0f4c81]/20 text-[#0f4c81] text-xs font-bold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Real-World Math</span>
         </div>
@@ -126,10 +126,10 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
         {/* Left Column: Sliders */}
         <div className="space-y-4">
           {/* Monthly Driving Distance */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
             <div className="flex items-center justify-between text-xs font-semibold mb-2">
-              <span className="text-[#475569] dark:text-[#9aa7bd]">Monthly Driving Distance</span>
-              <span className="text-[#172033] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">
+              <span className="text-[#4b5c6b] dark:text-[#94a6b8]">Monthly Driving Distance</span>
+              <span className="text-[#0c1b2a] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">
                 {monthlyKm.toLocaleString('en-IN')} km/mo <small className="font-sans font-normal text-xs text-slate-500">({Math.round(monthlyKm / 30)} km/day)</small>
               </span>
             </div>
@@ -140,7 +140,7 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
               step="100"
               value={monthlyKm}
               onChange={(e) => setMonthlyKm(parseInt(e.target.value, 10))}
-              className="w-full accent-[#1d4ed8] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+              className="w-full accent-[#0f4c81] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
             <div className="flex justify-between text-[10px] text-slate-400 mt-1.5 font-medium">
               <span>500 km</span>
@@ -152,11 +152,11 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
 
           {/* EV Price vs Petrol Car Price */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
-              <div className="text-[11px] font-semibold text-[#475569] dark:text-[#9aa7bd] mb-1">
+            <div className="p-3.5 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
+              <div className="text-[11px] font-semibold text-[#4b5c6b] dark:text-[#94a6b8] mb-1">
                 {evName} Price
               </div>
-              <div className="text-base font-bold text-[#1d4ed8] font-['Unbounded',sans-serif] mb-2">
+              <div className="text-base font-bold text-[#0f4c81] font-['Unbounded',sans-serif] mb-2">
                 ₹{evPriceLakh.toFixed(2)}L
               </div>
               <input
@@ -166,15 +166,15 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
                 step="0.5"
                 value={evPriceLakh}
                 onChange={(e) => setEvPriceLakh(parseFloat(e.target.value))}
-                className="w-full accent-[#1d4ed8] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+                className="w-full accent-[#0f4c81] h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
               />
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
-              <div className="text-[11px] font-semibold text-[#475569] dark:text-[#9aa7bd] mb-1">
+            <div className="p-3.5 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
+              <div className="text-[11px] font-semibold text-[#4b5c6b] dark:text-[#94a6b8] mb-1">
                 {iceName} Price
               </div>
-              <div className="text-base font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif] mb-2">
+              <div className="text-base font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] mb-2">
                 ₹{icePriceLakh.toFixed(2)}L
               </div>
               <input
@@ -190,8 +190,8 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
           </div>
 
           {/* Running Cost Variables */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5 space-y-3 text-xs">
-            <div className="font-bold text-[#172033] dark:text-white">Fuel & Electricity Presets:</div>
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5 space-y-3 text-xs">
+            <div className="font-bold text-[#0c1b2a] dark:text-white">Fuel & Electricity Presets:</div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-slate-500 block mb-1">Petrol Price (₹/L):</label>
@@ -216,23 +216,23 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
         </div>
 
         {/* Right Column: Break-Even Highlight Verdict */}
-        <div className="flex flex-col justify-between p-6 rounded-3xl bg-[#f7f9fc]/80 dark:bg-slate-800/80 border border-[#172033]/10 dark:border-white/10">
+        <div className="flex flex-col justify-between p-6 rounded-3xl bg-[#f5f7fa]/80 dark:bg-slate-800/80 border border-[#0c1b2a]/10 dark:border-white/10">
           <div>
             <div className="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
               <span>Time to Break-Even</span>
-              <span className="text-[#1d4ed8]">{monthlyKm} km/month</span>
+              <span className="text-[#0f4c81]">{monthlyKm} km/month</span>
             </div>
 
-            <div className="text-4xl sm:text-5xl font-black text-[#1d4ed8] font-['Unbounded',sans-serif] tracking-tight mb-2">
+            <div className="text-4xl sm:text-5xl font-black text-[#0f4c81] font-['Unbounded',sans-serif] tracking-tight mb-2">
               {breakEvenYears} <span className="text-xl sm:text-2xl font-normal text-slate-500 font-sans">Years</span>
             </div>
 
-            <p className="text-xs text-[#475569] dark:text-[#9aa7bd] font-medium mb-5">
+            <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] font-medium mb-5">
               At {monthlyKm} km/mo, you will recover the {formatRupees(pricePremiumRupees)} EV premium after driving <b>{breakEvenKm.toLocaleString('en-IN')} km</b> ({breakEvenMonths} months).
             </p>
 
             {/* Side-by-side Cost / KM */}
-            <div className="grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#172033]/10 dark:border-white/10 text-center mb-5">
+            <div className="grid grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-[#0c1b2a]/10 dark:border-white/10 text-center mb-5">
               <div>
                 <div className="text-[10px] text-slate-400 font-medium">EV Running Cost</div>
                 <div className="text-lg font-bold text-blue-500 font-['Unbounded',sans-serif]">
@@ -248,7 +248,7 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
             </div>
 
             {/* Savings Metrics List */}
-            <div className="space-y-2 text-xs pb-4 border-b border-[#172033]/10 dark:border-white/10">
+            <div className="space-y-2 text-xs pb-4 border-b border-[#0c1b2a]/10 dark:border-white/10">
               <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
                 <span>Monthly Fuel Bill Savings:</span>
                 <span className="font-bold text-blue-500 font-['Unbounded',sans-serif]">{formatRupees(monthlySavings)} / mo</span>
@@ -265,8 +265,8 @@ export const EvBreakEvenSimulator: React.FC<EvBreakEvenSimulatorProps> = ({
           </div>
 
           {/* 5-Year Pocket Impact */}
-          <div className="mt-5 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#172033]/10 dark:border-white/10">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#172033] dark:text-white mb-1">
+          <div className="mt-5 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#0c1b2a]/10 dark:border-white/10">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0c1b2a] dark:text-white mb-1">
               <CheckCircle2 className="w-4 h-4 text-blue-500 shrink-0" />
               <span>5-Year Net Pocket Impact:</span>
             </div>

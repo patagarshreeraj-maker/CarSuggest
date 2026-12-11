@@ -47,7 +47,7 @@ export const AuthCallbackPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin')}
-            className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+            className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
           >
             Back to sign in
           </button>
@@ -58,7 +58,7 @@ export const AuthCallbackPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin')}
-            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb]"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0f4c81] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#0f4c81] transition-all hover:bg-[#0b3a63]"
           >
             Try another sign-in method
             <ArrowRight className="h-4 w-4" />
@@ -75,8 +75,8 @@ export const AuthCallbackPage: React.FC = () => {
       subtitle="Hang tight while we create your CarSuggest session."
     >
       <div className="flex flex-col items-center gap-4 py-6">
-        <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#1d4ed8]/25 border-t-[#1d4ed8]" />
-        <p className="text-[12.5px] text-[#475569] dark:text-[#9aa7bd]">
+        <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#0f4c81]/25 border-t-[#0f4c81]" />
+        <p className="text-[12.5px] text-[#4b5c6b] dark:text-[#94a6b8]">
           This usually takes less than two seconds.
         </p>
       </div>

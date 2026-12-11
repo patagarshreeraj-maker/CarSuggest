@@ -344,15 +344,15 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1d4ed8]/10 text-[#1d4ed8] border border-[#1d4ed8]/20">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0f4c81]/10 text-[#0f4c81] border border-[#0f4c81]/20">
               {cars.length} Verified Cars
             </span>
-            <span className="text-xs text-[#475569] dark:text-[#9aa7bd]">• Indian Market 2025-2026</span>
+            <span className="text-xs text-[#4b5c6b] dark:text-[#94a6b8]">• Indian Market 2025-2026</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif] mt-1 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0c1b2a] dark:text-[#e7eef6] font-['Unbounded',sans-serif] mt-1 tracking-tight">
             Explore All Vehicles
           </h2>
-          <p className="text-xs text-[#475569] dark:text-[#9aa7bd] mt-0.5">
+          <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] mt-0.5">
             Filter by fuel type, crash test safety rating, budget, seating, and compare real specs side-by-side.
           </p>
         </div>
@@ -366,7 +366,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search Tata, Creta, Hybrid, SUV..."
-              className="w-full bg-white dark:bg-slate-900 border border-[#172033]/15 dark:border-white/15 rounded-full pl-9 pr-8 py-2 text-xs text-[#172033] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#1d4ed8] transition-colors"
+              className="w-full bg-white dark:bg-slate-900 border border-[#0c1b2a]/15 dark:border-white/15 rounded-full pl-9 pr-8 py-2 text-xs text-[#0c1b2a] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0f4c81] transition-colors"
             />
             {searchTerm && (
               <button
@@ -380,9 +380,9 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
 
           <button
             onClick={onOpenFinder}
-            className="flex items-center gap-1.5 px-4 py-2 bg-[#172033] dark:bg-[#e7ecf5] hover:bg-black dark:hover:bg-white text-white dark:text-[#172033] font-bold text-xs rounded-full transition-all cursor-pointer shrink-0 shadow-sm hover:shadow-[0_8px_20px_-4px_#1d4ed8]"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#0c1b2a] dark:bg-[#e7eef6] hover:bg-black dark:hover:bg-white text-white dark:text-[#0c1b2a] font-bold text-xs rounded-full transition-all cursor-pointer shrink-0 shadow-sm hover:shadow-[0_8px_20px_-4px_#0f4c81]"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#1d4ed8]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#0f4c81]" />
             <span className="hidden sm:inline">AI Match Finder</span>
           </button>
         </div>
@@ -394,11 +394,11 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
           onClick={() => handlePresetSelect('all')}
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
             activePreset === 'all' && activeFiltersCount === 0
-              ? 'bg-[#172033] text-white dark:bg-white dark:text-[#172033] shadow-sm font-bold'
-              : 'bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-white border border-[#172033]/10 dark:border-white/10'
+              ? 'bg-[#0c1b2a] text-white dark:bg-white dark:text-[#0c1b2a] shadow-sm font-bold'
+              : 'bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-white border border-[#0c1b2a]/10 dark:border-white/10'
           }`}
         >
-          <CarIcon className="w-3.5 h-3.5 text-[#1d4ed8]" />
+          <CarIcon className="w-3.5 h-3.5 text-[#0f4c81]" />
           <span>All Cars ({cars.length})</span>
         </button>
 

@@ -79,7 +79,7 @@ export const SignUpPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/signin')}
-              className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+              className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
             >
               Sign in
             </button>
@@ -92,8 +92,8 @@ export const SignUpPage: React.FC = () => {
             your CarSuggest account.
           </AuthAlert>
 
-          <div className="rounded-2xl border border-[#172033]/10 bg-[#172033]/[0.03] p-4 text-[12px] leading-relaxed text-[#475569] dark:border-white/10 dark:bg-white/[0.04] dark:text-[#9aa7bd]">
-            <p className="font-bold text-[#172033] dark:text-[#e7ecf5]">Didn&apos;t get the email?</p>
+          <div className="rounded-2xl border border-[#0c1b2a]/10 bg-[#0c1b2a]/[0.03] p-4 text-[12px] leading-relaxed text-[#4b5c6b] dark:border-white/10 dark:bg-white/[0.04] dark:text-[#94a6b8]">
+            <p className="font-bold text-[#0c1b2a] dark:text-[#e7eef6]">Didn&apos;t get the email?</p>
             <ul className="mt-2 list-disc space-y-1 pl-4">
               <li>Check the spam or promotions folder.</li>
               <li>Make sure the address is spelled correctly.</li>
@@ -104,7 +104,7 @@ export const SignUpPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin')}
-            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb]"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0f4c81] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#0f4c81] transition-all hover:bg-[#0b3a63]"
           >
             Continue to sign in
             <ArrowRight className="h-4 w-4" />
@@ -125,7 +125,7 @@ export const SignUpPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin')}
-            className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+            className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
           >
             Sign in
           </button>
@@ -187,12 +187,12 @@ export const SignUpPage: React.FC = () => {
           />
 
           <div>
-            <label className="flex cursor-pointer items-start gap-2.5 text-[11.5px] leading-relaxed text-[#475569] dark:text-[#9aa7bd]">
+            <label className="flex cursor-pointer items-start gap-2.5 text-[11.5px] leading-relaxed text-[#4b5c6b] dark:text-[#94a6b8]">
               <input
                 type="checkbox"
                 checked={acceptedTerms}
                 onChange={(event) => setAcceptedTerms(event.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#172033]/25 accent-[#1d4ed8]"
+                className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#0c1b2a]/25 accent-[#0f4c81]"
               />
               <span>
                 I agree to the CarSuggest terms of use and privacy policy, and to receiving
@@ -209,7 +209,7 @@ export const SignUpPage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0f4c81] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#0f4c81] transition-all hover:bg-[#0b3a63] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/70 border-t-transparent" />

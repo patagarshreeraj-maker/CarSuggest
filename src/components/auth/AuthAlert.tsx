@@ -18,7 +18,7 @@ const STYLES: Record<AlertVariant, { box: string; icon: React.ReactNode }> = {
     icon: <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />,
   },
   info: {
-    box: 'border-[#1d4ed8]/25 bg-[#1d4ed8]/10 text-[#b3410f] dark:text-[#b9cdff]',
+    box: 'border-[#0f4c81]/25 bg-[#0f4c81]/10 text-[#b3410f] dark:text-[#c9dcf0]',
     icon: <Info className="mt-0.5 h-4 w-4 shrink-0" />,
   },
 };

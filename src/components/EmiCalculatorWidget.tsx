@@ -109,23 +109,23 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
   const formatLakhs = (valRupees: number) => (valRupees / 100000).toFixed(2) + 'L';
 
   return (
-    <div className={`p-5 md:p-8 rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-xl ${className}`}>
+    <div className={`p-5 md:p-8 rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-xl ${className}`}>
       {/* Header */}
       <div className="flex items-center justify-between gap-3 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-[#1d4ed8] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[#0f4c81]/10 border border-[#0f4c81]/20 text-[#0f4c81] flex items-center justify-center">
             <Calculator className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif] flex items-center gap-2">
+            <h3 className="text-lg font-bold text-[#0c1b2a] dark:text-[#e7eef6] font-['Unbounded',sans-serif] flex items-center gap-2">
               <span>Car Loan & EMI Calculator</span>
               {carName && <span className="text-xs font-normal text-slate-500 font-sans">for {carName}</span>}
             </h3>
-            <p className="text-xs text-[#475569] dark:text-[#9aa7bd]">Current Indian bank interest rates & 5-year repayment schedule</p>
+            <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8]">Current Indian bank interest rates & 5-year repayment schedule</p>
           </div>
         </div>
 
-        <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/20 text-[#1d4ed8] text-xs font-bold">
+        <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f4c81]/10 border border-[#0f4c81]/20 text-[#0f4c81] text-xs font-bold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Real-time Math</span>
         </div>
@@ -136,10 +136,10 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
         {/* Left Column: Sliders & Controls */}
         <div className="space-y-5">
           {/* 1. Vehicle Price */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
             <div className="flex items-center justify-between text-xs font-semibold mb-2">
-              <span className="text-[#475569] dark:text-[#9aa7bd]">Ex-Showroom Price</span>
-              <span className="text-[#172033] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">
+              <span className="text-[#4b5c6b] dark:text-[#94a6b8]">Ex-Showroom Price</span>
+              <span className="text-[#0c1b2a] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">
                 {formatRupees(vehiclePriceRupees)} <small className="font-sans font-normal text-xs text-slate-500">({vehiclePriceLakh.toFixed(2)}L)</small>
               </span>
             </div>
@@ -150,7 +150,7 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
               step="0.25"
               value={vehiclePriceLakh}
               onChange={(e) => setVehiclePriceLakh(parseFloat(e.target.value))}
-              className="w-full accent-[#1d4ed8] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+              className="w-full accent-[#0f4c81] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
             <div className="flex justify-between text-[10px] text-slate-400 mt-1.5 font-medium">
               <span>₹3 Lakhs</span>
@@ -160,10 +160,10 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
           </div>
 
           {/* 2. Down Payment */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
             <div className="flex items-center justify-between text-xs font-semibold mb-2">
-              <span className="text-[#475569] dark:text-[#9aa7bd]">Down Payment ({downPaymentPercent}%)</span>
-              <span className="text-[#1d4ed8] font-bold font-['Unbounded',sans-serif] text-sm">{formatRupees(downPaymentRupees)}</span>
+              <span className="text-[#4b5c6b] dark:text-[#94a6b8]">Down Payment ({downPaymentPercent}%)</span>
+              <span className="text-[#0f4c81] font-bold font-['Unbounded',sans-serif] text-sm">{formatRupees(downPaymentRupees)}</span>
             </div>
             <input
               type="range"
@@ -172,7 +172,7 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
               step="5"
               value={downPaymentPercent}
               onChange={(e) => setDownPaymentPercent(parseInt(e.target.value, 10))}
-              className="w-full accent-[#1d4ed8] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+              className="w-full accent-[#0f4c81] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
             <div className="flex items-center gap-1.5 mt-2.5">
               {[15, 20, 30, 50].map((pct) => (
@@ -181,7 +181,7 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
                   onClick={() => setDownPaymentPercent(pct)}
                   className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                     downPaymentPercent === pct
-                      ? 'border-[#1d4ed8] bg-[#1d4ed8]/15 text-[#1d4ed8]'
+                      ? 'border-[#0f4c81] bg-[#0f4c81]/15 text-[#0f4c81]'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-400'
                   }`}
                 >
@@ -193,10 +193,10 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
           </div>
 
           {/* 3. Loan Tenure */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
             <div className="flex items-center justify-between text-xs font-semibold mb-2">
-              <span className="text-[#475569] dark:text-[#9aa7bd]">Loan Tenure</span>
-              <span className="text-[#172033] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">
+              <span className="text-[#4b5c6b] dark:text-[#94a6b8]">Loan Tenure</span>
+              <span className="text-[#0c1b2a] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">
                 {tenureYears} Years <small className="font-sans font-normal text-xs text-slate-500">({tenureMonths} mo)</small>
               </span>
             </div>
@@ -207,7 +207,7 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
               step="1"
               value={tenureYears}
               onChange={(e) => setTenureYears(parseInt(e.target.value, 10))}
-              className="w-full accent-[#1d4ed8] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+              className="w-full accent-[#0f4c81] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
             <div className="flex items-center gap-1.5 mt-2.5">
               {[3, 4, 5, 7].map((yr) => (
@@ -216,7 +216,7 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
                   onClick={() => setTenureYears(yr)}
                   className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                     tenureYears === yr
-                      ? 'border-[#1d4ed8] bg-[#1d4ed8]/15 text-[#1d4ed8]'
+                      ? 'border-[#0f4c81] bg-[#0f4c81]/15 text-[#0f4c81]'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-400'
                   }`}
                 >
@@ -227,10 +227,10 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
           </div>
 
           {/* 4. Interest Rate & Bank Presets */}
-          <div className="p-4 rounded-2xl bg-[#f7f9fc]/50 dark:bg-slate-800/50 border border-[#172033]/5 dark:border-white/5">
+          <div className="p-4 rounded-2xl bg-[#f5f7fa]/50 dark:bg-slate-800/50 border border-[#0c1b2a]/5 dark:border-white/5">
             <div className="flex items-center justify-between text-xs font-semibold mb-2">
-              <span className="text-[#475569] dark:text-[#9aa7bd]">Interest Rate (p.a.)</span>
-              <span className="text-[#172033] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">{interestRate.toFixed(2)}%</span>
+              <span className="text-[#4b5c6b] dark:text-[#94a6b8]">Interest Rate (p.a.)</span>
+              <span className="text-[#0c1b2a] dark:text-white font-bold font-['Unbounded',sans-serif] text-sm">{interestRate.toFixed(2)}%</span>
             </div>
             <input
               type="range"
@@ -239,7 +239,7 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
               step="0.05"
               value={interestRate}
               onChange={(e) => setInterestRate(parseFloat(e.target.value))}
-              className="w-full accent-[#1d4ed8] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
+              className="w-full accent-[#0f4c81] h-2 bg-slate-200 dark:bg-slate-700 rounded-lg cursor-pointer"
             />
 
             {/* Popular Banks */}
@@ -250,12 +250,12 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
                   onClick={() => setInterestRate(b.rate)}
                   className={`p-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
                     interestRate === b.rate
-                      ? 'border-[#1d4ed8] bg-[#1d4ed8]/15 text-[#1d4ed8]'
+                      ? 'border-[#0f4c81] bg-[#0f4c81]/15 text-[#0f4c81]'
                       : 'border-slate-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70 hover:border-slate-400'
                   }`}
                 >
                   <p className="text-[10px] text-slate-500 truncate font-medium">{b.name}</p>
-                  <p className="text-xs font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif]">{b.rate}%</p>
+                  <p className="text-xs font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif]">{b.rate}%</p>
                 </button>
               ))}
             </div>
@@ -263,33 +263,33 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
         </div>
 
         {/* Right Column: Output Card & Visual Breakdown */}
-        <div className="flex flex-col justify-between p-6 rounded-3xl bg-[#f7f9fc]/80 dark:bg-slate-800/80 border border-[#172033]/10 dark:border-white/10">
+        <div className="flex flex-col justify-between p-6 rounded-3xl bg-[#f5f7fa]/80 dark:bg-slate-800/80 border border-[#0c1b2a]/10 dark:border-white/10">
           <div>
-            <span className="text-[11px] font-bold text-[#475569] dark:text-[#9aa7bd] uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-[#4b5c6b] dark:text-[#94a6b8] uppercase tracking-wider">
               Estimated Monthly EMI
             </span>
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#1d4ed8] font-['Unbounded',sans-serif] tracking-tight mt-1 mb-5">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#0f4c81] font-['Unbounded',sans-serif] tracking-tight mt-1 mb-5">
               {formatRupees(monthlyEmi)}
               <span className="text-xs font-normal text-slate-500 font-sans tracking-normal ml-2">/ month</span>
             </div>
 
             {/* Metrics Breakdown */}
-            <div className="space-y-3 text-xs pb-5 border-b border-[#172033]/10 dark:border-white/10">
+            <div className="space-y-3 text-xs pb-5 border-b border-[#0c1b2a]/10 dark:border-white/10">
               <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
                 <span>Principal Loan:</span>
-                <span className="font-bold text-[#172033] dark:text-white">{formatRupees(principalLoanAmount)}</span>
+                <span className="font-bold text-[#0c1b2a] dark:text-white">{formatRupees(principalLoanAmount)}</span>
               </div>
               <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
                 <span>Total Interest:</span>
-                <span className="font-bold text-[#1d4ed8]">{formatRupees(totalInterest)}</span>
+                <span className="font-bold text-[#0f4c81]">{formatRupees(totalInterest)}</span>
               </div>
               <div className="flex justify-between items-center text-slate-600 dark:text-slate-300">
                 <span>Down Payment:</span>
-                <span className="font-bold text-[#172033] dark:text-white">{formatRupees(downPaymentRupees)}</span>
+                <span className="font-bold text-[#0c1b2a] dark:text-white">{formatRupees(downPaymentRupees)}</span>
               </div>
               <div className="flex justify-between items-center text-slate-800 dark:text-slate-100 pt-1.5 font-semibold">
                 <span>Total Out-of-Pocket:</span>
-                <span className="font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif] text-sm">{formatRupees(totalPayable)}</span>
+                <span className="font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] text-sm">{formatRupees(totalPayable)}</span>
               </div>
             </div>
 
@@ -297,30 +297,30 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
             <div className="mt-5">
               <div className="flex justify-between text-[11px] font-semibold text-slate-500 mb-2">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#172033] dark:bg-white" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0c1b2a] dark:bg-white" />
                   Principal ({principalRatio}%)
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#1d4ed8]" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0f4c81]" />
                   Interest ({interestRatio}%)
                 </span>
               </div>
               <div className="h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden flex">
-                <div style={{ width: `${principalRatio}%` }} className="bg-[#172033] dark:bg-white h-full" />
-                <div style={{ width: `${interestRatio}%` }} className="bg-[#1d4ed8] h-full" />
+                <div style={{ width: `${principalRatio}%` }} className="bg-[#0c1b2a] dark:bg-white h-full" />
+                <div style={{ width: `${interestRatio}%` }} className="bg-[#0f4c81] h-full" />
               </div>
             </div>
           </div>
 
           {/* Affordability Rule Advice */}
-          <div className="mt-6 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#172033]/10 dark:border-white/10">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#172033] dark:text-white mb-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#1d4ed8] shrink-0" />
+          <div className="mt-6 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#0c1b2a]/10 dark:border-white/10">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#0c1b2a] dark:text-white mb-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#0f4c81] shrink-0" />
               <span>Recommended Monthly Income</span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
               To keep car EMI within healthy financial limits (max 10% of monthly income), a gross salary of{' '}
-              <b className="text-[#172033] dark:text-white font-bold">{formatRupees(recommendedMonthlySalary)}/mo</b> is ideal.
+              <b className="text-[#0c1b2a] dark:text-white font-bold">{formatRupees(recommendedMonthlySalary)}/mo</b> is ideal.
             </p>
           </div>
         </div>
@@ -328,13 +328,13 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
 
       {/* Accordion: Year-by-Year Amortization Schedule */}
       {!compact && (
-        <div className="mt-8 pt-5 border-t border-[#172033]/10 dark:border-white/10">
+        <div className="mt-8 pt-5 border-t border-[#0c1b2a]/10 dark:border-white/10">
           <button
             onClick={() => setShowAmortization(!showAmortization)}
-            className="w-full flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-[#1d4ed8] transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-[#0f4c81] transition-colors cursor-pointer"
           >
             <span className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#1d4ed8]" />
+              <Calendar className="w-4 h-4 text-[#0f4c81]" />
               <span>View {tenureYears}-Year Loan Repayment Schedule (Amortization)</span>
             </span>
             {showAmortization ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -356,8 +356,8 @@ export const EmiCalculatorWidget: React.FC<EmiCalculatorWidgetProps> = ({
                   {amortizationSchedule.map((row) => (
                     <tr key={row.year} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
                       <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white">Year {row.year}</td>
-                      <td className="py-2.5 px-3 text-[#172033] dark:text-white font-semibold">{formatRupees(row.principalPaid)}</td>
-                      <td className="py-2.5 px-3 text-[#1d4ed8] font-semibold">{formatRupees(row.interestPaid)}</td>
+                      <td className="py-2.5 px-3 text-[#0c1b2a] dark:text-white font-semibold">{formatRupees(row.principalPaid)}</td>
+                      <td className="py-2.5 px-3 text-[#0f4c81] font-semibold">{formatRupees(row.interestPaid)}</td>
                       <td className="py-2.5 px-3 font-bold text-slate-800 dark:text-slate-200">
                         {formatRupees(row.principalPaid + row.interestPaid)}
                       </td>

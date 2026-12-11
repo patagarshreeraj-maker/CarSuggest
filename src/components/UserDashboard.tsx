@@ -84,40 +84,40 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: 'easeOut' }}
-        className="rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-sm"
+        className="rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-sm"
       >
-        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#1d4ed8]/10 blur-[100px] pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#0f4c81]/10 blur-[100px] pointer-events-none" />
         <div className="flex flex-col sm:flex-row sm:items-center gap-5 relative">
           {avatarUrl ? (
             <img
               src={avatarUrl}
               alt={firstName}
-              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-[#1d4ed8]/40 shadow-lg object-cover"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-[#0f4c81]/40 shadow-lg object-cover"
             />
           ) : (
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#172033] dark:bg-white flex items-center justify-center text-white dark:text-[#172033] font-extrabold text-3xl border-2 border-[#1d4ed8]/40 shadow-lg">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#0c1b2a] dark:bg-white flex items-center justify-center text-white dark:text-[#0c1b2a] font-extrabold text-3xl border-2 border-[#0f4c81]/40 shadow-lg">
               {firstName.charAt(0).toUpperCase()}
             </div>
           )}
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#1d4ed8]">
+            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#0f4c81]">
               <LayoutDashboard className="w-3.5 h-3.5" />
               CarSuggest Member Dashboard
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif] mt-1 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0c1b2a] dark:text-[#e7eef6] font-['Unbounded',sans-serif] mt-1 tracking-tight">
               Welcome back, {firstName} 👋
             </h1>
-            <div className="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1.5 text-xs text-[#475569] dark:text-[#9aa7bd]">
+            <div className="flex items-center flex-wrap gap-x-4 gap-y-1 mt-1.5 text-xs text-[#4b5c6b] dark:text-[#94a6b8]">
               {email && <span className="flex items-center gap-1.5 truncate">{email}</span>}
               {memberSince && (
                 <span className="flex items-center gap-1.5">
-                  <CalendarDays className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                  <CalendarDays className="w-3.5 h-3.5 text-[#0f4c81]" />
                   Member since {formatDate(memberSince)}
                 </span>
               )}
               {userPreferences && (
                 <span className="flex items-center gap-1.5">
-                  <Wallet className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                  <Wallet className="w-3.5 h-3.5 text-[#0f4c81]" />
                   ₹{userPreferences.budgetMinLakh}–{userPreferences.budgetMaxLakh}L · {userPreferences.primaryUsage}
                 </span>
               )}
@@ -125,9 +125,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           </div>
           <button
             onClick={onStartFinder}
-            className="shrink-0 flex items-center gap-2 px-5 py-2.5 bg-[#172033] dark:bg-[#e7ecf5] hover:bg-black dark:hover:bg-white text-white dark:text-[#172033] font-bold text-xs rounded-full shadow-lg hover:shadow-[0_8px_20px_-4px_#1d4ed8] transition-all cursor-pointer"
+            className="shrink-0 flex items-center gap-2 px-5 py-2.5 bg-[#0c1b2a] dark:bg-[#e7eef6] hover:bg-black dark:hover:bg-white text-white dark:text-[#0c1b2a] font-bold text-xs rounded-full shadow-lg hover:shadow-[0_8px_20px_-4px_#0f4c81] transition-all cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
+            <Sparkles className="w-4 h-4 text-[#0f4c81]" />
             New AI Search
           </button>
         </div>

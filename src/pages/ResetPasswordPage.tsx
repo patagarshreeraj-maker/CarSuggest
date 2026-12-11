@@ -72,7 +72,7 @@ export const ResetPasswordPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin')}
-            className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+            className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
           >
             Back to sign in
           </button>
@@ -83,7 +83,7 @@ export const ResetPasswordPage: React.FC = () => {
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-300">
               <ShieldAlert className="h-6 w-6" />
             </span>
-            <p className="text-[12.5px] leading-relaxed text-[#475569] dark:text-[#9aa7bd]">
+            <p className="text-[12.5px] leading-relaxed text-[#4b5c6b] dark:text-[#94a6b8]">
               {link.errorDescription || 'Request a fresh link and open it in this browser.'}
             </p>
           </div>
@@ -91,7 +91,7 @@ export const ResetPasswordPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/forgot-password')}
-            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb]"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0f4c81] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#0f4c81] transition-all hover:bg-[#0b3a63]"
           >
             Request a new link
             <ArrowRight className="h-4 w-4" />
@@ -111,7 +111,7 @@ export const ResetPasswordPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin')}
-            className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+            className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
           >
             Need help? Contact support
           </button>
@@ -125,7 +125,7 @@ export const ResetPasswordPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('/signin?reset=1', { replace: true })}
-            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb]"
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0f4c81] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#0f4c81] transition-all hover:bg-[#0b3a63]"
           >
             Continue to sign in
             <ArrowRight className="h-4 w-4" />
@@ -144,7 +144,7 @@ export const ResetPasswordPage: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/signin')}
-          className="cursor-pointer font-bold text-[#1d4ed8] transition hover:text-[#1e40af]"
+          className="cursor-pointer font-bold text-[#0f4c81] transition hover:text-[#082c4b]"
         >
           Back to sign in
         </button>
@@ -181,7 +181,7 @@ export const ResetPasswordPage: React.FC = () => {
         <button
           type="submit"
           disabled={submitting}
-          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#0f4c81] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#0f4c81] transition-all hover:bg-[#0b3a63] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/70 border-t-transparent" />

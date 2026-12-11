@@ -113,20 +113,20 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[460px] flex flex-col justify-between bg-[#f8fafc] dark:bg-[#0b1120] border-l border-[#172033]/10 dark:border-white/10 shadow-[-24px_0_60px_-24px_rgba(23,32,51,0.45)] text-[#172033] dark:text-[#e7ecf5] font-['Hanken_Grotesk',system-ui,sans-serif] overflow-hidden">
+    <div className="fixed inset-y-0 right-0 z-50 w-full sm:w-[460px] flex flex-col justify-between bg-[#f8fafc] dark:bg-[#0b1120] border-l border-[#0c1b2a]/10 dark:border-white/10 shadow-[-24px_0_60px_-24px_rgba(12,27,42,0.45)] text-[#0c1b2a] dark:text-[#e7eef6] font-['Hanken_Grotesk',system-ui,sans-serif] overflow-hidden">
       {/* Top Header */}
-      <div className="shrink-0 px-4 py-3.5 border-b border-[#172033]/10 dark:border-white/10 bg-white/85 dark:bg-[#0d1526]/85 backdrop-blur">
+      <div className="shrink-0 px-4 py-3.5 border-b border-[#0c1b2a]/10 dark:border-white/10 bg-white/85 dark:bg-[#0a1725]/85 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#1d4ed8]/12 dark:bg-[#1d4ed8]/20 border border-[#1d4ed8]/30 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
+            <div className="w-9 h-9 rounded-xl bg-[#0f4c81]/12 dark:bg-[#0f4c81]/20 border border-[#0f4c81]/30 flex items-center justify-center shrink-0">
+              <Sparkles className="w-4 h-4 text-[#0f4c81]" />
             </div>
             <div className="min-w-0">
               <div className="font-['Unbounded',sans-serif] text-[13px] font-bold tracking-tight flex items-center gap-2 truncate">
                 CarSuggest AI
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1d4ed8] animate-pulse shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0f4c81] animate-pulse shrink-0" />
               </div>
-              <div className="text-[10px] text-[#475569] dark:text-[#9aa7bd] tracking-wide">
+              <div className="text-[10px] text-[#4b5c6b] dark:text-[#94a6b8] tracking-wide">
                 Verified Indian market specs
               </div>
             </div>
@@ -135,7 +135,7 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
           <button
             onClick={onClose}
             aria-label="Close chat"
-            className="p-1.5 rounded-lg text-[#475569] dark:text-[#9aa7bd] hover:text-[#172033] dark:hover:text-white hover:bg-[#172033]/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-lg text-[#4b5c6b] dark:text-[#94a6b8] hover:text-[#0c1b2a] dark:hover:text-white hover:bg-[#0c1b2a]/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -152,24 +152,24 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
               className={`flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
             >
               {!isUser && (
-                <div className="w-7 h-7 rounded-lg bg-[#1d4ed8]/12 dark:bg-[#1d4ed8]/20 border border-[#1d4ed8]/25 flex items-center justify-center shrink-0 mt-0.5">
-                  <Bot className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                <div className="w-7 h-7 rounded-lg bg-[#0f4c81]/12 dark:bg-[#0f4c81]/20 border border-[#0f4c81]/25 flex items-center justify-center shrink-0 mt-0.5">
+                  <Bot className="w-3.5 h-3.5 text-[#0f4c81]" />
                 </div>
               )}
 
               <div
                 className={`max-w-[85%] px-3.5 py-3 rounded-2xl text-[12.5px] leading-relaxed ${
                   isUser
-                    ? 'bg-[#172033] dark:bg-[#e7ecf5] text-white dark:text-[#172033] font-medium rounded-br-md shadow-sm'
-                    : 'bg-white dark:bg-white/[0.06] border border-[#172033]/10 dark:border-white/10 text-[#172033] dark:text-[#e7ecf5] rounded-bl-md shadow-sm'
+                    ? 'bg-[#0c1b2a] dark:bg-[#e7eef6] text-white dark:text-[#0c1b2a] font-medium rounded-br-md shadow-sm'
+                    : 'bg-white dark:bg-white/[0.06] border border-[#0c1b2a]/10 dark:border-white/10 text-[#0c1b2a] dark:text-[#e7eef6] rounded-bl-md shadow-sm'
                 }`}
               >
                 <div className="whitespace-pre-wrap">{msg.content}</div>
                 <div
                   className={`text-[9px] mt-1.5 tracking-wide ${
                     isUser
-                      ? 'text-white/55 dark:text-[#172033]/55'
-                      : 'text-[#475569] dark:text-[#9aa7bd]'
+                      ? 'text-white/55 dark:text-[#0c1b2a]/55'
+                      : 'text-[#4b5c6b] dark:text-[#94a6b8]'
                   }`}
                 >
                   {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -177,8 +177,8 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
               </div>
 
               {isUser && (
-                <div className="w-7 h-7 rounded-lg bg-[#172033] dark:bg-[#e7ecf5] flex items-center justify-center shrink-0 mt-0.5">
-                  <User className="w-3.5 h-3.5 text-white dark:text-[#172033]" />
+                <div className="w-7 h-7 rounded-lg bg-[#0c1b2a] dark:bg-[#e7eef6] flex items-center justify-center shrink-0 mt-0.5">
+                  <User className="w-3.5 h-3.5 text-white dark:text-[#0c1b2a]" />
                 </div>
               )}
             </div>
@@ -187,14 +187,14 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
 
         {isTyping && (
           <div className="flex gap-2.5 items-start">
-            <div className="w-7 h-7 rounded-lg bg-[#1d4ed8]/12 dark:bg-[#1d4ed8]/20 flex items-center justify-center shrink-0">
-              <Bot className="w-3.5 h-3.5 text-[#1d4ed8] animate-spin" />
+            <div className="w-7 h-7 rounded-lg bg-[#0f4c81]/12 dark:bg-[#0f4c81]/20 flex items-center justify-center shrink-0">
+              <Bot className="w-3.5 h-3.5 text-[#0f4c81] animate-spin" />
             </div>
-            <div className="px-3.5 py-3 rounded-2xl rounded-bl-md bg-white dark:bg-white/[0.06] border border-[#172033]/10 dark:border-white/10 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1d4ed8] animate-bounce" style={{ animationDelay: '0ms' }} />
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1d4ed8] animate-bounce" style={{ animationDelay: '150ms' }} />
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1d4ed8] animate-bounce" style={{ animationDelay: '300ms' }} />
-              <span className="text-[11px] text-[#475569] dark:text-[#9aa7bd] ml-1">Consulting car database...</span>
+            <div className="px-3.5 py-3 rounded-2xl rounded-bl-md bg-white dark:bg-white/[0.06] border border-[#0c1b2a]/10 dark:border-white/10 flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0f4c81] animate-bounce" style={{ animationDelay: '0ms' }} />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0f4c81] animate-bounce" style={{ animationDelay: '150ms' }} />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0f4c81] animate-bounce" style={{ animationDelay: '300ms' }} />
+              <span className="text-[11px] text-[#4b5c6b] dark:text-[#94a6b8] ml-1">Consulting car database...</span>
             </div>
           </div>
         )}
@@ -204,8 +204,8 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
 
       {/* Suggested Starter Prompts (if few messages) */}
       {messages.length <= 2 && (
-        <div className="shrink-0 px-3.5 py-3 border-t border-[#172033]/10 dark:border-white/10 space-y-1.5">
-          <div className="font-['Unbounded',sans-serif] text-[9px] font-bold text-[#475569] dark:text-[#9aa7bd] uppercase tracking-[0.16em]">
+        <div className="shrink-0 px-3.5 py-3 border-t border-[#0c1b2a]/10 dark:border-white/10 space-y-1.5">
+          <div className="font-['Unbounded',sans-serif] text-[9px] font-bold text-[#4b5c6b] dark:text-[#94a6b8] uppercase tracking-[0.16em]">
             Suggested inquiries
           </div>
           <div className="flex flex-col gap-1.5">
@@ -213,7 +213,7 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
               <button
                 key={idx}
                 onClick={() => handleSendMessage(q)}
-                className="text-left text-[11px] text-[#172033] dark:text-[#e7ecf5] bg-white dark:bg-white/[0.06] hover:bg-[#1d4ed8]/10 dark:hover:bg-[#1d4ed8]/15 hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8] p-2.5 rounded-xl border border-[#172033]/10 dark:border-white/10 transition-colors truncate cursor-pointer"
+                className="text-left text-[11px] text-[#0c1b2a] dark:text-[#e7eef6] bg-white dark:bg-white/[0.06] hover:bg-[#0f4c81]/10 dark:hover:bg-[#0f4c81]/15 hover:border-[#0f4c81]/40 hover:text-[#0f4c81] p-2.5 rounded-xl border border-[#0c1b2a]/10 dark:border-white/10 transition-colors truncate cursor-pointer"
               >
                 "{q}"
               </button>
@@ -223,7 +223,7 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
       )}
 
       {/* Message Input Box */}
-      <div className="shrink-0 p-3.5 border-t border-[#172033]/10 dark:border-white/10 bg-white/85 dark:bg-[#0d1526]/85 backdrop-blur">
+      <div className="shrink-0 p-3.5 border-t border-[#0c1b2a]/10 dark:border-white/10 bg-white/85 dark:bg-[#0a1725]/85 backdrop-blur">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -236,7 +236,7 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder="Ask about mileage, safety, EMI, variants..."
-            className="flex-1 min-w-0 bg-[#f8fafc] dark:bg-white/[0.06] border border-[#172033]/12 dark:border-white/12 focus:border-[#1d4ed8]/60 dark:focus:border-[#1d4ed8]/60 rounded-full px-4 py-2.5 text-xs text-[#172033] dark:text-white placeholder-[#475569] dark:placeholder-[#9aa7bd] focus:outline-none transition-colors"
+            className="flex-1 min-w-0 bg-[#f8fafc] dark:bg-white/[0.06] border border-[#0c1b2a]/12 dark:border-white/12 focus:border-[#0f4c81]/60 dark:focus:border-[#0f4c81]/60 rounded-full px-4 py-2.5 text-xs text-[#0c1b2a] dark:text-white placeholder-[#4b5c6b] dark:placeholder-[#94a6b8] focus:outline-none transition-colors"
           />
           <button
             type="submit"
@@ -244,8 +244,8 @@ Would you like me to compare specific trims or calculate exact 5-year loan EMIs 
             aria-label="Send message"
             className={`p-2.5 rounded-full transition-all ${
               inputText.trim() && !isTyping
-                ? 'bg-[#1d4ed8] text-white hover:bg-[#1e40af] shadow-lg shadow-[#1d4ed8]/25 cursor-pointer'
-                : 'bg-[#172033]/8 dark:bg-white/10 text-[#475569] dark:text-[#9aa7bd] cursor-not-allowed'
+                ? 'bg-[#0f4c81] text-white hover:bg-[#082c4b] shadow-lg shadow-[#0f4c81]/25 cursor-pointer'
+                : 'bg-[#0c1b2a]/8 dark:bg-white/10 text-[#4b5c6b] dark:text-[#94a6b8] cursor-not-allowed'
             }`}
           >
             <Send className="w-4 h-4" />

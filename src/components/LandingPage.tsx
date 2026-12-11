@@ -212,7 +212,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen bg-[#e6ebf3] dark:bg-[#0b1220] text-[#172033] dark:text-[#e7ecf5] font-['Hanken_Grotesk',system-ui,sans-serif] overflow-x-hidden selection:bg-[#1d4ed8]/20 selection:text-[#1d4ed8]">
+    <div className="relative min-h-screen bg-[#e3e9f1] dark:bg-[#071320] text-[#0c1b2a] dark:text-[#e7eef6] font-['Hanken_Grotesk',system-ui,sans-serif] overflow-x-hidden selection:bg-[#0f4c81]/20 selection:text-[#0f4c81]">
       {/* 3D Scene in background */}
       <Suspense fallback={null}>
         <InteractiveCar3D
@@ -224,7 +224,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Radial glow follower */}
       <div
         ref={glowRef}
-        className="fixed top-0 left-0 w-[560px] h-[560px] -ml-[280px] -mt-[280px] rounded-full bg-[#1d4ed8]/15 blur-[120px] pointer-events-none z-0 transition-transform duration-100 ease-out"
+        className="fixed top-0 left-0 w-[560px] h-[560px] -ml-[280px] -mt-[280px] rounded-full bg-[#0f4c81]/15 blur-[120px] pointer-events-none z-0 transition-transform duration-100 ease-out"
       />
 
       {/* Scoped CSS styles matching landigpage.html */}
@@ -248,7 +248,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           position: absolute;
           inset: 0;
           width: 30px;
-          background: #1d4ed8;
+          background: #0f4c81;
           animation: cs-roll 1.2s linear infinite;
         }
         @keyframes cs-marquee {
@@ -261,7 +261,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         }
         .cs-r2:hover {
           padding-left: 24px;
-          background: linear-gradient(90deg, rgba(29,78,216,0.12), transparent);
+          background: linear-gradient(90deg, rgba(15,76,129,0.12), transparent);
         }
       `}</style>
 
@@ -270,20 +270,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* ── SECTION 1: HERO ── */}
         <section id="hero" className="min-h-screen px-[5vw] pt-[20vh] pb-[10vh] flex flex-col justify-center">
           <div className="max-w-4xl">
-            <h1 className="cs-font-display font-extrabold text-[clamp(2.4rem,6.4vw,5.4rem)] leading-[1.02] tracking-tight text-[#172033] dark:text-[#e7ecf5] mb-6">
+            <h1 className="cs-font-display font-extrabold text-[clamp(2.4rem,6.4vw,5.4rem)] leading-[1.02] tracking-tight text-[#0c1b2a] dark:text-[#e7eef6] mb-6">
               <span className="block overflow-hidden pb-1">
                 <span className="inline-block transform animate-[fadeIn_0.8s_ease-out_forwards]">
                   The right car
                 </span>
               </span>
               <span className="block overflow-hidden pb-1">
-                <span className="inline-block text-[#1d4ed8] transform animate-[fadeIn_1.0s_ease-out_forwards]">
+                <span className="inline-block text-[#0f4c81] transform animate-[fadeIn_1.0s_ease-out_forwards]">
                   for Indian roads.
                 </span>
               </span>
             </h1>
 
-            <p className="cs-rv text-base sm:text-lg text-[#475569] dark:text-[#9aa7bd] max-w-2xl leading-relaxed mb-8" style={{ '--d': '0.3s' } as React.CSSProperties}>
+            <p className="cs-rv text-base sm:text-lg text-[#4b5c6b] dark:text-[#94a6b8] max-w-2xl leading-relaxed mb-8" style={{ '--d': '0.3s' } as React.CSSProperties}>
               Search over 200 car models, answer four questions for a shortlist, or ask the AI consultant.
               Every car is checked for on-road price, ARAI mileage, Global and Bharat NCAP ratings and what it costs to own for five years.
             </p>
@@ -291,20 +291,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {/* Quick Search Form */}
             <form
               onSubmit={handleSearchSubmit}
-              className="cs-rv flex items-center gap-2 max-w-xl p-2 rounded-full border border-[#172033]/16 dark:border-white/16 bg-white/70 dark:bg-[#111a2c]/70 backdrop-blur-xl shadow-lg focus-within:border-[#1d4ed8] focus-within:ring-2 focus-within:ring-[#1d4ed8]/30 transition-all mb-4"
+              className="cs-rv flex items-center gap-2 max-w-xl p-2 rounded-full border border-[#0c1b2a]/16 dark:border-white/16 bg-white/70 dark:bg-[#0e1d2c]/70 backdrop-blur-xl shadow-lg focus-within:border-[#0f4c81] focus-within:ring-2 focus-within:ring-[#0f4c81]/30 transition-all mb-4"
               style={{ '--d': '0.5s' } as React.CSSProperties}
             >
-              <Search className="w-5 h-5 text-[#475569] dark:text-[#9aa7bd] ml-3 shrink-0" />
+              <Search className="w-5 h-5 text-[#4b5c6b] dark:text-[#94a6b8] ml-3 shrink-0" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search a car or ask a question (e.g. Creta vs Seltos)"
-                className="w-full bg-transparent px-2 py-1.5 text-sm text-[#172033] dark:text-[#e7ecf5] outline-none placeholder:text-[#475569]/70 dark:placeholder:text-[#9aa7bd]/70"
+                className="w-full bg-transparent px-2 py-1.5 text-sm text-[#0c1b2a] dark:text-[#e7eef6] outline-none placeholder:text-[#4b5c6b]/70 dark:placeholder:text-[#94a6b8]/70"
               />
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-full bg-[#172033] dark:bg-white text-white dark:text-[#172033] text-xs font-bold hover:scale-105 transition-all shrink-0 cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-[#0c1b2a] dark:bg-white text-white dark:text-[#0c1b2a] text-xs font-bold hover:scale-105 transition-all shrink-0 cursor-pointer"
               >
                 Search
               </button>
@@ -326,7 +326,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     setSearchQuery(chip);
                     onExploreCars();
                   }}
-                  className="px-3.5 py-1.5 rounded-full border border-[#172033]/16 dark:border-white/16 bg-white/40 dark:bg-slate-900/40 text-xs text-[#475569] dark:text-[#9aa7bd] hover:border-[#1d4ed8] hover:text-[#1d4ed8] transition-all cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-full border border-[#0c1b2a]/16 dark:border-white/16 bg-white/40 dark:bg-slate-900/40 text-xs text-[#4b5c6b] dark:text-[#94a6b8] hover:border-[#0f4c81] hover:text-[#0f4c81] transition-all cursor-pointer"
                 >
                   {chip}
                 </button>
@@ -337,52 +337,52 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="cs-rv flex flex-wrap gap-3 items-center" style={{ '--d': '0.8s' } as React.CSSProperties}>
               <button
                 onClick={onStartFinder}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#1d4ed8] text-white font-bold text-sm hover:scale-105 hover:shadow-[0_12px_32px_-6px_#1d4ed8] transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#0f4c81] text-white font-bold text-sm hover:scale-105 hover:shadow-[0_12px_32px_-6px_#0f4c81] transition-all cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 Launch CarSuggest AI
               </button>
               <button
                 onClick={onExploreCars}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#172033]/16 dark:border-white/16 bg-white/60 dark:bg-slate-900/60 font-semibold text-sm hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#0c1b2a]/16 dark:border-white/16 bg-white/60 dark:bg-slate-900/60 font-semibold text-sm hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer"
               >
                 Browse 200+ Cars
               </button>
             </div>
 
             {/* Scroll cue indicator */}
-            <div className="cs-rv flex items-center gap-3 mt-14 text-xs font-medium text-[#475569] dark:text-[#9aa7bd]" style={{ '--d': '1s' } as React.CSSProperties}>
-              <i className="w-[70px] h-[2px] bg-[#172033]/16 dark:bg-white/16 relative overflow-hidden cs-cue-dash inline-block rounded-full" />
+            <div className="cs-rv flex items-center gap-3 mt-14 text-xs font-medium text-[#4b5c6b] dark:text-[#94a6b8]" style={{ '--d': '1s' } as React.CSSProperties}>
+              <i className="w-[70px] h-[2px] bg-[#0c1b2a]/16 dark:bg-white/16 relative overflow-hidden cs-cue-dash inline-block rounded-full" />
               <span>Scroll to drive &amp; explore</span>
             </div>
           </div>
         </section>
 
         {/* ── SECTION 2: MARQUEE TICKER ── */}
-        <div className="overflow-hidden py-4 border-y border-[#172033]/12 dark:border-white/12 bg-white/50 dark:bg-[#111a2c]/50 backdrop-blur-md">
-          <div className="cs-marquee-inner flex items-center gap-8 cs-font-display text-sm font-semibold text-[#475569] dark:text-[#9aa7bd]">
+        <div className="overflow-hidden py-4 border-y border-[#0c1b2a]/12 dark:border-white/12 bg-white/50 dark:bg-[#0e1d2c]/50 backdrop-blur-md">
+          <div className="cs-marquee-inner flex items-center gap-8 cs-font-display text-sm font-semibold text-[#4b5c6b] dark:text-[#94a6b8]">
             {[...BRANDS, ...BRANDS].map((brand, i) => (
               <span key={i} className="inline-flex items-center gap-3">
                 <span>{brand}</span>
-                <i className="w-1.5 h-1.5 rounded-full bg-[#1d4ed8]" />
+                <i className="w-1.5 h-1.5 rounded-full bg-[#0f4c81]" />
               </span>
             ))}
           </div>
         </div>
 
         {/* ── SECTION 3: STATS STRIP ── */}
-        <div className="grid grid-cols-2 md:grid-cols-4 border-b border-[#172033]/12 dark:border-white/12 bg-white/40 dark:bg-[#111a2c]/40 backdrop-blur-md">
+        <div className="grid grid-cols-2 md:grid-cols-4 border-b border-[#0c1b2a]/12 dark:border-white/12 bg-white/40 dark:bg-[#0e1d2c]/40 backdrop-blur-md">
           {[
             { val: '200+', label: 'Car models in the catalog' },
             { val: '5', label: 'Categories: hatchback, sedan, SUV, MPV & EV' },
             { val: '5 Years', label: 'Of ownership cost, worked out per car' },
             { val: 'NCAP', label: 'Safety ratings in filters and car details' }
           ].map((st, i) => (
-            <div key={i} className="p-6 md:p-8 border-l first:border-l-0 border-[#172033]/12 dark:border-white/12">
-              <div className="cs-font-display font-extrabold text-2xl md:text-3xl tracking-tight text-[#172033] dark:text-[#e7ecf5] mb-1">
+            <div key={i} className="p-6 md:p-8 border-l first:border-l-0 border-[#0c1b2a]/12 dark:border-white/12">
+              <div className="cs-font-display font-extrabold text-2xl md:text-3xl tracking-tight text-[#0c1b2a] dark:text-[#e7eef6] mb-1">
                 {st.val}
               </div>
-              <div className="text-xs text-[#475569] dark:text-[#9aa7bd] leading-snug">
+              <div className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] leading-snug">
                 {st.label}
               </div>
             </div>
@@ -392,25 +392,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* ── SECTION 4: FEATURES GRID (#fx) ── */}
         <section id="fx" className="min-h-screen px-[5vw] py-[14vh] flex flex-col justify-center">
           <div className="max-w-2xl md:ml-auto">
-            <h2 className="cs-rv cs-font-display font-extrabold text-[clamp(1.8rem,4vw,3.2rem)] leading-tight text-[#172033] dark:text-[#e7ecf5] mb-3">
+            <h2 className="cs-rv cs-font-display font-extrabold text-[clamp(1.8rem,4vw,3.2rem)] leading-tight text-[#0c1b2a] dark:text-[#e7eef6] mb-3">
               Everything car buyers in India argue about, settled.
             </h2>
-            <p className="cs-rv text-sm md:text-base text-[#475569] dark:text-[#9aa7bd] mb-8">
+            <p className="cs-rv text-sm md:text-base text-[#4b5c6b] dark:text-[#94a6b8] mb-8">
               No sponsor placements, no dealer commissions, no phone calls. Just verified automotive data for Indian driving conditions.
             </p>
 
-            <div className="border-t border-[#172033]/12 dark:border-white/12">
+            <div className="border-t border-[#0c1b2a]/12 dark:border-white/12">
               {FEATURES.map((f, i) => (
                 <div
                   key={i}
-                  className="cs-r2 cs-rv grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-2 md:gap-6 py-5 px-3 border-bottom border-b border-[#172033]/12 dark:border-white/12 transition-all cursor-pointer rounded-xl"
+                  className="cs-r2 cs-rv grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-2 md:gap-6 py-5 px-3 border-bottom border-b border-[#0c1b2a]/12 dark:border-white/12 transition-all cursor-pointer rounded-xl"
                   style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}
                   onClick={onStartFinder}
                 >
-                  <h3 className="cs-font-display font-bold text-sm md:text-base text-[#172033] dark:text-[#e7ecf5]">
+                  <h3 className="cs-font-display font-bold text-sm md:text-base text-[#0c1b2a] dark:text-[#e7eef6]">
                     {f.title}
                   </h3>
-                  <p className="text-xs text-[#475569] dark:text-[#9aa7bd] leading-relaxed">
+                  <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] leading-relaxed">
                     {f.desc}
                   </p>
                 </div>
@@ -422,25 +422,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* ── SECTION 5: HOW IT WORKS (#how) ── */}
         <section id="how" className="min-h-screen px-[5vw] py-[14vh] flex flex-col justify-center">
           <div className="max-w-2xl">
-            <h2 className="cs-rv cs-font-display font-extrabold text-[clamp(1.8rem,4vw,3.2rem)] leading-tight text-[#172033] dark:text-[#e7ecf5] mb-8">
+            <h2 className="cs-rv cs-font-display font-extrabold text-[clamp(1.8rem,4vw,3.2rem)] leading-tight text-[#0c1b2a] dark:text-[#e7eef6] mb-8">
               From budget to shortlist in four steps.
             </h2>
 
-            <ol className="border-t border-[#172033]/12 dark:border-white/12 list-none p-0 m-0">
+            <ol className="border-t border-[#0c1b2a]/12 dark:border-white/12 list-none p-0 m-0">
               {STEPS.map((stepItem, i) => (
                 <li
                   key={i}
-                  className="cs-rv grid grid-cols-[3.2rem_1fr] gap-4 py-6 border-b border-[#172033]/12 dark:border-white/12"
+                  className="cs-rv grid grid-cols-[3.2rem_1fr] gap-4 py-6 border-b border-[#0c1b2a]/12 dark:border-white/12"
                   style={{ '--d': `${i * 0.1}s` } as React.CSSProperties}
                 >
-                  <span className="cs-font-display font-black text-2xl text-[#1d4ed8]">
+                  <span className="cs-font-display font-black text-2xl text-[#0f4c81]">
                     0{i + 1}
                   </span>
                   <div>
-                    <h3 className="cs-font-display font-bold text-sm md:text-base text-[#172033] dark:text-[#e7ecf5] mb-1">
+                    <h3 className="cs-font-display font-bold text-sm md:text-base text-[#0c1b2a] dark:text-[#e7eef6] mb-1">
                       {stepItem.title}
                     </h3>
-                    <p className="text-xs text-[#475569] dark:text-[#9aa7bd] leading-relaxed">
+                    <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] leading-relaxed">
                       {stepItem.desc}
                     </p>
                   </div>
@@ -453,15 +453,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* ── SECTION 6: INTERACTIVE MINI WIZARD (#try) ── */}
         <section id="try" className="min-h-screen px-[5vw] py-[14vh] flex flex-col justify-center">
           <div className="max-w-xl md:ml-auto">
-            <div className="cs-rv p-6 md:p-8 rounded-3xl border border-[#172033]/16 dark:border-white/16 bg-white/70 dark:bg-[#111a2c]/70 backdrop-blur-xl shadow-2xl">
+            <div className="cs-rv p-6 md:p-8 rounded-3xl border border-[#0c1b2a]/16 dark:border-white/16 bg-white/70 dark:bg-[#0e1d2c]/70 backdrop-blur-xl shadow-2xl">
               {/* Step indicator */}
-              <div className="flex items-center justify-between text-xs text-[#475569] dark:text-[#9aa7bd] mb-2 font-medium">
+              <div className="flex items-center justify-between text-xs text-[#4b5c6b] dark:text-[#94a6b8] mb-2 font-medium">
                 <span>{step < 4 ? `Question ${step + 1} of 4` : 'Your Starting Point'}</span>
-                <span className="text-[#1d4ed8] font-semibold">{Math.min(step + 1, 4) * 25}%</span>
+                <span className="text-[#0f4c81] font-semibold">{Math.min(step + 1, 4) * 25}%</span>
               </div>
-              <div className="h-1.5 w-full bg-[#172033]/10 dark:bg-white/10 rounded-full overflow-hidden mb-6">
+              <div className="h-1.5 w-full bg-[#0c1b2a]/10 dark:bg-white/10 rounded-full overflow-hidden mb-6">
                 <div
-                  className="h-full bg-[#1d4ed8] rounded-full transition-all duration-300"
+                  className="h-full bg-[#0f4c81] rounded-full transition-all duration-300"
                   style={{ width: `${(Math.min(step + 1, 4) / 4) * 100}%` }}
                 />
               </div>
@@ -469,11 +469,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* STEP 0: Budget */}
               {step === 0 && (
                 <div>
-                  <h2 className="cs-font-display font-bold text-xl text-[#172033] dark:text-[#e7ecf5] mb-4">
+                  <h2 className="cs-font-display font-bold text-xl text-[#0c1b2a] dark:text-[#e7eef6] mb-4">
                     What is your budget?
                   </h2>
-                  <div className="cs-font-display text-3xl font-extrabold text-[#172033] dark:text-[#e7ecf5] mb-2">
-                    ₹{budget} <small className="text-xs font-normal text-[#475569] dark:text-[#9aa7bd]">Lakhs ex-showroom</small>
+                  <div className="cs-font-display text-3xl font-extrabold text-[#0c1b2a] dark:text-[#e7eef6] mb-2">
+                    ₹{budget} <small className="text-xs font-normal text-[#4b5c6b] dark:text-[#94a6b8]">Lakhs ex-showroom</small>
                   </div>
                   <input
                     type="range"
@@ -482,10 +482,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     step="0.5"
                     value={budget}
                     onChange={(e) => setBudget(parseFloat(e.target.value))}
-                    className="w-full h-2 bg-[#172033]/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#1d4ed8] my-4"
+                    className="w-full h-2 bg-[#0c1b2a]/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#0f4c81] my-4"
                   />
-                  <p className="text-xs text-[#475569] dark:text-[#9aa7bd] leading-relaxed">
-                    On-road, roughly <b className="text-[#172033] dark:text-[#e7ecf5]">₹{(budget * 1.15).toFixed(1)} Lakhs</b>. RTO, insurance and fees vary by state.
+                  <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] leading-relaxed">
+                    On-road, roughly <b className="text-[#0c1b2a] dark:text-[#e7eef6]">₹{(budget * 1.15).toFixed(1)} Lakhs</b>. RTO, insurance and fees vary by state.
                   </p>
                 </div>
               )}
@@ -493,10 +493,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* STEP 1: Fuel & Gearbox */}
               {step === 1 && (
                 <div>
-                  <h2 className="cs-font-display font-bold text-xl text-[#172033] dark:text-[#e7ecf5] mb-4">
+                  <h2 className="cs-font-display font-bold text-xl text-[#0c1b2a] dark:text-[#e7eef6] mb-4">
                     What should power it?
                   </h2>
-                  <div className="text-xs text-[#475569] dark:text-[#9aa7bd] mb-2 font-semibold uppercase tracking-wider">Fuel Type</div>
+                  <div className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] mb-2 font-semibold uppercase tracking-wider">Fuel Type</div>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {['Petrol', 'Diesel', 'CNG', 'Hybrid', 'Electric'].map((f) => (
                       <button
@@ -505,8 +505,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         onClick={() => setFuel(f)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                           fuel === f
-                            ? 'bg-[#1d4ed8] text-white border border-[#1d4ed8]'
-                            : 'border border-[#172033]/16 dark:border-white/16 text-[#172033] dark:text-[#e7ecf5] hover:border-[#1d4ed8]'
+                            ? 'bg-[#0f4c81] text-white border border-[#0f4c81]'
+                            : 'border border-[#0c1b2a]/16 dark:border-white/16 text-[#0c1b2a] dark:text-[#e7eef6] hover:border-[#0f4c81]'
                         }`}
                       >
                         {f}
@@ -514,7 +514,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     ))}
                   </div>
 
-                  <div className="text-xs text-[#475569] dark:text-[#9aa7bd] mb-2 font-semibold uppercase tracking-wider">Transmission</div>
+                  <div className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] mb-2 font-semibold uppercase tracking-wider">Transmission</div>
                   <div className="flex flex-wrap gap-2">
                     {['Manual', 'Automatic'].map((g) => (
                       <button
@@ -523,8 +523,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         onClick={() => setGear(g)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                           gear === g
-                            ? 'bg-[#1d4ed8] text-white border border-[#1d4ed8]'
-                            : 'border border-[#172033]/16 dark:border-white/16 text-[#172033] dark:text-[#e7ecf5] hover:border-[#1d4ed8]'
+                            ? 'bg-[#0f4c81] text-white border border-[#0f4c81]'
+                            : 'border border-[#0c1b2a]/16 dark:border-white/16 text-[#0c1b2a] dark:text-[#e7eef6] hover:border-[#0f4c81]'
                         }`}
                       >
                         {g}
@@ -537,10 +537,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* STEP 2: Roads & Passengers */}
               {step === 2 && (
                 <div>
-                  <h2 className="cs-font-display font-bold text-xl text-[#172033] dark:text-[#e7ecf5] mb-4">
+                  <h2 className="cs-font-display font-bold text-xl text-[#0c1b2a] dark:text-[#e7eef6] mb-4">
                     Where do you drive, and with whom?
                   </h2>
-                  <div className="text-xs text-[#475569] dark:text-[#9aa7bd] mb-2 font-semibold uppercase tracking-wider">Driving Terrain</div>
+                  <div className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] mb-2 font-semibold uppercase tracking-wider">Driving Terrain</div>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {['City traffic', 'Ghat roads', 'Highway runs', 'Rough roads'].map((r) => (
                       <button
@@ -549,8 +549,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         onClick={() => setRoad(r)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                           road === r
-                            ? 'bg-[#1d4ed8] text-white border border-[#1d4ed8]'
-                            : 'border border-[#172033]/16 dark:border-white/16 text-[#172033] dark:text-[#e7ecf5] hover:border-[#1d4ed8]'
+                            ? 'bg-[#0f4c81] text-white border border-[#0f4c81]'
+                            : 'border border-[#0c1b2a]/16 dark:border-white/16 text-[#0c1b2a] dark:text-[#e7eef6] hover:border-[#0f4c81]'
                         }`}
                       >
                         {r}
@@ -558,7 +558,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     ))}
                   </div>
 
-                  <div className="text-xs text-[#475569] dark:text-[#9aa7bd] mb-2 font-semibold uppercase tracking-wider">Passenger Capacity</div>
+                  <div className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] mb-2 font-semibold uppercase tracking-wider">Passenger Capacity</div>
                   <div className="flex flex-wrap gap-2">
                     {['1–2', '3–4', '5–7'].map((p) => (
                       <button
@@ -567,8 +567,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         onClick={() => setPassengers(p)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                           passengers === p
-                            ? 'bg-[#1d4ed8] text-white border border-[#1d4ed8]'
-                            : 'border border-[#172033]/16 dark:border-white/16 text-[#172033] dark:text-[#e7ecf5] hover:border-[#1d4ed8]'
+                            ? 'bg-[#0f4c81] text-white border border-[#0f4c81]'
+                            : 'border border-[#0c1b2a]/16 dark:border-white/16 text-[#0c1b2a] dark:text-[#e7eef6] hover:border-[#0f4c81]'
                         }`}
                       >
                         {p}
@@ -581,7 +581,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* STEP 3: Priorities */}
               {step === 3 && (
                 <div>
-                  <h2 className="cs-font-display font-bold text-xl text-[#172033] dark:text-[#e7ecf5] mb-4">
+                  <h2 className="cs-font-display font-bold text-xl text-[#0c1b2a] dark:text-[#e7eef6] mb-4">
                     What matters most?
                   </h2>
                   <div className="flex flex-wrap gap-2">
@@ -592,8 +592,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         onClick={() => setPriority(pr)}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                           priority === pr
-                            ? 'bg-[#1d4ed8] text-white border border-[#1d4ed8]'
-                            : 'border border-[#172033]/16 dark:border-white/16 text-[#172033] dark:text-[#e7ecf5] hover:border-[#1d4ed8]'
+                            ? 'bg-[#0f4c81] text-white border border-[#0f4c81]'
+                            : 'border border-[#0c1b2a]/16 dark:border-white/16 text-[#0c1b2a] dark:text-[#e7eef6] hover:border-[#0f4c81]'
                         }`}
                       >
                         {pr}
@@ -606,13 +606,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* STEP 4: Results preview */}
               {step === 4 && (
                 <div>
-                  <h2 className="cs-font-display font-bold text-xl text-[#172033] dark:text-[#e7ecf5] mb-2">
+                  <h2 className="cs-font-display font-bold text-xl text-[#0c1b2a] dark:text-[#e7eef6] mb-2">
                     Start your shortlist here
                   </h2>
-                  <div className="cs-font-display font-extrabold text-lg text-[#1d4ed8] mb-2">
+                  <div className="cs-font-display font-extrabold text-lg text-[#0f4c81] mb-2">
                     {activeBucket.name}
                   </div>
-                  <p className="text-xs text-[#475569] dark:text-[#9aa7bd] leading-relaxed mb-4">
+                  <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] leading-relaxed mb-4">
                     Models in this segment include {activeBucket.examples}. Built for {road.toLowerCase()} with {passengers} passengers, {fuel.toLowerCase()} and {gear.toLowerCase()} gearbox, scored on {priority.toLowerCase()} first.
                   </p>
 
@@ -623,7 +623,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                         <div
                           key={car.id}
                           onClick={() => onViewCarDetails(car)}
-                          className="p-2 rounded-xl border border-[#172033]/10 dark:border-white/10 bg-white/50 dark:bg-slate-900/50 hover:border-[#1d4ed8]/50 cursor-pointer text-left transition-all"
+                          className="p-2 rounded-xl border border-[#0c1b2a]/10 dark:border-white/10 bg-white/50 dark:bg-slate-900/50 hover:border-[#0f4c81]/50 cursor-pointer text-left transition-all"
                         >
                           <div className="h-14 rounded-lg overflow-hidden mb-1.5 bg-slate-200 dark:bg-slate-800">
                             <CarImage
@@ -634,9 +634,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                               className="w-full h-full object-cover"
                             />
                           </div>
-                          <div className="text-[10px] font-bold text-[#1d4ed8] uppercase truncate">{car.brand}</div>
-                          <div className="text-xs font-bold text-[#172033] dark:text-white truncate">{car.model}</div>
-                          <div className="text-[10px] text-[#475569] dark:text-[#9aa7bd]">₹{car.priceMinLakh}L+</div>
+                          <div className="text-[10px] font-bold text-[#0f4c81] uppercase truncate">{car.brand}</div>
+                          <div className="text-xs font-bold text-[#0c1b2a] dark:text-white truncate">{car.model}</div>
+                          <div className="text-[10px] text-[#4b5c6b] dark:text-[#94a6b8]">₹{car.priceMinLakh}L+</div>
                         </div>
                       ))}
                     </div>
@@ -645,12 +645,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               )}
 
               {/* Navigation buttons */}
-              <div className="flex items-center gap-3 mt-6 pt-4 border-t border-[#172033]/10 dark:border-white/10">
+              <div className="flex items-center gap-3 mt-6 pt-4 border-t border-[#0c1b2a]/10 dark:border-white/10">
                 {step > 0 && (
                   <button
                     type="button"
                     onClick={() => setStep((s) => (s === 4 ? 0 : s - 1))}
-                    className="px-5 py-2 rounded-full border border-[#172033]/16 dark:border-white/16 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
+                    className="px-5 py-2 rounded-full border border-[#0c1b2a]/16 dark:border-white/16 text-xs font-semibold hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
                   >
                     {step === 4 ? 'Start over' : 'Back'}
                   </button>
@@ -664,7 +664,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       onStartFinder();
                     }
                   }}
-                  className="ml-auto px-6 py-2.5 rounded-full bg-[#172033] dark:bg-white text-white dark:text-[#172033] text-xs font-bold hover:scale-105 transition-all cursor-pointer"
+                  className="ml-auto px-6 py-2.5 rounded-full bg-[#0c1b2a] dark:bg-white text-white dark:text-[#0c1b2a] text-xs font-bold hover:scale-105 transition-all cursor-pointer"
                 >
                   {step < 3 ? 'Next' : step === 3 ? 'Show my shortlist' : 'Open Full AI Finder'}
                 </button>
@@ -676,25 +676,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* ── SECTION 7: 5-YEAR OWNERSHIP STUDIO (#own) ── */}
         <section id="own" className="min-h-screen px-[5vw] py-[14vh] flex flex-col justify-center">
           <div className="max-w-2xl">
-            <h2 className="cs-rv cs-font-display font-extrabold text-[clamp(1.8rem,4vw,3.2rem)] leading-tight text-[#172033] dark:text-[#e7ecf5] mb-3">
+            <h2 className="cs-rv cs-font-display font-extrabold text-[clamp(1.8rem,4vw,3.2rem)] leading-tight text-[#0c1b2a] dark:text-[#e7eef6] mb-3">
               Know the real cost before you sign.
             </h2>
-            <p className="cs-rv text-sm md:text-base text-[#475569] dark:text-[#9aa7bd] leading-relaxed mb-8">
+            <p className="cs-rv text-sm md:text-base text-[#4b5c6b] dark:text-[#94a6b8] leading-relaxed mb-8">
               The sticker price is only the start. The 5-year ownership studio adds up what a car costs after you drive it home, so a cheaper car does not turn out dearer.
             </p>
 
-            <div className="border-t border-[#172033]/12 dark:border-white/12">
+            <div className="border-t border-[#0c1b2a]/12 dark:border-white/12">
               {OWNERSHIP_COSTS.map((cost, i) => (
                 <div
                   key={i}
-                  className="cs-r2 cs-rv grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-2 md:gap-6 py-5 px-3 border-b border-[#172033]/12 dark:border-white/12 transition-all cursor-pointer rounded-xl"
+                  className="cs-r2 cs-rv grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-2 md:gap-6 py-5 px-3 border-b border-[#0c1b2a]/12 dark:border-white/12 transition-all cursor-pointer rounded-xl"
                   style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}
                   onClick={onExploreCars}
                 >
-                  <h3 className="cs-font-display font-bold text-sm md:text-base text-[#172033] dark:text-[#e7ecf5]">
+                  <h3 className="cs-font-display font-bold text-sm md:text-base text-[#0c1b2a] dark:text-[#e7eef6]">
                     {cost.title}
                   </h3>
-                  <p className="text-xs text-[#475569] dark:text-[#9aa7bd] leading-relaxed">
+                  <p className="text-xs text-[#4b5c6b] dark:text-[#94a6b8] leading-relaxed">
                     {cost.desc}
                   </p>
                 </div>
@@ -706,23 +706,23 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* ── SECTION 8: FAQ ACCORDION (#faq) ── */}
         <section id="faq" className="min-h-screen px-[5vw] py-[14vh] flex flex-col justify-center">
           <div className="max-w-3xl">
-            <h2 className="cs-rv cs-font-display font-extrabold text-[clamp(1.8rem,4vw,3.2rem)] leading-tight text-[#172033] dark:text-[#e7ecf5] mb-8">
+            <h2 className="cs-rv cs-font-display font-extrabold text-[clamp(1.8rem,4vw,3.2rem)] leading-tight text-[#0c1b2a] dark:text-[#e7eef6] mb-8">
               Questions buyers ask first.
             </h2>
 
-            <div className="cs-rv p-6 md:p-8 rounded-3xl border border-[#172033]/16 dark:border-white/16 bg-white/70 dark:bg-[#111a2c]/70 backdrop-blur-xl shadow-lg">
+            <div className="cs-rv p-6 md:p-8 rounded-3xl border border-[#0c1b2a]/16 dark:border-white/16 bg-white/70 dark:bg-[#0e1d2c]/70 backdrop-blur-xl shadow-lg">
               {FAQS.map((faq, i) => (
                 <details
                   key={i}
-                  className="py-4 border-b last:border-b-0 border-[#172033]/12 dark:border-white/12 group cursor-pointer"
+                  className="py-4 border-b last:border-b-0 border-[#0c1b2a]/12 dark:border-white/12 group cursor-pointer"
                 >
-                  <summary className="flex items-center justify-between gap-4 cs-font-display font-bold text-sm md:text-base text-[#172033] dark:text-[#e7ecf5] list-none select-none">
+                  <summary className="flex items-center justify-between gap-4 cs-font-display font-bold text-sm md:text-base text-[#0c1b2a] dark:text-[#e7eef6] list-none select-none">
                     <span>{faq.q}</span>
-                    <span className="text-[#1d4ed8] font-normal text-lg transition-transform group-open:rotate-45">
+                    <span className="text-[#0f4c81] font-normal text-lg transition-transform group-open:rotate-45">
                       +
                     </span>
                   </summary>
-                  <p className="text-xs md:text-sm text-[#475569] dark:text-[#9aa7bd] leading-relaxed mt-3">
+                  <p className="text-xs md:text-sm text-[#4b5c6b] dark:text-[#94a6b8] leading-relaxed mt-3">
                     {faq.a}
                   </p>
                 </details>
@@ -734,24 +734,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* ── SECTION 9: FINAL CTA (#go) ── */}
         <section id="go" className="min-h-[70vh] px-[5vw] py-[14vh] flex flex-col justify-center items-center text-center max-w-4xl mx-auto">
           <div className="cs-rv">
-            <h2 className="cs-font-display font-extrabold text-[clamp(2rem,5vw,4.4rem)] leading-tight text-[#172033] dark:text-[#e7ecf5] mb-4">
+            <h2 className="cs-font-display font-extrabold text-[clamp(2rem,5vw,4.4rem)] leading-tight text-[#0c1b2a] dark:text-[#e7eef6] mb-4">
               Your next car is one question away.
             </h2>
-            <p className="text-sm md:text-base text-[#475569] dark:text-[#9aa7bd] max-w-xl mx-auto mb-8">
+            <p className="text-sm md:text-base text-[#4b5c6b] dark:text-[#94a6b8] max-w-xl mx-auto mb-8">
               Compare cars side by side, see five years of ownership cost, and save your shortlist to your account.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 mb-8">
               <button
                 onClick={onStartFinder}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#1d4ed8] text-white font-bold text-sm hover:scale-105 hover:shadow-[0_12px_32px_-6px_#1d4ed8] transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#0f4c81] text-white font-bold text-sm hover:scale-105 hover:shadow-[0_12px_32px_-6px_#0f4c81] transition-all cursor-pointer"
               >
                 <Sparkles className="w-4 h-4" />
                 Launch CarSuggest AI
               </button>
               <button
                 onClick={onExploreCars}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#172033]/16 dark:border-white/16 bg-white/70 dark:bg-slate-900/70 font-semibold text-sm hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#0c1b2a]/16 dark:border-white/16 bg-white/70 dark:bg-slate-900/70 font-semibold text-sm hover:bg-white dark:hover:bg-slate-800 transition-all cursor-pointer"
               >
                 Browse 200+ Cars
               </button>
@@ -762,7 +762,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* ── FLOATING 3D CAR SWITCHER (.cs) ── */}
       <div
-        className="fixed left-5 bottom-6 z-30 flex items-center gap-1 p-1.5 rounded-full border border-[#172033]/16 dark:border-white/16 bg-white/80 dark:bg-[#111a2c]/80 backdrop-blur-xl shadow-xl text-xs font-semibold"
+        className="fixed left-5 bottom-6 z-30 flex items-center gap-1 p-1.5 rounded-full border border-[#0c1b2a]/16 dark:border-white/16 bg-white/80 dark:bg-[#0e1d2c]/80 backdrop-blur-xl shadow-xl text-xs font-semibold"
         role="group"
         aria-label="Choose the car on the page"
       >
@@ -778,8 +778,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             onClick={() => setSelectedCar3D(carOpt.idx)}
             className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
               selectedCar3D === carOpt.idx
-                ? 'bg-[#1d4ed8] text-white shadow-sm'
-                : 'text-[#475569] dark:text-[#9aa7bd] hover:text-[#172033] dark:hover:text-white'
+                ? 'bg-[#0f4c81] text-white shadow-sm'
+                : 'text-[#4b5c6b] dark:text-[#94a6b8] hover:text-[#0c1b2a] dark:hover:text-white'
             }`}
           >
             {carOpt.label}

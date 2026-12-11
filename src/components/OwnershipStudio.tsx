@@ -9,8 +9,8 @@ interface OwnershipStudioProps {
   onAskAi: (prompt: string) => void;
 }
 
-const LABEL = 'text-xs font-semibold text-[#475569] dark:text-[#9aa7bd]';
-const MUTED = 'text-[#475569] dark:text-[#9aa7bd]';
+const LABEL = 'text-xs font-semibold text-[#4b5c6b] dark:text-[#94a6b8]';
+const MUTED = 'text-[#4b5c6b] dark:text-[#94a6b8]';
 
 export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
   initialCar,
@@ -75,8 +75,8 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
     <div className="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       {/* Header */}
       <div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif] flex items-center gap-2.5 tracking-tight">
-          <Calculator className="w-7 h-7 text-[#1d4ed8]" />
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0c1b2a] dark:text-[#e7eef6] font-['Unbounded',sans-serif] flex items-center gap-2.5 tracking-tight">
+          <Calculator className="w-7 h-7 text-[#0f4c81]" />
           5-Year Ownership Studio (TCO)
         </h2>
         <p className={`text-xs mt-1 ${MUTED}`}>
@@ -87,9 +87,9 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Input Parameters & Configuration */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="p-6 sm:p-7 rounded-3xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-md space-y-5">
-            <h3 className="text-sm font-bold text-[#172033] dark:text-white uppercase tracking-wider flex items-center gap-2 font-['Unbounded',sans-serif]">
-              <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
+          <div className="p-6 sm:p-7 rounded-3xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-md space-y-5">
+            <h3 className="text-sm font-bold text-[#0c1b2a] dark:text-white uppercase tracking-wider flex items-center gap-2 font-['Unbounded',sans-serif]">
+              <Sparkles className="w-4 h-4 text-[#0f4c81]" />
               Configure Vehicle &amp; Loan
             </h3>
 
@@ -102,7 +102,7 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
                   setSelectedCarId(e.target.value);
                   setSelectedVariantIndex(0);
                 }}
-                className="w-full bg-white dark:bg-[#111a2c] border border-[#172033]/12 dark:border-white/12 rounded-xl px-3 py-2.5 text-xs text-[#172033] dark:text-white focus:outline-none focus:border-[#1d4ed8] transition-colors cursor-pointer"
+                className="w-full bg-white dark:bg-[#0e1d2c] border border-[#0c1b2a]/12 dark:border-white/12 rounded-xl px-3 py-2.5 text-xs text-[#0c1b2a] dark:text-white focus:outline-none focus:border-[#0f4c81] transition-colors cursor-pointer"
               >
                 {allCars.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -118,7 +118,7 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
               <select
                 value={selectedVariantIndex}
                 onChange={(e) => setSelectedVariantIndex(Number(e.target.value))}
-                className="w-full bg-white dark:bg-[#111a2c] border border-[#172033]/12 dark:border-white/12 rounded-xl px-3 py-2.5 text-xs text-[#172033] dark:text-white focus:outline-none focus:border-[#1d4ed8] transition-colors cursor-pointer"
+                className="w-full bg-white dark:bg-[#0e1d2c] border border-[#0c1b2a]/12 dark:border-white/12 rounded-xl px-3 py-2.5 text-xs text-[#0c1b2a] dark:text-white focus:outline-none focus:border-[#0f4c81] transition-colors cursor-pointer"
               >
                 {selectedCar.variants.map((v, i) => (
                   <option key={i} value={i}>
@@ -132,7 +132,7 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
             <div className="space-y-1.5">
               <div className="flex justify-between items-baseline text-xs">
                 <span className={`${MUTED} font-medium`}>Down Payment ({downPaymentPercent}%):</span>
-                <span className="font-bold text-[#1d4ed8] font-['Unbounded',sans-serif]">
+                <span className="font-bold text-[#0f4c81] font-['Unbounded',sans-serif]">
                   ₹{primaryTco.downPaymentAmount.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -143,7 +143,7 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
                 step="5"
                 value={downPaymentPercent}
                 onChange={(e) => setDownPaymentPercent(Number(e.target.value))}
-                className="w-full accent-[#1d4ed8] bg-[#172033]/12 dark:bg-white/12 rounded-lg cursor-pointer h-1.5"
+                className="w-full accent-[#0f4c81] bg-[#0c1b2a]/12 dark:bg-white/12 rounded-lg cursor-pointer h-1.5"
               />
             </div>
 
@@ -158,8 +158,8 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
                     onClick={() => setLoanTenureYears(yr)}
                     className={`py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       loanTenureYears === yr
-                        ? 'bg-[#1d4ed8] text-white shadow-lg shadow-[#1d4ed8]/25'
-                        : 'bg-white dark:bg-white/[0.06] text-[#475569] dark:text-[#9aa7bd] border border-[#172033]/12 dark:border-white/10 hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8]'
+                        ? 'bg-[#0f4c81] text-white shadow-lg shadow-[#0f4c81]/25'
+                        : 'bg-white dark:bg-white/[0.06] text-[#4b5c6b] dark:text-[#94a6b8] border border-[#0c1b2a]/12 dark:border-white/10 hover:border-[#0f4c81]/40 hover:text-[#0f4c81]'
                     }`}
                   >
                     {yr} Yrs
@@ -171,49 +171,49 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
             {/* Interest Rate & Monthly Km */}
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] text-[#475569] dark:text-[#9aa7bd]">Interest Rate (% p.a.)</label>
+                <label className="text-[11px] text-[#4b5c6b] dark:text-[#94a6b8]">Interest Rate (% p.a.)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={interestRatePercent}
                   onChange={(e) => setInterestRatePercent(Number(e.target.value))}
-                  className="w-full bg-white dark:bg-white/[0.06] border border-[#172033]/12 dark:border-white/10 rounded-xl px-3 py-2 text-xs text-[#172033] dark:text-white focus:outline-none focus:border-[#1d4ed8]/60 transition-colors"
+                  className="w-full bg-white dark:bg-white/[0.06] border border-[#0c1b2a]/12 dark:border-white/10 rounded-xl px-3 py-2 text-xs text-[#0c1b2a] dark:text-white focus:outline-none focus:border-[#0f4c81]/60 transition-colors"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] text-[#475569] dark:text-[#9aa7bd]">Monthly Usage (km)</label>
+                <label className="text-[11px] text-[#4b5c6b] dark:text-[#94a6b8]">Monthly Usage (km)</label>
                 <input
                   type="number"
                   step="100"
                   value={monthlyDrivingKm}
                   onChange={(e) => setMonthlyDrivingKm(Number(e.target.value))}
-                  className="w-full bg-white dark:bg-white/[0.06] border border-[#172033]/12 dark:border-white/10 rounded-xl px-3 py-2 text-xs text-[#172033] dark:text-white focus:outline-none focus:border-[#1d4ed8]/60 transition-colors"
+                  className="w-full bg-white dark:bg-white/[0.06] border border-[#0c1b2a]/12 dark:border-white/10 rounded-xl px-3 py-2 text-xs text-[#0c1b2a] dark:text-white focus:outline-none focus:border-[#0f4c81]/60 transition-colors"
                 />
               </div>
             </div>
 
             {/* Energy Cost Parameters */}
-            <div className="p-3 rounded-2xl bg-[#f8fafc] dark:bg-white/[0.04] border border-[#172033]/10 dark:border-white/10 space-y-2">
-              <div className="text-[11px] font-semibold text-[#172033] dark:text-[#e7ecf5] uppercase tracking-wider">Fuel &amp; Energy Unit Cost</div>
+            <div className="p-3 rounded-2xl bg-[#f8fafc] dark:bg-white/[0.04] border border-[#0c1b2a]/10 dark:border-white/10 space-y-2">
+              <div className="text-[11px] font-semibold text-[#0c1b2a] dark:text-[#e7eef6] uppercase tracking-wider">Fuel &amp; Energy Unit Cost</div>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div>
-                  <span className="text-[10px] text-[#475569] dark:text-[#9aa7bd]">Petrol / Diesel (₹/L)</span>
+                  <span className="text-[10px] text-[#4b5c6b] dark:text-[#94a6b8]">Petrol / Diesel (₹/L)</span>
                   <input
                     type="number"
                     value={fuelPricePerLitre}
                     onChange={(e) => setFuelPricePerLitre(Number(e.target.value))}
-                    className="w-full bg-white dark:bg-white/[0.06] border border-[#172033]/12 dark:border-white/10 rounded-lg px-2.5 py-1 text-[#172033] dark:text-white text-xs mt-1 focus:outline-none focus:border-[#1d4ed8]/60 transition-colors"
+                    className="w-full bg-white dark:bg-white/[0.06] border border-[#0c1b2a]/12 dark:border-white/10 rounded-lg px-2.5 py-1 text-[#0c1b2a] dark:text-white text-xs mt-1 focus:outline-none focus:border-[#0f4c81]/60 transition-colors"
                   />
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#475569] dark:text-[#9aa7bd]">EV Power (₹/kWh)</span>
+                  <span className="text-[10px] text-[#4b5c6b] dark:text-[#94a6b8]">EV Power (₹/kWh)</span>
                   <input
                     type="number"
                     step="0.5"
                     value={electricityCostPerKWh}
                     onChange={(e) => setElectricityCostPerKWh(Number(e.target.value))}
-                    className="w-full bg-white dark:bg-white/[0.06] border border-[#172033]/12 dark:border-white/10 rounded-lg px-2.5 py-1 text-[#172033] dark:text-white text-xs mt-1 focus:outline-none focus:border-[#1d4ed8]/60 transition-colors"
+                    className="w-full bg-white dark:bg-white/[0.06] border border-[#0c1b2a]/12 dark:border-white/10 rounded-lg px-2.5 py-1 text-[#0c1b2a] dark:text-white text-xs mt-1 focus:outline-none focus:border-[#0f4c81]/60 transition-colors"
                   />
                 </div>
               </div>
@@ -225,11 +225,11 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
         <div className="lg:col-span-7 space-y-6">
           {/* Key KPI Hero Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-4 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-sm space-y-1">
-              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1d4ed8] font-['Unbounded',sans-serif]">
+            <div className="p-4 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-sm space-y-1">
+              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0f4c81] font-['Unbounded',sans-serif]">
                 Monthly EMI Outflow
               </div>
-              <div className="text-2xl font-extrabold text-[#172033] dark:text-white font-['Unbounded',sans-serif] tracking-tight">
+              <div className="text-2xl font-extrabold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] tracking-tight">
                 ₹{primaryTco.monthlyEMI.toLocaleString('en-IN')}
               </div>
               <div className={`text-[10px] ${MUTED}`}>
@@ -237,11 +237,11 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-sm space-y-1">
-              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1d4ed8] font-['Unbounded',sans-serif]">
+            <div className="p-4 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-sm space-y-1">
+              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0f4c81] font-['Unbounded',sans-serif]">
                 Monthly Fuel / Power
               </div>
-              <div className="text-2xl font-extrabold text-[#172033] dark:text-white font-['Unbounded',sans-serif] tracking-tight">
+              <div className="text-2xl font-extrabold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] tracking-tight">
                 ₹{primaryTco.monthlyFuelCost.toLocaleString('en-IN')}
               </div>
               <div className={`text-[10px] ${MUTED}`}>
@@ -249,11 +249,11 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#1d4ed8]/30 shadow-sm space-y-1">
-              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1d4ed8] font-['Unbounded',sans-serif]">
+            <div className="p-4 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#0f4c81]/30 shadow-sm space-y-1">
+              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0f4c81] font-['Unbounded',sans-serif]">
                 5-Yr Net True Cost
               </div>
-              <div className="text-2xl font-extrabold text-[#1d4ed8] font-['Unbounded',sans-serif] tracking-tight">
+              <div className="text-2xl font-extrabold text-[#0f4c81] font-['Unbounded',sans-serif] tracking-tight">
                 ₹{(primaryTco.netCostOfOwnership / 100000).toFixed(2)} Lakhs
               </div>
               <div className={`text-[10px] ${MUTED}`}>
@@ -263,65 +263,65 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
           </div>
 
           {/* Detailed 5-Year Ledger Table */}
-          <div className="p-6 rounded-3xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-md space-y-4">
-            <h4 className="text-sm font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif]">
+          <div className="p-6 rounded-3xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-md space-y-4">
+            <h4 className="text-sm font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif]">
               5-Year Comprehensive Cost Breakdown Ledger
             </h4>
 
             <div className="space-y-1 text-xs">
-              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#172033]/8 dark:border-white/10">
+              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#0c1b2a]/8 dark:border-white/10">
                 <span className={`${MUTED} flex items-center gap-2`}>
-                  <span className="w-2 h-2 rounded-full bg-[#1d4ed8]" />
+                  <span className="w-2 h-2 rounded-full bg-[#0f4c81]" />
                   Vehicle Ex-Showroom + On-Road (RTO Road Tax &amp; Reg.)
                 </span>
-                <span className="font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
+                <span className="font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
                   ₹{primaryTco.onRoadPrice.toLocaleString('en-IN')}
                 </span>
               </div>
 
-              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#172033]/8 dark:border-white/10">
+              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#0c1b2a]/8 dark:border-white/10">
                 <span className={`${MUTED} flex items-center gap-2`}>
                   <span className="w-2 h-2 rounded-full bg-cyan-400" />
                   5-Year Fuel / Electricity Energy Outlay ({monthlyDrivingKm * 12 * 5} km)
                 </span>
-                <span className="font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
+                <span className="font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
                   ₹{primaryTco.fiveYearFuelCost.toLocaleString('en-IN')}
                 </span>
               </div>
 
-              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#172033]/8 dark:border-white/10">
+              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#0c1b2a]/8 dark:border-white/10">
                 <span className={`${MUTED} flex items-center gap-2`}>
                   <span className="w-2 h-2 rounded-full bg-amber-400" />
                   5-Year Comprehensive Insurance Policies
                 </span>
-                <span className="font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
+                <span className="font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
                   ₹{primaryTco.fiveYearInsuranceCost.toLocaleString('en-IN')}
                 </span>
               </div>
 
-              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#172033]/8 dark:border-white/10">
+              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#0c1b2a]/8 dark:border-white/10">
                 <span className={`${MUTED} flex items-center gap-2`}>
                   <span className="w-2 h-2 rounded-full bg-teal-400" />
                   5-Year Scheduled Service &amp; Maintenance
                 </span>
-                <span className="font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
+                <span className="font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
                   ₹{primaryTco.fiveYearMaintenanceCost.toLocaleString('en-IN')}
                 </span>
               </div>
 
-              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#172033]/8 dark:border-white/10">
+              <div className="flex items-baseline justify-between gap-4 py-2 border-b border-[#0c1b2a]/8 dark:border-white/10">
                 <span className={`${MUTED} flex items-center gap-2`}>
                   <span className="w-2 h-2 rounded-full bg-rose-400" />
                   Total Bank Loan Interest Paid ({interestRatePercent}%)
                 </span>
-                <span className="font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
+                <span className="font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] whitespace-nowrap">
                   ₹{primaryTco.totalInterestPaid.toLocaleString('en-IN')}
                 </span>
               </div>
 
-              <div className="flex items-baseline justify-between gap-4 px-3 py-2.5 rounded-xl bg-[#172033]/5 dark:bg-white/[0.06]">
-                <span className="font-bold text-[#172033] dark:text-white">Total Cash Outflow Over 5 Years</span>
-                <span className="font-extrabold text-[#172033] dark:text-white font-['Unbounded',sans-serif] text-sm whitespace-nowrap">
+              <div className="flex items-baseline justify-between gap-4 px-3 py-2.5 rounded-xl bg-[#0c1b2a]/5 dark:bg-white/[0.06]">
+                <span className="font-bold text-[#0c1b2a] dark:text-white">Total Cash Outflow Over 5 Years</span>
+                <span className="font-extrabold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif] text-sm whitespace-nowrap">
                   ₹{primaryTco.total5YearCost.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -337,16 +337,16 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
 
           {/* EV vs Petrol / Alternate Comparison */}
           {comparison && (
-            <div className="p-6 rounded-3xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#172033]/10 dark:border-white/10 shadow-sm space-y-4">
+            <div className="p-6 rounded-3xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl border border-[#0c1b2a]/10 dark:border-white/10 shadow-sm space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="text-[11px] font-bold text-[#1d4ed8] uppercase tracking-[0.14em] flex items-center gap-1.5 font-['Unbounded',sans-serif]">
+                <div className="text-[11px] font-bold text-[#0f4c81] uppercase tracking-[0.14em] flex items-center gap-1.5 font-['Unbounded',sans-serif]">
                   <Zap className="w-4 h-4" />
                   5-Year TCO Differential Analysis vs Alternate
                 </div>
                 <select
                   value={compareCarId}
                   onChange={(e) => setCompareCarId(e.target.value)}
-                  className="bg-white dark:bg-[#111a2c] border border-[#172033]/12 dark:border-white/12 rounded-lg px-2.5 py-1 text-xs text-[#172033] dark:text-white focus:outline-none focus:border-[#1d4ed8] transition-colors cursor-pointer"
+                  className="bg-white dark:bg-[#0e1d2c] border border-[#0c1b2a]/12 dark:border-white/12 rounded-lg px-2.5 py-1 text-xs text-[#0c1b2a] dark:text-white focus:outline-none focus:border-[#0f4c81] transition-colors cursor-pointer"
                 >
                   {allCars.filter(c => c.id !== selectedCar.id).map((c) => (
                     <option key={c.id} value={c.id}>
@@ -356,7 +356,7 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
                 </select>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#f8fafc] dark:bg-white/[0.04] border border-[#172033]/10 dark:border-white/10 space-y-2">
+              <div className="p-4 rounded-2xl bg-[#f8fafc] dark:bg-white/[0.04] border border-[#0c1b2a]/10 dark:border-white/10 space-y-2">
                 <div className={`text-xs ${MUTED}`}>
                   {comparison.fuelSavings > 0 ? (
                     <span>
@@ -377,11 +377,11 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
                   )}
                 </div>
 
-                <div className={`text-xs pt-1 border-t border-[#172033]/8 dark:border-white/10 ${MUTED}`}>
+                <div className={`text-xs pt-1 border-t border-[#0c1b2a]/8 dark:border-white/10 ${MUTED}`}>
                   <span className="block pt-1">
                     Net 5-Year Cost Delta (including loan, maintenance &amp; resale):{' '}
                   </span>
-                  <span className="font-bold text-[#172033] dark:text-white font-['Unbounded',sans-serif]">
+                  <span className="font-bold text-[#0c1b2a] dark:text-white font-['Unbounded',sans-serif]">
                     ₹{Math.abs(comparison.netCostDifference).toLocaleString('en-IN')} {comparison.netCostDifference < 0 ? 'Cheaper Overall' : 'More Expensive Overall'}
                   </span>
                 </div>
@@ -393,9 +393,9 @@ export const OwnershipStudio: React.FC<OwnershipStudioProps> = ({
                     `Compare the 5-year total cost of ownership of the ${selectedCar.brand} ${selectedCar.model} versus the ${compareCar?.brand} ${compareCar?.model}, including loan interest, fuel and resale.`
                   )
                 }
-                className="w-full py-3 rounded-full bg-[#172033] dark:bg-[#e7ecf5] text-white dark:text-[#172033] font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-full bg-[#0c1b2a] dark:bg-[#e7eef6] text-white dark:text-[#0c1b2a] font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#0f4c81]" />
                 Ask CarSuggest AI about this comparison
               </button>
             </div>

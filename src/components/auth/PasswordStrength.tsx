@@ -23,7 +23,7 @@ export const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password }) 
           />
         ))}
       </div>
-      <p className="mt-1.5 text-[11px] text-[#64748b] dark:text-[#8494ac]">
+      <p className="mt-1.5 text-[11px] text-[#5b6b7c] dark:text-[#8fa1b3]">
         {password ? `Strength: ${label}` : 'Use 8+ characters with a letter and a number'}
       </p>
     </div>

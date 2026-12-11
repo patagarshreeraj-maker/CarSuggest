@@ -73,17 +73,17 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
       <div className="relative w-full max-w-4xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Modal Top Bar */}
-        <div className="p-4 sm:p-5 border-b border-[#172033]/10 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
+        <div className="p-4 sm:p-5 border-b border-[#0c1b2a]/10 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/30 flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
+            <div className="w-8 h-8 rounded-full bg-[#0f4c81]/10 border border-[#0f4c81]/30 flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-[#0f4c81]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wider">{car.brand}</span>
+                <span className="text-xs font-bold text-[#0f4c81] uppercase tracking-wider">{car.brand}</span>
                 <span className="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] font-semibold">{car.bodyType}</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif]">{car.model}</h2>
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#0c1b2a] dark:text-[#e7eef6] font-['Unbounded',sans-serif]">{car.model}</h2>
             </div>
           </div>
 
@@ -246,7 +246,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
           </div>
 
           {/* Navigation Tabs */}
-          <div className="flex border-b border-[#172033]/10 dark:border-white/10 gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex border-b border-[#0c1b2a]/10 dark:border-white/10 gap-2 overflow-x-auto pb-1 scrollbar-none">
             {[
               { id: 'overview', label: 'Overview & Pros/Cons' },
               { id: 'specs', label: 'Engine & Dimensions' },
@@ -261,7 +261,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all border-b-2 cursor-pointer ${
                   activeTab === tab.id
-                    ? 'border-[#1d4ed8] text-[#1d4ed8] bg-[#1d4ed8]/5 font-bold'
+                    ? 'border-[#0f4c81] text-[#0f4c81] bg-[#0f4c81]/5 font-bold'
                     : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
                 }`}
               >

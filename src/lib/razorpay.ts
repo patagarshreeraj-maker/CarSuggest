@@ -152,7 +152,7 @@ export function openRazorpayCheckout(options: {
       name: options.name,
       description: options.description,
       prefill: { email: options.email, contact: options.contact },
-      theme: { color: '#1d4ed8' },
+      theme: { color: '#0f4c81' },
       modal: { ondismiss: () => resolve({ status: 'dismissed' }) },
       handler: (response: RazorpaySuccessPayload) => resolve({ status: 'paid', ...response }),
     });

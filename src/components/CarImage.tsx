@@ -112,7 +112,7 @@ export const CarImage: React.FC<CarImageProps> = ({
       onClick={onClick}
     >
       {/* Background container */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#151923] via-[#0b1220] to-[#0A0D14]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#151923] via-[#071320] to-[#0A0D14]" />
 
       {/* Main Image if available and not errored */}
       {src && !hasError ? (
@@ -135,7 +135,7 @@ export const CarImage: React.FC<CarImageProps> = ({
 
       {/* Accurate Branded Vehicle Silhouette Fallback when image is missing or failed */}
       {(!src || hasError || !isLoaded) && (
-        <div className={`absolute inset-0 flex flex-col items-center justify-between p-4 bg-gradient-to-b from-[#141A26] via-[#0b1220] to-[#090C12] ${hasError || !src ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
+        <div className={`absolute inset-0 flex flex-col items-center justify-between p-4 bg-gradient-to-b from-[#141A26] via-[#071320] to-[#090C12] ${hasError || !src ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
           {/* Top Model Badge */}
           <div className="w-full flex items-center justify-between">
             <span className="px-2 py-0.5 rounded-md bg-emerald-600/15 border border-emerald-600/30 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1 tracking-wide">
