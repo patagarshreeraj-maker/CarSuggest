@@ -8,6 +8,8 @@ export interface Plan {
   priceInr: number;
   priceNote: string;
   badge?: string;
+  /** True while the price is a small test amount, not the real launch price. */
+  testPrice?: boolean;
   cta: string;
   features: string[];
   excluded?: string[];
@@ -36,9 +38,10 @@ export const PLANS: Plan[] = [
     id: 'pro',
     name: 'Pro',
     tagline: 'For the buyer who wants the full picture before signing.',
-    priceInr: 149,
+    priceInr: 1,
     priceNote: 'per month, taxes included',
     badge: 'Most useful',
+    testPrice: true,
     cta: 'Go Pro',
     features: [
       'Everything in Free',
@@ -56,7 +59,7 @@ export function getPlan(id: string | null | undefined): Plan {
   return found ?? PLANS[0];
 }
 
-/** ₹149 — the app shows rupee amounts without decimals. */
+/** The app shows rupee amounts without decimals. */
 export function formatInr(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
 }

@@ -84,7 +84,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const initial = displayName.charAt(0).toUpperCase();
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#e8edf4]/85 dark:bg-[#0a1020]/85 backdrop-blur-xl border-b border-[#101624]/10 dark:border-white/10 transition-colors">
+    <header className="sticky top-0 z-40 w-full bg-[#f7f9fc]/85 dark:bg-[#0b1220]/85 backdrop-blur-xl border-b border-[#172033]/10 dark:border-white/10 transition-colors">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1680px]">
         {/* Brand Logo matching CarSuggest style */}
         <div className="flex shrink-0 items-center gap-3">
@@ -92,14 +92,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onSelectTab('explore')}
             className="flex items-center gap-2.5 group text-left cursor-pointer"
           >
-            <div className="w-8 h-8 rounded-full bg-[#101624] dark:bg-[#eef2fb] flex items-center justify-center text-white dark:text-[#101624] shadow-sm group-hover:scale-105 transition-transform">
-              <CarIcon className="w-4 h-4 text-[#ff5a1f]" />
+            <div className="w-8 h-8 rounded-full bg-[#172033] dark:bg-[#e7ecf5] flex items-center justify-center text-white dark:text-[#172033] shadow-sm group-hover:scale-105 transition-transform">
+              <CarIcon className="w-4 h-4 text-[#1d4ed8]" />
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="font-['Unbounded',sans-serif] text-base font-bold tracking-tight text-[#101624] dark:text-[#eef2fb] sm:text-lg md:text-xl">
-                Car<b className="text-[#ff5a1f]">Suggest</b>
+              <span className="font-['Unbounded',sans-serif] text-base font-bold tracking-tight text-[#172033] dark:text-[#e7ecf5] sm:text-lg md:text-xl">
+                Car<b className="text-[#1d4ed8]">Suggest</b>
               </span>
-              <span className="hidden whitespace-nowrap rounded-full border border-[#ff5a1f]/25 bg-[#ff5a1f]/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-[#ff5a1f] sm:inline-block">
+              <span className="hidden whitespace-nowrap rounded-full border border-[#1d4ed8]/25 bg-[#1d4ed8]/10 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-[#1d4ed8] sm:inline-block">
                 INDIA
               </span>
             </div>
@@ -107,18 +107,18 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Center Navigation Links in Pill Strip */}
-        <nav className="hidden shrink-0 items-center gap-0.5 rounded-full border border-[#101624]/10 bg-white/70 p-1 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/60 xl:flex">
+        <nav className="hidden shrink-0 items-center gap-0.5 rounded-full border border-[#172033]/10 bg-white/70 p-1 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-900/60 xl:flex">
           {user && (
             <button
               id="nav-tab-dashboard"
               onClick={() => onSelectTab('dashboard')}
               className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-all ${
                 activeTab === 'dashboard'
-                  ? 'bg-[#101624] text-white dark:bg-white dark:text-[#101624] shadow-sm'
-                  : 'text-[#556078] dark:text-[#9aa6c0] hover:text-[#101624] dark:hover:text-white'
+                  ? 'bg-[#172033] text-white dark:bg-white dark:text-[#172033] shadow-sm'
+                  : 'text-[#475569] dark:text-[#9aa7bd] hover:text-[#172033] dark:hover:text-white'
               }`}
             >
-              <LayoutDashboard className="w-3.5 h-3.5 text-[#ff5a1f]" />
+              <LayoutDashboard className="w-3.5 h-3.5 text-[#1d4ed8]" />
               Dashboard
             </button>
           )}
@@ -129,11 +129,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('recommendations')}
               className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-all ${
                 activeTab === 'recommendations'
-                  ? 'bg-[#101624] text-white dark:bg-white dark:text-[#101624] shadow-sm'
-                  : 'text-[#556078] dark:text-[#9aa6c0] hover:text-[#101624] dark:hover:text-white'
+                  ? 'bg-[#172033] text-white dark:bg-white dark:text-[#172033] shadow-sm'
+                  : 'text-[#475569] dark:text-[#9aa7bd] hover:text-[#172033] dark:hover:text-white'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#ff5a1f]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#1d4ed8]" />
               AI Matches
             </button>
           )}
@@ -143,8 +143,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onSelectTab('explore')}
             className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-all ${
               activeTab === 'explore' || activeTab === 'cars'
-                ? 'bg-[#101624] text-white dark:bg-white dark:text-[#101624] shadow-sm'
-                : 'text-[#556078] dark:text-[#9aa6c0] hover:text-[#101624] dark:hover:text-white'
+                ? 'bg-[#172033] text-white dark:bg-white dark:text-[#172033] shadow-sm'
+                : 'text-[#475569] dark:text-[#9aa7bd] hover:text-[#172033] dark:hover:text-white'
             }`}
           >
             <Search className="w-3.5 h-3.5" />
@@ -156,14 +156,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onSelectTab('compare')}
             className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-all ${
               activeTab === 'compare'
-                ? 'bg-[#101624] text-white dark:bg-white dark:text-[#101624] shadow-sm'
-                : 'text-[#556078] dark:text-[#9aa6c0] hover:text-[#101624] dark:hover:text-white'
+                ? 'bg-[#172033] text-white dark:bg-white dark:text-[#172033] shadow-sm'
+                : 'text-[#475569] dark:text-[#9aa7bd] hover:text-[#172033] dark:hover:text-white'
             }`}
           >
             <ArrowLeftRight className="w-3.5 h-3.5" />
             Compare
             {compareCount > 0 && (
-              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ff5a1f] px-1 text-[10px] font-bold leading-none text-white">
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1d4ed8] px-1 text-[10px] font-bold leading-none text-white">
                 {compareCount}
               </span>
             )}
@@ -174,8 +174,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => onSelectTab('ownership')}
             className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-all ${
               activeTab === 'ownership'
-                ? 'bg-[#101624] text-white dark:bg-white dark:text-[#101624] shadow-sm'
-                : 'text-[#556078] dark:text-[#9aa6c0] hover:text-[#101624] dark:hover:text-white'
+                ? 'bg-[#172033] text-white dark:bg-white dark:text-[#172033] shadow-sm'
+                : 'text-[#475569] dark:text-[#9aa7bd] hover:text-[#172033] dark:hover:text-white'
             }`}
           >
             <Calculator className="w-3.5 h-3.5" />
@@ -185,10 +185,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onOpenEmiCalculator && (
             <button
               onClick={onOpenEmiCalculator}
-              className="hidden h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-[#556078] transition-all hover:bg-[#ff5a1f]/10 hover:text-[#ff5a1f] dark:text-[#9aa6c0] min-[1440px]:flex"
+              className="hidden h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-[#475569] transition-all hover:bg-[#1d4ed8]/10 hover:text-[#1d4ed8] dark:text-[#9aa7bd] min-[1440px]:flex"
               title="Car Loan & EMI Calculator"
             >
-              <Percent className="w-3.5 h-3.5 text-[#ff5a1f]" />
+              <Percent className="w-3.5 h-3.5 text-[#1d4ed8]" />
               <span className="hidden min-[1700px]:inline">EMI Calc</span>
             </button>
           )}
@@ -196,10 +196,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onOpenOnRoadPrice && (
             <button
               onClick={onOpenOnRoadPrice}
-              className="hidden h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-[#556078] transition-all hover:bg-[#ff5a1f]/10 hover:text-[#ff5a1f] dark:text-[#9aa6c0] min-[1440px]:flex"
+              className="hidden h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-[#475569] transition-all hover:bg-[#1d4ed8]/10 hover:text-[#1d4ed8] dark:text-[#9aa7bd] min-[1440px]:flex"
               title="State-wise On-Road Price Estimator"
             >
-              <MapPin className="w-3.5 h-3.5 text-[#ff5a1f]" />
+              <MapPin className="w-3.5 h-3.5 text-[#1d4ed8]" />
               <span className="hidden min-[1700px]:inline">On-Road</span>
             </button>
           )}
@@ -207,10 +207,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onOpenEvBreakEven && (
             <button
               onClick={onOpenEvBreakEven}
-              className="hidden h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-[#556078] transition-all hover:bg-[#ff5a1f]/10 hover:text-[#ff5a1f] dark:text-[#9aa6c0] min-[1440px]:flex"
+              className="hidden h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-[#475569] transition-all hover:bg-[#1d4ed8]/10 hover:text-[#1d4ed8] dark:text-[#9aa7bd] min-[1440px]:flex"
               title="EV vs Petrol Break-Even Simulator"
             >
-              <Zap className="w-3.5 h-3.5 text-[#ff5a1f]" />
+              <Zap className="w-3.5 h-3.5 text-[#1d4ed8]" />
               <span className="hidden min-[1700px]:inline">EV Sim</span>
             </button>
           )}
@@ -222,12 +222,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#101624]/15 bg-white/60 pl-2.5 pr-2 transition-all hover:bg-white dark:border-white/15 dark:bg-slate-800/60 dark:hover:bg-slate-800"
+                className="flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#172033]/15 bg-white/60 pl-2.5 pr-2 transition-all hover:bg-white dark:border-white/15 dark:bg-slate-800/60 dark:hover:bg-slate-800"
               >
-                <div className="w-6 h-6 rounded-full bg-[#101624] dark:bg-white text-white dark:text-[#101624] font-bold text-xs flex items-center justify-center">
+                <div className="w-6 h-6 rounded-full bg-[#172033] dark:bg-white text-white dark:text-[#172033] font-bold text-xs flex items-center justify-center">
                   {initial}
                 </div>
-                <span className="text-xs font-semibold text-[#101624] dark:text-[#eef2fb] max-w-[100px] truncate hidden sm:inline">
+                <span className="text-xs font-semibold text-[#172033] dark:text-[#e7ecf5] max-w-[100px] truncate hidden sm:inline">
                   {displayName}
                 </span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
@@ -235,9 +235,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* User Dropdown Menu */}
               {isUserMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 border border-[#101624]/10 dark:border-white/10 rounded-2xl shadow-xl py-2 z-50 animate-in fade-in duration-150">
+                <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 border border-[#172033]/10 dark:border-white/10 rounded-2xl shadow-xl py-2 z-50 animate-in fade-in duration-150">
                   <div className="px-4 py-2 border-b border-slate-100 dark:border-slate-800">
-                    <p className="text-xs font-bold text-[#101624] dark:text-white truncate">{displayName}</p>
+                    <p className="text-xs font-bold text-[#172033] dark:text-white truncate">{displayName}</p>
                     <p className="text-[11px] text-slate-500 truncate">{user.email}</p>
                   </div>
 
@@ -249,7 +249,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }}
                       className="w-full text-left px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer font-medium"
                     >
-                      <LayoutDashboard className="w-3.5 h-3.5 text-[#ff5a1f]" />
+                      <LayoutDashboard className="w-3.5 h-3.5 text-[#1d4ed8]" />
                       My Dashboard
                     </button>
                     <button
@@ -270,7 +270,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }}
                       className="w-full text-left px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer font-medium"
                     >
-                      <ArrowLeftRight className="w-3.5 h-3.5 text-[#ff5a1f]" />
+                      <ArrowLeftRight className="w-3.5 h-3.5 text-[#1d4ed8]" />
                       Compare Queue ({compareCount})
                     </button>
                   </div>
@@ -296,10 +296,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {user && (
             <button
               onClick={handleSignOut}
-              className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#101624]/15 bg-white/70 px-3 text-xs font-bold text-[#101624] transition-all hover:bg-white dark:border-white/15 dark:bg-slate-800 dark:text-[#eef2fb] dark:hover:bg-slate-700"
+              className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#172033]/15 bg-white/70 px-3 text-xs font-bold text-[#172033] transition-all hover:bg-white dark:border-white/15 dark:bg-slate-800 dark:text-[#e7ecf5] dark:hover:bg-slate-700"
               aria-label="Sign Out"
             >
-              <LogOut className="w-3.5 h-3.5 shrink-0 text-[#ff5a1f]" />
+              <LogOut className="w-3.5 h-3.5 shrink-0 text-[#1d4ed8]" />
               <span className="hidden whitespace-nowrap md:inline">Sign Out</span>
             </button>
           )}
@@ -324,7 +324,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             id="nav-chat-btn"
             onClick={handleChatOpen}
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-all hover:bg-black/5 hover:text-[#ff5a1f] dark:text-slate-300 dark:hover:bg-white/10"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-all hover:bg-black/5 hover:text-[#1d4ed8] dark:text-slate-300 dark:hover:bg-white/10"
             title="Ask AI"
             aria-label="Ask AI"
           >
@@ -335,7 +335,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onToggleDark && (
             <button
               onClick={onToggleDark}
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-all hover:bg-black/5 hover:text-[#ff5a1f] dark:text-slate-300 dark:hover:bg-white/10"
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-600 transition-all hover:bg-black/5 hover:text-[#1d4ed8] dark:text-slate-300 dark:hover:bg-white/10"
               title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               aria-label="Toggle dark mode"
             >
@@ -347,21 +347,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             id="nav-primary-finder-cta"
             onClick={onOpenFinder}
-            className="hidden h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#101624] px-5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_#ff5a1f] dark:bg-[#eef2fb] dark:text-[#101624] sm:inline-flex"
+            className="hidden h-9 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full bg-[#172033] px-5 text-xs font-bold text-white transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_#1d4ed8] dark:bg-[#e7ecf5] dark:text-[#172033] sm:inline-flex"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#ff5a1f]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#1d4ed8]" />
             Find My Car
           </button>
         </div>
       </div>
 
       {/* Mobile Bottom Navigation Bar in CarSuggest style */}
-      <div className="flex items-center justify-around border-t border-[#101624]/10 bg-[#e8edf4]/95 px-2 py-1.5 backdrop-blur-md dark:border-white/10 dark:bg-[#0a1020]/95 xl:hidden">
+      <div className="flex items-center justify-around border-t border-[#172033]/10 bg-[#f7f9fc]/95 px-2 py-1.5 backdrop-blur-md dark:border-white/10 dark:bg-[#0b1220]/95 xl:hidden">
         {user && (
           <button
             onClick={() => onSelectTab('dashboard')}
             className={`flex flex-col items-center py-1 px-2 text-[10px] font-semibold ${
-              activeTab === 'dashboard' ? 'text-[#ff5a1f]' : 'text-slate-600 dark:text-slate-400'
+              activeTab === 'dashboard' ? 'text-[#1d4ed8]' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             <LayoutDashboard className="w-4 h-4 mb-0.5" />
@@ -371,7 +371,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           onClick={() => onSelectTab('explore')}
           className={`flex flex-col items-center py-1 px-2 text-[10px] font-semibold ${
-            activeTab === 'explore' || activeTab === 'cars' ? 'text-[#ff5a1f]' : 'text-slate-600 dark:text-slate-400'
+            activeTab === 'explore' || activeTab === 'cars' ? 'text-[#1d4ed8]' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <CarIcon className="w-4 h-4 mb-0.5" />
@@ -379,21 +379,21 @@ export const Navbar: React.FC<NavbarProps> = ({
         </button>
         <button
           onClick={onOpenFinder}
-          className="flex flex-col items-center py-1 px-3 text-[10px] text-white font-bold bg-[#101624] rounded-full shadow-sm"
+          className="flex flex-col items-center py-1 px-3 text-[10px] text-white font-bold bg-[#172033] rounded-full shadow-sm"
         >
-          <Sparkles className="w-3.5 h-3.5 mb-0.5 text-[#ff5a1f]" />
+          <Sparkles className="w-3.5 h-3.5 mb-0.5 text-[#1d4ed8]" />
           Finder
         </button>
         <button
           onClick={() => onSelectTab('compare')}
           className={`flex flex-col items-center py-1 px-2 text-[10px] font-semibold relative ${
-            activeTab === 'compare' ? 'text-[#ff5a1f]' : 'text-slate-600 dark:text-slate-400'
+            activeTab === 'compare' ? 'text-[#1d4ed8]' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <ArrowLeftRight className="w-4 h-4 mb-0.5" />
           Compare
           {compareCount > 0 && (
-            <span className="absolute top-0 right-1 w-3.5 h-3.5 bg-[#ff5a1f] text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+            <span className="absolute top-0 right-1 w-3.5 h-3.5 bg-[#1d4ed8] text-white text-[9px] font-bold rounded-full flex items-center justify-center">
               {compareCount}
             </span>
           )}
@@ -401,7 +401,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           onClick={() => onSelectTab('ownership')}
           className={`flex flex-col items-center py-1 px-2 text-[10px] font-semibold ${
-            activeTab === 'ownership' ? 'text-[#ff5a1f]' : 'text-slate-600 dark:text-slate-400'
+            activeTab === 'ownership' ? 'text-[#1d4ed8]' : 'text-slate-600 dark:text-slate-400'
           }`}
         >
           <Calculator className="w-4 h-4 mb-0.5" />

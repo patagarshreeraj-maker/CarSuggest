@@ -5,7 +5,7 @@ interface PasswordStrengthProps {
   password: string;
 }
 
-const BAR_COLORS = ['bg-[#e2e8f2] dark:bg-white/10', 'bg-rose-500', 'bg-amber-500', 'bg-lime-500', 'bg-emerald-500'];
+const BAR_COLORS = ['bg-[#e2e8f2] dark:bg-white/10', 'bg-rose-500', 'bg-amber-500', 'bg-lime-500', 'bg-emerald-600'];
 
 export const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password }) => {
   const { score, label } = getPasswordStrength(password);
@@ -23,7 +23,7 @@ export const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password }) 
           />
         ))}
       </div>
-      <p className="mt-1.5 text-[11px] text-[#8b95ab] dark:text-[#7c88a1]">
+      <p className="mt-1.5 text-[11px] text-[#64748b] dark:text-[#8494ac]">
         {password ? `Strength: ${label}` : 'Use 8+ characters with a letter and a number'}
       </p>
     </div>

@@ -27,23 +27,23 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({ note }) => {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="group flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-[#556078] transition hover:text-[#101624] dark:text-[#9aa6c0] dark:hover:text-[#eef2fb]"
+          className="group flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-[#475569] transition hover:text-[#172033] dark:text-[#9aa7bd] dark:hover:text-[#e7ecf5]"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-0.5" />
           Home
         </button>
 
         <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#101624]/90 text-[11px] font-bold text-white dark:bg-[#eef2fb] dark:text-[#101624]">
-            <span className="text-[#ff5a1f]">C</span>
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#172033]/90 text-[11px] font-bold text-white dark:bg-[#e7ecf5] dark:text-[#172033]">
+            <span className="text-[#1d4ed8]">C</span>
           </div>
           <span className="font-['Unbounded',sans-serif] text-[15px] font-bold tracking-tight">
-            Car<b className="text-[#ff5a1f]">Suggest</b>
+            Car<b className="text-[#1d4ed8]">Suggest</b>
           </span>
         </div>
 
         {note && (
-          <span className="hidden rounded-full border border-[#ff5a1f]/25 bg-[#ff5a1f]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#ff5a1f] sm:inline">
+          <span className="hidden rounded-full border border-[#1d4ed8]/25 bg-[#1d4ed8]/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#1d4ed8] sm:inline">
             {note}
           </span>
         )}
@@ -53,7 +53,7 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({ note }) => {
         type="button"
         onClick={toggleTheme}
         aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#101624]/10 bg-white/70 text-[#556078] transition hover:text-[#101624] dark:border-white/12 dark:bg-slate-900/70 dark:text-[#9aa6c0] dark:hover:text-[#eef2fb]"
+        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#172033]/10 bg-white/70 text-[#475569] transition hover:text-[#172033] dark:border-white/12 dark:bg-slate-900/70 dark:text-[#9aa7bd] dark:hover:text-[#e7ecf5]"
       >
         {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </button>

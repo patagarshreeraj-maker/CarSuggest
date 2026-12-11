@@ -6,7 +6,9 @@
  *   POST /api/payments/verify        { ...razorpayCheckoutPayload } -> 2xx when the
  *                                    signature is valid
  *
- * Set VITE_RAZORPAY_KEY_ID in .env.local to switch the checkout on.
+ * Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.local to switch the checkout
+ * on. The browser reads the public key id from GET /api/payments/config, so no
+ * VITE_ variable is needed.
  */
 
 import { authHeaders } from '../context/AuthContext';
@@ -45,7 +47,29 @@ export type CheckoutResult =
   | { status: 'failed'; reason: string };
 
 export const NOT_CONFIGURED_MESSAGE =
-  'Payments are not switched on yet. Add VITE_RAZORPAY_KEY_ID to .env.local and restart the server.';
+  'Payments are not switched on yet. Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to .env.local and restart the server.';
+
+export interface PaymentConfig {
+  configured: boolean;
+  keyId: string | null;
+  currency: string;
+}
+
+/** Reads the public Razorpay key id from the server, so only one key pair is needed. */
+export async function fetchPaymentConfig(): Promise<PaymentConfig | null> {
+  try {
+    const res = await fetch('/api/payments/config');
+    if (!res.ok) return null;
+    const data = await res.json();
+    return {
+      configured: Boolean(data?.configured),
+      keyId: typeof data?.keyId === 'string' && data.keyId.trim() ? data.keyId.trim() : null,
+      currency: data?.currency || 'INR',
+    };
+  } catch {
+    return null;
+  }
+}
 
 /** Public key id, or null when the project has no Razorpay key yet. */
 export function getRazorpayKeyId(): string | null {
@@ -88,7 +112,7 @@ export async function createOrder(planId: string): Promise<CreatedOrder> {
   });
 
   if (res.status === 404 || res.status === 501) {
-    throw new Error('The payment API is not connected yet. Add /api/payments/create-order on the server.');
+    throw new Error('The payment API is not connected yet. Restart the server after the update.');
   }
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
@@ -128,7 +152,7 @@ export function openRazorpayCheckout(options: {
       name: options.name,
       description: options.description,
       prefill: { email: options.email, contact: options.contact },
-      theme: { color: '#ff5a1f' },
+      theme: { color: '#1d4ed8' },
       modal: { ondismiss: () => resolve({ status: 'dismissed' }) },
       handler: (response: RazorpaySuccessPayload) => resolve({ status: 'paid', ...response }),
     });

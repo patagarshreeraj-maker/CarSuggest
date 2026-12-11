@@ -1,6 +1,7 @@
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import path from 'path';
+import crypto from 'crypto';
 import dotenv from 'dotenv';
 import { GoogleGenAI, Type } from '@google/genai';
 import { createServer as createViteServer } from 'vite';
@@ -930,6 +931,109 @@ Would you like to compare specific variants or calculate monthly loan EMIs?`,
         ]
       });
     }
+  });
+
+  // ═══════════════════════════════════════════════════════════════
+  //  PAYMENTS (Razorpay, backend-only)
+  // ═══════════════════════════════════════════════════════════════
+
+  const RAZORPAY_KEY_ID = (process.env.RAZORPAY_KEY_ID || '').trim();
+  const RAZORPAY_KEY_SECRET = (process.env.RAZORPAY_KEY_SECRET || '').trim();
+  const paymentsReady = () => Boolean(RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET);
+
+  // Prices live here too, so the browser cannot ask for a cheaper order.
+  const PLAN_PRICES: Record<string, { name: string; amountInr: number }> = {
+    pro: { name: 'Pro', amountInr: 1 }
+  };
+
+  // Public settings for the checkout page. The secret never leaves the server.
+  app.get('/api/payments/config', (_req: Request, res: Response) => {
+    res.json({
+      configured: paymentsReady(),
+      keyId: paymentsReady() ? RAZORPAY_KEY_ID : null,
+      currency: 'INR',
+      plans: PLAN_PRICES
+    });
+  });
+
+  // Creates a Razorpay order for the signed-in user.
+  app.post('/api/payments/create-order', requireAuth as any, async (req: AuthenticatedRequest, res: Response) => {
+    if (!paymentsReady()) {
+      return res.status(503).json({ error: 'Payments are not configured. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env.local' });
+    }
+
+    const plan = PLAN_PRICES[String(req.body?.planId || '')];
+    if (!plan) return res.status(400).json({ error: 'Unknown plan' });
+
+    const amount = plan.amountInr * 100; // Razorpay takes paise
+    try {
+      const auth = Buffer.from(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`).toString('base64');
+      const rzp = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Basic ${auth}` },
+        body: JSON.stringify({
+          amount,
+          currency: 'INR',
+          receipt: `cs_${Date.now()}`,
+          notes: { planId: String(req.body?.planId), userId: req.authUser!.id }
+        })
+      });
+
+      const data: any = await rzp.json().catch(() => ({}));
+      if (!rzp.ok || !data?.id) {
+        console.error('Razorpay order failed:', data);
+        return res.status(502).json({ error: data?.error?.description || 'Razorpay did not create the order' });
+      }
+
+      return res.json({
+        orderId: data.id,
+        amount: data.amount ?? amount,
+        currency: data.currency || 'INR',
+        keyId: RAZORPAY_KEY_ID
+      });
+    } catch (err: any) {
+      console.error('Razorpay order error:', err);
+      return res.status(502).json({ error: 'Could not reach Razorpay. Please try again.' });
+    }
+  });
+
+  // Checks the payment signature Razorpay sends back after a successful payment.
+  app.post('/api/payments/verify', requireAuth as any, async (req: AuthenticatedRequest, res: Response) => {
+    if (!paymentsReady()) return res.status(503).json({ error: 'Payments are not configured' });
+
+    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return res.status(400).json({ error: 'Payment details are incomplete' });
+    }
+
+    const expected = crypto
+      .createHmac('sha256', RAZORPAY_KEY_SECRET)
+      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+      .digest('hex');
+    const a = Buffer.from(expected);
+    const b = Buffer.from(String(razorpay_signature));
+    const valid = a.length === b.length && crypto.timingSafeEqual(a, b);
+    if (!valid) return res.status(400).json({ error: 'Payment signature check failed' });
+
+    // Best effort: keep a record of the paid month for the account.
+    const sb = getSupabase();
+    if (sb) {
+      const { error } = await sb.from('subscriptions').upsert(
+        {
+          user_id: req.authUser!.id,
+          plan_id: 'pro',
+          status: 'active',
+          razorpay_order_id,
+          razorpay_payment_id,
+          amount_inr: PLAN_PRICES.pro.amountInr,
+          started_at: new Date().toISOString()
+        },
+        { onConflict: 'razorpay_payment_id' }
+      );
+      if (error) console.warn('Subscription record skipped:', error.message);
+    }
+
+    return res.json({ verified: true, planId: 'pro' });
   });
 
   if (!process.env.VERCEL) {
