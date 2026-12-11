@@ -112,26 +112,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (res.ok) {
           const data = await res.json();
           setUser(data.user);
-        } else {
-          // Token expired — try refresh
-          const refreshToken = getStoredRefreshToken();
-          if (refreshToken) {
-            const refreshRes = await fetch('/api/auth/refresh', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ refresh_token: refreshToken })
-            });
-            if (refreshRes.ok) {
-              const refreshData = await refreshRes.json();
-              storeSession(refreshData.session);
-              setUser(refreshData.user);
-            } else {
-              clearSession();
-            }
-          } else {
-            clearSession();
+          return;
+        }
+
+        // Token expired. Renew it once.
+        if (await refreshSession()) {
+          const renewed = getStoredToken();
+          const meRes = renewed
+            ? await fetch('/api/auth/me', { headers: { Authorization: `Bearer ${renewed}` } })
+            : null;
+          if (meRes?.ok) {
+            const data = await meRes.json();
+            setUser(data.user);
+            return;
           }
         }
+
+        // Another tab may have renewed the session while we were trying.
+        // Supabase rotates the refresh token, so only one tab can win.
+        const latest = getStoredToken();
+        if (latest && latest !== token) {
+          const retry = await fetch('/api/auth/me', { headers: { Authorization: `Bearer ${latest}` } });
+          if (retry.ok) {
+            const data = await retry.json();
+            setUser(data.user);
+            return;
+          }
+        }
+
+        clearSession();
       })
       .catch(() => {
         clearSession();
