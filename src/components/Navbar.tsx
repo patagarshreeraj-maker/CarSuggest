@@ -273,6 +273,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <ArrowLeftRight className="w-3.5 h-3.5 text-[#1d4ed8]" />
                       Compare Queue ({compareCount})
                     </button>
+                    <button
+                      onClick={() => {
+                        navigate('/pricing');
+                        setIsUserMenuOpen(false);
+                      }}
+                      className="w-full text-left px-4 py-2 text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-2 cursor-pointer font-medium"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                      Upgrade to Pro
+                    </button>
                   </div>
 
                   <div className="pt-1 border-t border-slate-100 dark:border-slate-800">
@@ -290,6 +300,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
               )}
             </div>
+          )}
+
+          {/* Subscription entry point. Without this the pricing page had no link. */}
+          {user && (
+            <button
+              onClick={() => navigate('/pricing')}
+              className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1d4ed8] px-3 text-xs font-bold text-white transition-all hover:bg-[#2563eb]"
+              aria-label="Go Pro"
+            >
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden whitespace-nowrap md:inline">Go Pro</span>
+            </button>
           )}
 
           {/* The app opens only with a session, so the account action here is Sign Out. */}
