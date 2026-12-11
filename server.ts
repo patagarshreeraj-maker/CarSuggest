@@ -4,7 +4,6 @@ import path from 'path';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
 import { GoogleGenAI, Type } from '@google/genai';
-import { createServer as createViteServer } from 'vite';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 dotenv.config({ path: '.env.local' });
@@ -1048,6 +1047,8 @@ Would you like to compare specific variants or calculate monthly loan EMIs?`,
 
     // Vite middleware setup (React SPA loads at /app and all other paths)
     if (process.env.NODE_ENV !== 'production') {
+      // vite is a build tool. Load it here so the serverless bundle never needs it.
+      const { createServer: createViteServer } = await import('vite');
       const vite = await createViteServer({
         server: { middlewareMode: true },
         appType: 'spa'

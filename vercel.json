@@ -1,14 +1,16 @@
 {
-  "buildCommand": "vite build",
+  "buildCommand": "npm run build && node scripts/vercel-postbuild.mjs",
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/", "destination": "/landing.html" },
-    { "source": "/app", "destination": "/index.html" },
-    { "source": "/app/(.*)", "destination": "/index.html" },
-    { "source": "/auth/callback", "destination": "/index.html" },
-    { "source": "/reset-password", "destination": "/index.html" },
-    { "source": "/pricing", "destination": "/index.html" },
-    { "source": "/checkout", "destination": "/index.html" }
+    { "source": "/app", "destination": "/app.html" },
+    { "source": "/app/(.*)", "destination": "/app.html" },
+    { "source": "/signin", "destination": "/app.html" },
+    { "source": "/signup", "destination": "/app.html" },
+    { "source": "/forgot-password", "destination": "/app.html" },
+    { "source": "/reset-password", "destination": "/app.html" },
+    { "source": "/auth/callback", "destination": "/app.html" },
+    { "source": "/pricing", "destination": "/app.html" },
+    { "source": "/checkout", "destination": "/app.html" }
   ]
 }
