@@ -11,6 +11,18 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          // The catalogue dataset is large and changes on a different cadence
+          // than the UI, so keep it in a chunk of its own.
+          manualChunks(id: string) {
+            if (id.includes('/src/data/')) return 'car-data';
+            return undefined;
+          },
+        },
+      },
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.

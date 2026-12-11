@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Sparkles } from 'lucide-react';
 import { useAuth, authHeaders } from './context/AuthContext';
-import { AuthModal } from './components/AuthModal';
+import { navigate } from './lib/router';
 import { CARS_DATASET } from './data/cars';
 import { calculateRecommendations } from './lib/recommendationEngine';
 import { 
@@ -61,12 +61,9 @@ export default function App() {
 
   const toggleDark = () => setIsDark(prev => !prev);
 
-  // Auth modal
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [authModalView, setAuthModalView] = useState<'sign-in' | 'sign-up'>('sign-in');
+  // Authentication lives on its own pages (/signin, /signup, /forgot-password)
   const openAuthModal = (view: 'sign-in' | 'sign-up' = 'sign-in') => {
-    setAuthModalView(view);
-    setIsAuthModalOpen(true);
+    navigate(view === 'sign-up' ? '/signup' : '/signin');
   };
 
   // Navigation State
@@ -673,13 +670,6 @@ export default function App() {
       <EvBreakEvenModal
         isOpen={isEvBreakEvenModalOpen}
         onClose={() => setIsEvBreakEvenModalOpen(false)}
-      />
-
-      {/* Authentication Modal */}
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        initialView={authModalView}
       />
     </div>
   );
