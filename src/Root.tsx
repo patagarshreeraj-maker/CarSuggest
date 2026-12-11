@@ -1,10 +1,13 @@
 import React, { Suspense, lazy } from 'react';
 import { usePathname } from './lib/router';
+import { useAuth } from './context/AuthContext';
 import { SignInPage } from './pages/SignInPage';
 import { SignUpPage } from './pages/SignUpPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { AuthCallbackPage } from './pages/AuthCallbackPage';
+import { PricingPage } from './pages/PricingPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 
 // The product pulls in the full car dataset and 3D scene; keep it out of the
 // auth pages' critical path.
@@ -17,8 +20,20 @@ const AppFallback: React.FC = () => (
 );
 
 /**
+ * The product needs an account: a visitor without a session sees the sign-in
+ * page, and the app opens as soon as the session exists.
+ */
+const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user, loading } = useAuth();
+
+  if (loading) return <AppFallback />;
+  if (!user) return <SignInPage />;
+  return <>{children}</>;
+};
+
+/**
  * Path-based routing for the standalone auth pages. The main product lives at
- * /app and every unknown path falls through to it.
+ * /app and every unknown path falls through to it behind the sign-in gate.
  */
 export const Root: React.FC = () => {
   const pathname = usePathname();
@@ -34,11 +49,17 @@ export const Root: React.FC = () => {
       return <ResetPasswordPage />;
     case '/auth/callback':
       return <AuthCallbackPage />;
+    case '/pricing':
+      return <PricingPage />;
+    case '/checkout':
+      return <CheckoutPage />;
     default:
       return (
-        <Suspense fallback={<AppFallback />}>
-          <App />
-        </Suspense>
+        <RequireAuth>
+          <Suspense fallback={<AppFallback />}>
+            <App />
+          </Suspense>
+        </RequireAuth>
       );
   }
 };

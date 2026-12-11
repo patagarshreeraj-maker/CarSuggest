@@ -2,14 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import {
   Sparkles,
   Car as CarIcon,
-  Compass,
   ArrowLeftRight,
   Calculator,
   Heart,
   MessageSquare,
   Search,
-  LogIn,
-  UserPlus,
   LayoutDashboard,
   LogOut,
   ChevronDown,
@@ -20,6 +17,7 @@ import {
   Moon
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { navigate } from '../lib/router';
 
 interface NavbarProps {
   activeTab: string;
@@ -55,7 +53,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenEmiCalculator,
   onOpenOnRoadPrice,
   onOpenEvBreakEven,
-  onOpenAuthModal,
   isDark = false,
   onToggleDark
 }) => {
@@ -65,6 +62,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const effectiveFavCount = favoritesCount ?? savedCarsCount ?? 0;
   const handleChatOpen = onOpenChat || onOpenAiChat || (() => {});
+
+  const handleSignOut = () => {
+    setIsUserMenuOpen(false);
+    signOut();
+    navigate('/signin');
+  };
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -86,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Brand Logo matching CarSuggest style */}
         <div className="flex shrink-0 items-center gap-3">
           <button
-            onClick={() => onSelectTab('discover')}
+            onClick={() => onSelectTab('explore')}
             className="flex items-center gap-2.5 group text-left cursor-pointer"
           >
             <div className="w-8 h-8 rounded-full bg-[#101624] dark:bg-[#eef2fb] flex items-center justify-center text-white dark:text-[#101624] shadow-sm group-hover:scale-105 transition-transform">
@@ -119,19 +122,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               Dashboard
             </button>
           )}
-
-          <button
-            id="nav-tab-discover"
-            onClick={() => onSelectTab('discover')}
-            className={`flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold transition-all ${
-              activeTab === 'discover'
-                ? 'bg-[#101624] text-white dark:bg-white dark:text-[#101624] shadow-sm'
-                : 'text-[#556078] dark:text-[#9aa6c0] hover:text-[#101624] dark:hover:text-white'
-            }`}
-          >
-            <Compass className="w-3.5 h-3.5" />
-            Discover
-          </button>
 
           {hasRecommendations && (
             <button
@@ -228,25 +218,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Action Controls & Authentication */}
         <div className="flex shrink-0 items-center gap-1.5">
-          {!user ? (
-            <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                onClick={() => (onOpenAuthModal ? onOpenAuthModal('sign-in') : undefined)}
-                className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-[#101624] transition-all hover:bg-black/5 dark:text-[#eef2fb] dark:hover:bg-white/10"
-                aria-label="Sign In"
-              >
-                <LogIn className="w-3.5 h-3.5 shrink-0 text-[#ff5a1f]" />
-                <span className="hidden whitespace-nowrap md:inline">Sign In</span>
-              </button>
-              <button
-                onClick={() => (onOpenAuthModal ? onOpenAuthModal('sign-up') : undefined)}
-                className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#101624]/15 bg-white/70 px-3 text-xs font-bold text-[#101624] transition-all hover:bg-white dark:border-white/15 dark:bg-slate-800 dark:text-[#eef2fb] dark:hover:bg-slate-700"
-              >
-                <UserPlus className="w-3.5 h-3.5 shrink-0 text-[#ff5a1f]" />
-                <span className="hidden whitespace-nowrap md:inline">Sign Up</span>
-              </button>
-            </div>
-          ) : (
+          {user && (
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
@@ -320,6 +292,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           )}
 
+          {/* The app opens only with a session, so the account action here is Sign Out. */}
+          {user && (
+            <button
+              onClick={handleSignOut}
+              className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-[#101624]/15 bg-white/70 px-3 text-xs font-bold text-[#101624] transition-all hover:bg-white dark:border-white/15 dark:bg-slate-800 dark:text-[#eef2fb] dark:hover:bg-slate-700"
+              aria-label="Sign Out"
+            >
+              <LogOut className="w-3.5 h-3.5 shrink-0 text-[#ff5a1f]" />
+              <span className="hidden whitespace-nowrap md:inline">Sign Out</span>
+            </button>
+          )}
+
           {/* Saved Cars Quick Pill */}
           <button
             id="nav-favorites-btn"
@@ -384,15 +368,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             Dashboard
           </button>
         )}
-        <button
-          onClick={() => onSelectTab('discover')}
-          className={`flex flex-col items-center py-1 px-2 text-[10px] font-semibold ${
-            activeTab === 'discover' ? 'text-[#ff5a1f]' : 'text-slate-600 dark:text-slate-400'
-          }`}
-        >
-          <Compass className="w-4 h-4 mb-0.5" />
-          Discover
-        </button>
         <button
           onClick={() => onSelectTab('explore')}
           className={`flex flex-col items-center py-1 px-2 text-[10px] font-semibold ${

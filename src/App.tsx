@@ -67,7 +67,7 @@ export default function App() {
   };
 
   // Navigation State
-  const [activeTab, setActiveTab] = useState<'discover' | 'recommendations' | 'explore' | 'compare' | 'ownership' | 'dashboard'>('discover');
+  const [activeTab, setActiveTab] = useState<'discover' | 'recommendations' | 'explore' | 'compare' | 'ownership' | 'dashboard'>('explore');
 
   // Modals & Drawers
   const [isFinderOpen, setIsFinderOpen] = useState(false);
@@ -116,10 +116,10 @@ export default function App() {
   const [initialCategoryFilter, setInitialCategoryFilter] = useState<string>('');
   const [ownershipTargetCar, setOwnershipTargetCar] = useState<Car>(CARS_DATASET[0]);
 
-  // After a user signs up / signs in, land them on their dashboard (once per session)
+  // After a user signs up / signs in, land them on the car catalogue (once per session)
   useEffect(() => {
     if (wasSignedInRef.current === false && isSignedIn) {
-      setActiveTab('dashboard');
+      setActiveTab('explore');
     }
     wasSignedInRef.current = isSignedIn;
   }, [isSignedIn]);
