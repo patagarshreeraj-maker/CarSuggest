@@ -11,7 +11,7 @@
  * VITE_ variable is needed.
  */
 
-import { authHeaders } from '../context/AuthContext';
+import { authHeaders, refreshSession } from '../context/AuthContext';
 
 const CHECKOUT_SCRIPT = 'https://checkout.razorpay.com/v1/checkout.js';
 
@@ -103,16 +103,33 @@ export function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
+/**
+ * Posts to a protected route. A 401 usually means the access token expired while
+ * the page was open, so renew the session once and try again.
+ */
+async function postWithAuth(url: string, body: unknown): Promise<Response> {
+  const send = () =>
+    fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...authHeaders() },
+      body: JSON.stringify(body),
+    });
+
+  const first = await send();
+  if (first.status !== 401) return first;
+  if (!(await refreshSession())) return first;
+  return send();
+}
+
 /** Asks the server for a Razorpay order for the given plan. */
 export async function createOrder(planId: string): Promise<CreatedOrder> {
-  const res = await fetch('/api/payments/create-order', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...authHeaders() },
-    body: JSON.stringify({ planId }),
-  });
+  const res = await postWithAuth('/api/payments/create-order', { planId });
 
   if (res.status === 404 || res.status === 501) {
     throw new Error('The payment API is not connected yet. Restart the server after the update.');
+  }
+  if (res.status === 401) {
+    throw new Error('Your session expired. Sign in again to pay.');
   }
   if (!res.ok) {
     const data = await res.json().catch(() => ({}));
@@ -171,11 +188,7 @@ export function openRazorpayCheckout(options: {
 /** Server-side signature check after a successful payment. */
 export async function verifyPayment(payload: RazorpaySuccessPayload): Promise<boolean> {
   try {
-    const res = await fetch('/api/payments/verify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...authHeaders() },
-      body: JSON.stringify(payload),
-    });
+    const res = await postWithAuth('/api/payments/verify', payload);
     return res.ok;
   } catch {
     return false;
