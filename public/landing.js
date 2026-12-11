@@ -451,7 +451,7 @@ w.add(face);w.position.set(q[0],.45,q[1]);car.add(w);wheels.push(w);
 const arch=put(new THREE.CircleGeometry(.48,32,0,Math.PI),archM,q[0],.45,side*1.02);if(side<0)arch.rotation.y=Math.PI});
 const shC=document.createElement('canvas');shC.width=shC.height=128;const shG=shC.getContext('2d'),shR=shG.createRadialGradient(64,64,4,64,64,64);shR.addColorStop(0,'rgba(0,0,0,.55)');shR.addColorStop(1,'rgba(0,0,0,0)');shG.fillStyle=shR;shG.fillRect(0,0,128,128);
 const shadow=put(new THREE.PlaneGeometry(6,3.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shC),transparent:true,depthWrite:false}),0,.015,0);shadow.rotation.x=-Math.PI/2;
-let hazard=null,fort=null,crt=null,plo=null,swt=null,safari=null,sel=0,want=0,loading=false,fw=[],cw=[],pw=[],tw=[],swPaintMats=[],hazP=null,hazS=null;
+let hazard=null,fort=null,crt=null,plo=null,swt=null,safari=null,sel=0,want=0,loading=false,fw=[],cw=[],pw=[],tw=[],sww=[],swPaintMats=[],hazP=null,hazS=null;
 const loadingMap={};
 function setLoaderPill(msg){
   let el=document.getElementById('model-loader-pill');
@@ -510,6 +510,45 @@ function loadPolo(){if(loadingMap.polo||!THREE.GLTFLoader)return;loadingMap.polo
 loadGLB('/models/polo.glb',g=>{const amberP=new THREE.MeshStandardMaterial({color:0x6b3a00,emissive:0xff9a00,emissiveIntensity:0,roughness:.35,metalness:0});
 g.scene.traverse(o=>{if(o.isMesh){const n=o.material.name;if(n==='BODYY')o.material=body;else if(n==='glass')o.material=glassM;else if(n==='indicator')o.material=amberP}});
 pw=[];g.scene.traverse(o=>{if(/^wheel/.test(o.name))pw.push(o)});plo=g.scene;plo.visible=false;car.add(plo);makePoloHazard(amberP);loadingMap.polo=false;setCar(want)},e=>{loadingMap.polo=false;setLoaderPill(null);console.warn('Polo model failed',e)})}
+/* The Swift file keeps the whole wheel set inside three meshes (tyre, rim, mechanics). Split every
+   part into four wheels, so each tyre can roll on its hub and the front pair can steer. */
+function splitSwiftWheel(node){
+  const meshes=[];node.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.attributes.position)meshes.push(o)});
+  if(!meshes.length)return[];
+  const spinners=[],v=new THREE.Vector3();
+  meshes.forEach(m=>{
+    const g=m.geometry,pos=g.attributes.position,index=g.index?g.index.array:null,total=index?index.length:pos.count;
+    /* the Swift file stores positions as packed integers; getX() returns the raw value, so
+       scale it to the real unit the shader uses (the material is normalised). */
+    const arr=pos.array,nrm=pos.normalized||arr instanceof Int16Array||arr instanceof Int8Array;
+    const k=nrm?(arr instanceof Int16Array?1/32767:arr instanceof Int8Array?1/127:1):1;
+    const bb=new THREE.Box3().setFromBufferAttribute(pos);
+    const cx=((bb.min.x+bb.max.x)/2)*k,cy=((bb.min.y+bb.max.y)/2)*k;
+    const lists=[[],[],[],[]],boxes=[new THREE.Box3(),new THREE.Box3(),new THREE.Box3(),new THREE.Box3()];
+    for(let i=0;i+2<total;i+=3){
+      const a=index?index[i]:i,b=index?index[i+1]:i+1,c=index?index[i+2]:i+2;
+      const q=((pos.getX(a)+pos.getX(b)+pos.getX(c))/3>=cx/k?1:0)+((pos.getY(a)+pos.getY(b)+pos.getY(c))/3>=cy/k?2:0);
+      lists[q].push(a,b,c);
+      boxes[q].expandByPoint(v.set(pos.getX(a)*k,pos.getY(a)*k,pos.getZ(a)*k));
+      boxes[q].expandByPoint(v.set(pos.getX(b)*k,pos.getY(b)*k,pos.getZ(b)*k));
+      boxes[q].expandByPoint(v.set(pos.getX(c)*k,pos.getY(c)*k,pos.getZ(c)*k));
+    }
+    const mat=Array.isArray(m.material)?m.material[0]:m.material;
+    /* the mesh stays as the frame for the four new wheels, but it stops drawing its own copy */
+    const hide=mat.clone();hide.visible=false;m.material=hide;
+    lists.forEach((list,q)=>{
+      if(!list.length)return;
+      const centre=boxes[q].getCenter(new THREE.Vector3());
+      const ng=new THREE.BufferGeometry();
+      Object.keys(g.attributes).forEach(k=>ng.setAttribute(k,g.attributes[k]));
+      ng.setIndex(list);
+      const spin=new THREE.Group();spin.position.copy(centre);spin.userData.steerAxis='z';m.add(spin);
+      const sub=new THREE.Mesh(ng,mat);sub.position.copy(centre).negate();spin.add(sub);
+      spinners.push(spin);
+    });
+  });
+  return spinners;
+}
 function loadSwift(){if(loadingMap.swift||!THREE.GLTFLoader)return;loadingMap.swift=true;setLoaderPill('Loading Maruti Suzuki Swift 3D…');
 
 loadGLB('/models/swift.glb',g=>{const bounds=new THREE.Box3().setFromObject(g.scene),center=bounds.getCenter(new THREE.Vector3()),floor=bounds.min.y,sz=bounds.getSize(new THREE.Vector3()),maxDim=Math.max(sz.x,sz.y,sz.z)||1;
@@ -519,7 +558,12 @@ const amberS=new THREE.MeshStandardMaterial({color:0x6b3a00,emissive:0xff9a00,em
 const gt=document.createElement('canvas');gt.width=gt.height=64;const gc=gt.getContext('2d'),gg=gc.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,230,160,1)');gg.addColorStop(.25,'rgba(255,170,20,.8)');gg.addColorStop(1,'rgba(255,140,0,0)');gc.fillStyle=gg;gc.fillRect(0,0,64,64);
 const gm=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gt),transparent:true,depthWrite:false,blending:BL,opacity:0});
 [[1.72,.56,.62,.32],[1.72,.56,-.62,.32],[-1.72,.72,.62,.32],[-1.72,.72,-.62,.32],[.48,1.05,.88,.2],[.48,1.05,-.88,.2]].forEach(q=>{const sp=new THREE.Sprite(gm);sp.position.set(q[0],q[1],q[2]);sp.scale.set(q[3],q[3],1);car.add(sp)});
-const hf=new THREE.PointLight(0xffa000,0,4),hr=new THREE.PointLight(0xffa000,0,4);hf.position.set(1.9,.55,0);hr.position.set(-1.9,.75,0);car.add(hf,hr);hazS={m:amberS,gm,l:[hf,hr],k:[.5,.5,.4]};loadingMap.swift=false;setCar(want)},e=>{loadingMap.swift=false;setLoaderPill(null);console.warn('Swift model failed',e)})}
+const hf=new THREE.PointLight(0xffa000,0,4),hr=new THREE.PointLight(0xffa000,0,4);hf.position.set(1.9,.55,0);hr.position.set(-1.9,.75,0);car.add(hf,hr);hazS={m:amberS,gm,l:[hf,hr],k:[.5,.5,.4]};
+/* split the one-piece wheel meshes into four separate wheels before the car is shown */
+const wheelNodes=[];g.scene.traverse(o=>{if(/WHEEL/i.test(o.name||''))wheelNodes.push(o)});
+const inner=n=>{for(let p=n.parent;p;p=p.parent)if(wheelNodes.indexOf(p)>=0)return true;return false};
+sww=[];wheelNodes.filter(n=>!inner(n)).forEach(n=>{sww.push(...splitSwiftWheel(n))});
+loadingMap.swift=false;setCar(want)},e=>{loadingMap.swift=false;setLoaderPill(null);console.warn('Swift model failed',e)})}
 const SAFARI_PAINT={black:0x090b0f,gold:0xb28636,white:0xe9e7e1};
 const SAFARI_FINISH={black:{metalness:.14,roughness:.31},gold:{metalness:.43,roughness:.29},white:{metalness:.1,roughness:.34}};
 let safariPaintKind='black',safariPaintMats=[];
@@ -550,7 +594,7 @@ const IDX_TO_BRAND={0:'toyota',2:'vw',3:'suzuki',4:'tata',5:'honda'};
 function setCar(i){want=i;sw.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});
 seg.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.i===i));
 const bk=IDX_TO_BRAND[i];document.querySelectorAll('.bb').forEach(x=>x.classList.toggle('active',x.dataset.b===bk));
-if(i===1&&!crt)return loadCreta();if(i===2&&!plo)return loadPolo();if(i===3&&!swt)return loadSwift();if(i===4&&!safari)return loadSafari();setLoaderPill(null);sel=i;if(fort)fort.visible=i===0;if(crt)crt.visible=i===1;if(plo)plo.visible=i===2;if(swt)swt.visible=i===3;if(safari)safari.visible=i===4;if(hon)hon.visible=i===5;wheels.length=0;wheels.push(...(i===0?fw:i===1?cw:i===2?pw:i===4?tw:i===5?hw:[]))}
+if(i===1&&!crt)return loadCreta();if(i===2&&!plo)return loadPolo();if(i===3&&!swt)return loadSwift();if(i===4&&!safari)return loadSafari();setLoaderPill(null);sel=i;if(fort)fort.visible=i===0;if(crt)crt.visible=i===1;if(plo)plo.visible=i===2;if(swt)swt.visible=i===3;if(safari)safari.visible=i===4;if(hon)hon.visible=i===5;wheels.length=0;wheels.push(...(i===0?fw:i===1?cw:i===2?pw:i===3?sww:i===4?tw:i===5?hw:[]))}
 sw.onclick=e=>{const b=e.target.closest('button');if(b){if(VIEW&&b.dataset.b)showBrand(b.dataset.b);else setCar(+b.dataset.i)}};
 const flC=document.createElement('canvas');flC.width=flC.height=256;const flX=flC.getContext('2d'),flG=flX.createRadialGradient(128,128,0,128,128,128);
 flG.addColorStop(0,dk?'rgba(120,145,190,.30)':'rgba(255,255,255,.9)');flG.addColorStop(.55,dk?'rgba(120,145,190,.10)':'rgba(255,255,255,.35)');flG.addColorStop(1,'rgba(255,255,255,0)');flX.fillStyle=flG;flX.fillRect(0,0,256,256);
@@ -560,7 +604,7 @@ const cl=(a,l,h)=>Math.min(Math.max(a,l),h),ss=a=>a*a*(3-2*a);
    top-left of the screen at the top of the page, through the middle, to the bottom at the end.
    PTS are the spots on screen (-1..1) where the car touches the ground; they are projected onto
    the ground plane, so the path keeps its shape on every screen size. */
-const CAM={h:4.2,d:12.5,ly:.2},CB=new THREE.PerspectiveCamera(38,1,.1,200),PL=new THREE.Plane(new THREE.Vector3(0,1,0),0),RR=new THREE.Raycaster(),q2=new THREE.Vector2();
+const CAM={h:4.2,d:12.5,ly:1.15},CB=new THREE.PerspectiveCamera(38,1,.1,200),PL=new THREE.Plane(new THREE.Vector3(0,1,0),0),RR=new THREE.Raycaster(),q2=new THREE.Vector2();
 const PTS=[[.34,-.06],[-.36,-.05],[.32,-.12],[-.36,-.18],[.32,-.25],[.06,-.52]];
 const crm=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
 const curve=u=>{const n=PTS.length-1,f=cl(u,0,1)*n,i=Math.min(Math.floor(f),n-1),t=f-i,P=j=>PTS[cl(j,0,n)];return[0,1].map(k=>crm(P(i-1)[k],P(i)[k],P(i+1)[k],P(i+2)[k],t))};
@@ -577,7 +621,8 @@ return RC.intersectObject(car,true).some(h=>{if(h.object.isSprite||h.object===sh
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest(IA))return;if(String(getSelection()))return;if(onCar(e.clientX,e.clientY)){if(sel===3)swiftPaintT=swiftPaintT?0:1;else if(sel===4)setSafariPaint(({black:'gold',gold:'white',white:'black'})[safariPaintKind]);else if(sel<3||sel===5)paintT=paintT?0:1}});
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const n=performance.now();if(n-hvT<90)return;hvT=n;
 document.documentElement.style.cursor=!(e.target.closest&&e.target.closest(IA))&&onCar(e.clientX,e.clientY)?'pointer':''});
-let t0=performance.now(),born=t0,pS=prog(),pit=0,vs=0,ppx=null,ppz=0,sYaw=0;
+let t0=performance.now(),born=t0,ph=Math.PI*.25,pit=0,vs=0,ppx=null,ppz=0,sYaw=0,lastYaw=0,steer=0;
+const wv=new THREE.Vector3();
 const W0=new THREE.Vector3(),W1=new THREE.Vector3(),W2=new THREE.Vector3();
 car.rotation.order='YZX';
 function frame(now){requestAnimationFrame(frame);
@@ -586,22 +631,34 @@ const ie=reduce?1:1-Math.pow(1-Math.min((now-born)/2800,1),3);
 boost*=Math.exp(-dt*1.5);if(VIEW&&!vdrag&&!reduce)vyaw+=dt*.45;
 const mFact=1-Math.exp(-dt*4.5);mx+=(tmx-mx)*mFact;my+=(tmy-my)*mFact;
 /* scroll position -> place on the path (smoothed, so the car glides and coasts to a stop) */
-const pr=prog();
-pS+=(pr-pS)*(1-Math.exp(-dt*(reduce?9:5.5)));
-const u0=cl(pS-.003,0,.994);spot(pS,W0);spot(u0,W1);spot(u0+.006,W2);
-/* the car faces the way the road bends; on the first drive-in it comes in straight from the left */
-const ar=innerWidth/innerHeight,dist=Math.hypot(W0.x-CB.position.x,CB.position.y,W0.z-CB.position.z);
-const tYaw=VIEW?vyaw:Math.atan2(-(W2.z-W1.z),W2.x-W1.x)*ie;if(Math.abs(tYaw-sYaw)>Math.PI)sYaw+=Math.sign(tYaw-sYaw)*2*Math.PI;sYaw+=(tYaw-sYaw)*(1-Math.exp(-dt*6.5));const yaw=sYaw,px=VIEW?0:W0.x-(1-ie)*(10+dist*1.2),pz=VIEW?0:W0.z;
+/* The car runs right to left, then back again, on a soft bend. The road is never a straight
+   line: the nose swings round at each end, so the car turns and drives back the other way. */
+if(!reduce)ph+=dt*.35;
+const ar=innerWidth/innerHeight,portrait=ar<1;
+const PX=portrait?2.6:4.8,PZ=portrait?.8:1.1;
+const tYaw=VIEW?vyaw:Math.atan2(PZ*Math.sin(ph),PX*Math.cos(ph));
+if(Math.abs(tYaw-sYaw)>Math.PI)sYaw+=Math.sign(tYaw-sYaw)*2*Math.PI;sYaw+=(tYaw-sYaw)*(1-Math.exp(-dt*7));
+const yaw=sYaw,px=VIEW?0:PX*Math.sin(ph),pz=VIEW?0:-6.2+PZ*Math.cos(ph);
 if(ppx===null){ppx=px;ppz=pz}
 const ds=(px-ppx)*Math.cos(yaw)-(pz-ppz)*Math.sin(yaw);ppx=px;ppz=pz;   /* signed distance driven along the car's heading this frame */
 const vp=ds/dt;vs+=(vp-vs)*.08;pit+=(cl((vp-vs)*.012,-.035,.035)-pit)*.1;
-const sc=cl(cl((.19+.09*ss(pS))*cl(1.45/ar,1,2.4),0,.9)*.688*ar*dist/3.4,.45,4);car.scale.setScalar(VIEW?cl(ar*.85,.7,1.45):sc);
+car.scale.setScalar(VIEW?cl(ar*.85,.7,1.45):1);
 car.position.set(px,reduce?0:Math.sin(now/90)*.004*cl(Math.abs(vp),0,3),pz);
 car.rotation.y=yaw+mx*.1;car.rotation.z=pit-mx*.02;car.rotation.x=0;
 studioFloor.position.set(px,.004,pz);L2.position.set(px-5,2,pz-4);L3.position.set(px+5,2,pz+5);
 C.position.set(CB.position.x+mx*.7,CB.position.y-my*.4,CB.position.z);C.lookAt(0,CAM.ly,0);
 /* wheels roll by the real distance driven: forward when scrolling down, backward when scrolling up */
-const spin=cl(ds/((sel===2?.292:.34)*sc),-.6,.6);wheels.forEach(w=>{if(sel===4)w.rotation.x-=spin;else w.rotation.z-=spin});
+const spin=cl(ds/(sel===2?.292:.34),-.6,.6);wheels.forEach(w=>{if(sel===4)w.rotation.x-=spin;else if(sel===3)w.rotation.x+=spin;else w.rotation.z-=spin});
+/* steering: as the car turns, its front wheels turn with it, like a real car */
+const dYaw=(yaw-lastYaw)/(dt||.016);lastYaw=yaw;
+const wantSteer=VIEW?0:cl(dYaw*.22,-.55,.55);steer+=(wantSteer-steer)*(1-Math.exp(-dt*9));
+car.updateMatrixWorld(true);
+wheels.forEach(w=>{
+  w.getWorldPosition(wv);car.worldToLocal(wv);
+  const s=wv.x>0?steer:0;
+  if(w.userData.steerAxis==='z'){w.rotation.z=s;return}
+  if(w.userData.baseY===undefined)w.userData.baseY=w.rotation.y||0;
+  w.rotation.y=w.userData.baseY+s});
 const hv=reduce?.8:cl(Math.sin(now/111.4)*3+.5,0,1);   /* hazards blink on the car on show; the other car's glow and lights are held at zero */
 [[hazard,sel===0],[hazC,sel===1],[hazP,sel===2],[hazS,sel===3]].forEach(([h,on])=>{if(h){const v=on?hv:0,k=h.k||[1,1,1];h.m.emissiveIntensity=v*2.2*k[0];h.gm.opacity=v*(dk?.75:.45)*k[1];h.l.forEach(l=>l.intensity=v*.9*k[2])}});
 if(Math.abs(paintT-paint)>.002){paint+=(paintT-paint)*(1-Math.exp(-dt*7));body.color.copy(PW).lerp(PB,paint);body.roughness=.32-.12*paint;body.metalness=.1+.25*paint}swiftPaint+=(swiftPaintT-swiftPaint)*(1-Math.exp(-dt*7));swPaintMats.forEach(m=>m.color.copy(SWRED).lerp(SWBLUE,swiftPaint));
