@@ -14,18 +14,18 @@ interface AuthShellProps {
 const BrandMark: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
   <div className="flex items-center gap-2.5">
     <div
-      className={`flex items-center justify-center rounded-full bg-[#eef2fb] font-bold text-[#101624] ${
+      className={`flex items-center justify-center rounded-full bg-[#e7ecf5] font-bold text-[#172033] ${
         compact ? 'h-7 w-7 text-[11px]' : 'h-9 w-9 text-xs'
       }`}
     >
-      <span className="text-[#ff5a1f]">C</span>
+      <span className="text-[#1d4ed8]">C</span>
     </div>
     <span
       className={`font-['Unbounded',sans-serif] font-bold tracking-tight ${
         compact ? 'text-[15px]' : 'text-[17px]'
       }`}
     >
-      Car<b className="text-[#ff5a1f]">Suggest</b>
+      Car<b className="text-[#1d4ed8]">Suggest</b>
     </span>
   </div>
 );
@@ -58,15 +58,15 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
   };
 
   return (
-    <div className="flex min-h-screen bg-[#e8edf4] text-[#101624] font-['Hanken_Grotesk',system-ui,sans-serif] dark:bg-[#0a1020] dark:text-[#eef2fb]">
+    <div className="flex min-h-screen bg-[#f7f9fc] text-[#172033] font-['Hanken_Grotesk',system-ui,sans-serif] dark:bg-[#0b1220] dark:text-[#e7ecf5]">
       {/* ── Brand / trust panel ─────────────────────────────────── */}
-      <aside className="relative hidden w-[46%] max-w-[620px] shrink-0 flex-col justify-between overflow-hidden bg-[#0a1020] p-10 text-[#eef2fb] lg:flex xl:p-14">
+      <aside className="relative hidden w-[46%] max-w-[620px] shrink-0 flex-col justify-between overflow-hidden bg-[#0b1220] p-10 text-[#e7ecf5] lg:flex xl:p-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 18% 12%, rgba(255,90,31,0.32), transparent 42%), radial-gradient(circle at 88% 72%, rgba(74,120,255,0.28), transparent 48%), radial-gradient(circle at 40% 100%, rgba(255,90,31,0.16), transparent 55%)',
+              'radial-gradient(circle at 18% 12%, rgba(29,78,216,0.32), transparent 42%), radial-gradient(circle at 88% 72%, rgba(74,120,255,0.28), transparent 48%), radial-gradient(circle at 40% 100%, rgba(29,78,216,0.16), transparent 55%)',
           }}
         />
         <div
@@ -74,7 +74,7 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #eef2fb 1px, transparent 1px), linear-gradient(to bottom, #eef2fb 1px, transparent 1px)',
+              'linear-gradient(to right, #e7ecf5 1px, transparent 1px), linear-gradient(to bottom, #e7ecf5 1px, transparent 1px)',
             backgroundSize: '68px 68px',
           }}
         />
@@ -84,7 +84,7 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-10 top-1/3 h-48 w-48 rounded-full border border-[#ff5a1f]/25"
+          className="pointer-events-none absolute -right-10 top-1/3 h-48 w-48 rounded-full border border-[#1d4ed8]/25"
         />
 
         <div className="relative">
@@ -93,14 +93,14 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
 
         <div className="relative max-w-md">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#c9d3e6] backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#ff5a1f]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1d4ed8]" />
             India 2026 Buyer Intelligence
           </span>
 
           <h2 className="mt-5 font-['Unbounded',sans-serif] text-[30px] font-semibold leading-[1.15] tracking-tight xl:text-[34px]">
             The right car for
             <br />
-            <span className="text-[#ff5a1f]">Indian roads.</span>
+            <span className="text-[#1d4ed8]">Indian roads.</span>
           </h2>
 
           <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-[#b6c1d6]">
@@ -111,12 +111,12 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
           <ul className="mt-8 space-y-4">
             {HIGHLIGHTS.map(({ icon: Icon, title: itemTitle, detail }) => (
               <li key={itemTitle} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.07] text-[#ff5a1f]">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.07] text-[#1d4ed8]">
                   <Icon className="h-4 w-4" />
                 </span>
                 <span>
-                  <span className="block text-[12.5px] font-bold text-[#eef2fb]">{itemTitle}</span>
-                  <span className="mt-0.5 block text-[11.5px] leading-relaxed text-[#93a1ba]">
+                  <span className="block text-[12.5px] font-bold text-[#e7ecf5]">{itemTitle}</span>
+                  <span className="mt-0.5 block text-[11.5px] leading-relaxed text-[#9aa7bd]">
                     {detail}
                   </span>
                 </span>
@@ -125,8 +125,8 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
           </ul>
         </div>
 
-        <div className="relative flex items-center gap-2 text-[11px] text-[#93a1ba]">
-          <ShieldCheck className="h-3.5 w-3.5 text-[#ff5a1f]" />
+        <div className="relative flex items-center gap-2 text-[11px] text-[#9aa7bd]">
+          <ShieldCheck className="h-3.5 w-3.5 text-[#1d4ed8]" />
           <span>Secured by Supabase Auth · Email, phone OTP and Google</span>
         </div>
       </aside>
@@ -137,7 +137,7 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="group flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-[#556078] transition hover:text-[#101624] dark:text-[#9aa6c0] dark:hover:text-[#eef2fb]"
+            className="group flex cursor-pointer items-center gap-1.5 text-[12px] font-semibold text-[#475569] transition hover:text-[#172033] dark:text-[#9aa7bd] dark:hover:text-[#e7ecf5]"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-0.5" />
             Back to CarSuggest
@@ -147,7 +147,7 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#101624]/10 bg-white/70 text-[#556078] transition hover:text-[#101624] dark:border-white/12 dark:bg-slate-900/70 dark:text-[#9aa6c0] dark:hover:text-[#eef2fb]"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#172033]/10 bg-white/70 text-[#475569] transition hover:text-[#172033] dark:border-white/12 dark:bg-slate-900/70 dark:text-[#9aa7bd] dark:hover:text-[#e7ecf5]"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -159,17 +159,17 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
               <BrandMark compact />
             </div>
 
-            <div className="rounded-[26px] border border-[#101624]/10 bg-white/80 p-6 shadow-[0_30px_80px_-46px_rgba(16,22,36,0.55)] backdrop-blur-xl sm:p-8 dark:border-white/10 dark:bg-slate-900/70">
+            <div className="rounded-[26px] border border-[#172033]/10 bg-white/80 p-6 shadow-[0_30px_80px_-46px_rgba(23,32,51,0.55)] backdrop-blur-xl sm:p-8 dark:border-white/10 dark:bg-slate-900/70">
               <div className="mb-6">
                 {eyebrow && (
-                  <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">
+                  <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#1d4ed8]">
                     {eyebrow}
                   </p>
                 )}
                 <h1 className="font-['Unbounded',sans-serif] text-[22px] font-semibold leading-tight tracking-tight sm:text-[24px]">
                   {title}
                 </h1>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-[#556078] dark:text-[#9aa6c0]">
+                <p className="mt-2 text-[12.5px] leading-relaxed text-[#475569] dark:text-[#9aa7bd]">
                   {subtitle}
                 </p>
               </div>
@@ -178,7 +178,7 @@ export const AuthShell: React.FC<AuthShellProps> = ({ eyebrow, title, subtitle, 
             </div>
 
             {footer && (
-              <div className="mt-5 text-center text-[12.5px] text-[#556078] dark:text-[#9aa6c0]">
+              <div className="mt-5 text-center text-[12.5px] text-[#475569] dark:text-[#9aa7bd]">
                 {footer}
               </div>
             )}

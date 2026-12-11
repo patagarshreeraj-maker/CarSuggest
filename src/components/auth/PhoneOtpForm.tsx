@@ -95,7 +95,7 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
         <div>
           <label
             htmlFor="phone-number"
-            className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-[#556078] dark:text-[#9aa6c0]"
+            className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-[#475569] dark:text-[#9aa7bd]"
           >
             Mobile number
           </label>
@@ -104,7 +104,7 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
               aria-label="Country code"
               value={dialCode}
               onChange={(event) => setDialCode(event.target.value)}
-              className="h-12 w-[104px] shrink-0 cursor-pointer rounded-2xl border border-[#101624]/12 bg-white/80 px-3 text-[13px] font-semibold text-[#101624] outline-none transition focus:border-[#ff5a1f] focus:ring-4 focus:ring-[#ff5a1f]/15 dark:border-white/12 dark:bg-slate-900/60 dark:text-[#eef2fb]"
+              className="h-12 w-[104px] shrink-0 cursor-pointer rounded-2xl border border-[#172033]/12 bg-white/80 px-3 text-[13px] font-semibold text-[#172033] outline-none transition focus:border-[#1d4ed8] focus:ring-4 focus:ring-[#1d4ed8]/15 dark:border-white/12 dark:bg-slate-900/60 dark:text-[#e7ecf5]"
             >
               {DIAL_CODES.map((item) => (
                 <option key={item.code} value={item.code}>
@@ -121,10 +121,10 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
               placeholder="98765 43210"
               value={localNumber}
               onChange={(event) => setLocalNumber(event.target.value)}
-              className="h-12 w-full rounded-2xl border border-[#101624]/12 bg-white/80 px-4 text-[14px] text-[#101624] outline-none transition placeholder:text-[#8b95ab] focus:border-[#ff5a1f] focus:ring-4 focus:ring-[#ff5a1f]/15 dark:border-white/12 dark:bg-slate-900/60 dark:text-[#eef2fb] dark:placeholder:text-[#7c88a1]"
+              className="h-12 w-full rounded-2xl border border-[#172033]/12 bg-white/80 px-4 text-[14px] text-[#172033] outline-none transition placeholder:text-[#64748b] focus:border-[#1d4ed8] focus:ring-4 focus:ring-[#1d4ed8]/15 dark:border-white/12 dark:bg-slate-900/60 dark:text-[#e7ecf5] dark:placeholder:text-[#8494ac]"
             />
           </div>
-          <p className="mt-1.5 text-[11.5px] text-[#8b95ab] dark:text-[#7c88a1]">
+          <p className="mt-1.5 text-[11.5px] text-[#64748b] dark:text-[#8494ac]">
             We will text you a one-time verification code. Standard SMS rates apply.
           </p>
         </div>
@@ -132,7 +132,7 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
         <button
           type="submit"
           disabled={sending}
-          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#ff5a1f] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#ff5a1f] transition-all hover:bg-[#ff6a33] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {sending ? (
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/70 border-t-transparent" />
@@ -156,18 +156,18 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
         <div className="mb-1.5 flex items-center justify-between">
           <label
             htmlFor="otp-code"
-            className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#556078] dark:text-[#9aa6c0]"
+            className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#475569] dark:text-[#9aa7bd]"
           >
             Verification code
           </label>
-          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#556078] dark:text-[#9aa6c0]">
-            <ShieldCheck className="h-3 w-3 text-[#ff5a1f]" />
+          <span className="flex items-center gap-1 text-[11px] font-semibold text-[#475569] dark:text-[#9aa7bd]">
+            <ShieldCheck className="h-3 w-3 text-[#1d4ed8]" />
             {formatPhone(dialCode, localNumber)}
           </span>
         </div>
 
         <div className="relative">
-          <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b95ab]" />
+          <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
           <input
             id="otp-code"
             type="text"
@@ -177,7 +177,7 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
             placeholder="• • • • • •"
             value={code}
             onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
-            className="h-12 w-full rounded-2xl border border-[#101624]/12 bg-white/80 pl-10 pr-4 text-[16px] font-bold tracking-[0.4em] text-[#101624] outline-none transition placeholder:tracking-[0.2em] placeholder:text-[#c3ccdb] focus:border-[#ff5a1f] focus:ring-4 focus:ring-[#ff5a1f]/15 dark:border-white/12 dark:bg-slate-900/60 dark:text-[#eef2fb]"
+            className="h-12 w-full rounded-2xl border border-[#172033]/12 bg-white/80 pl-10 pr-4 text-[16px] font-bold tracking-[0.4em] text-[#172033] outline-none transition placeholder:tracking-[0.2em] placeholder:text-[#c3ccdb] focus:border-[#1d4ed8] focus:ring-4 focus:ring-[#1d4ed8]/15 dark:border-white/12 dark:bg-slate-900/60 dark:text-[#e7ecf5]"
           />
         </div>
       </div>
@@ -185,7 +185,7 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
       <button
         type="submit"
         disabled={verifying}
-        className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#ff5a1f] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#ff5a1f] transition-all hover:bg-[#ff6a33] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1d4ed8] text-[13.5px] font-bold text-white shadow-[0_16px_36px_-18px_#1d4ed8] transition-all hover:bg-[#2563eb] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {verifying ? (
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/70 border-t-transparent" />
@@ -206,7 +206,7 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
             setError(null);
             setNotice(null);
           }}
-          className="flex cursor-pointer items-center gap-1 font-semibold text-[#556078] transition hover:text-[#101624] dark:text-[#9aa6c0] dark:hover:text-[#eef2fb]"
+          className="flex cursor-pointer items-center gap-1 font-semibold text-[#475569] transition hover:text-[#172033] dark:text-[#9aa7bd] dark:hover:text-[#e7ecf5]"
         >
           <ChevronLeft className="h-3.5 w-3.5" />
           Change number
@@ -216,7 +216,7 @@ export const PhoneOtpForm: React.FC<PhoneOtpFormProps> = ({ onSendOtp, onVerifyO
           type="button"
           onClick={() => handleSend()}
           disabled={secondsLeft > 0 || sending}
-          className="cursor-pointer font-semibold text-[#ff5a1f] transition hover:text-[#e04d16] disabled:cursor-not-allowed disabled:text-[#8b95ab] dark:disabled:text-[#6c7891]"
+          className="cursor-pointer font-semibold text-[#1d4ed8] transition hover:text-[#1e40af] disabled:cursor-not-allowed disabled:text-[#64748b] dark:disabled:text-[#6c7891]"
         >
           {secondsLeft > 0 ? `Resend in ${secondsLeft}s` : 'Resend code'}
         </button>

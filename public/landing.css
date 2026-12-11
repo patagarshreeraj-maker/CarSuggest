@@ -1,20 +1,20 @@
 :root{
-  --bg:#d9dfe8;--bg2:#f3f6fa;--fg:#101624;--mut:#556078;--card:rgba(255,255,255,.68);
-  --bd:rgba(16,22,36,.14);--acc:#1d4ed8;--acc-glow:rgba(29,78,216,.25);
-  --green:#059669;--green-bg:rgba(5,150,105,.12);--amber:#d97706;--amber-bg:rgba(217,119,6,.12);
+  --bg:#f7f9fc;--bg2:#eef3fb;--fg:#172033;--mut:#475569;--card:rgba(255,255,255,.72);
+  --bd:rgba(23,32,51,.12);--acc:#1d4ed8;--on-acc:#ffffff;--acc-glow:rgba(29,78,216,.22);
+  --green:#166534;--green-bg:rgba(22,101,52,.10);--amber:#b45309;--amber-bg:rgba(244,183,64,.18);
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0a1020;--bg2:#131c31;--acc:#6b93ff;--acc-glow:rgba(107,147,255,.3);
-    --fg:#eef2fb;--mut:#9aa6c0;--card:rgba(15,23,42,.7);--bd:rgba(200,215,255,.14);
-    --green:#10b981;--green-bg:rgba(16,185,129,.16);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.16)
+    --bg:#0b1220;--bg2:#131d31;--acc:#7aa2ff;--on-acc:#0b1220;--acc-glow:rgba(122,162,255,.28);
+    --fg:#e7ecf5;--mut:#9aa7bd;--card:rgba(17,26,44,.72);--bd:rgba(200,215,255,.14);
+    --green:#4ade80;--green-bg:rgba(74,222,128,.16);--amber:#f4b740;--amber-bg:rgba(244,183,64,.16)
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0a1020;--bg2:#131c31;--acc:#6b93ff;--acc-glow:rgba(107,147,255,.3);
-  --fg:#eef2fb;--mut:#9aa6c0;--card:rgba(15,23,42,.7);--bd:rgba(200,215,255,.14);
-  --green:#10b981;--green-bg:rgba(16,185,129,.16);--amber:#fbbf24;--amber-bg:rgba(251,191,36,.16)
+  --bg:#0b1220;--bg2:#131d31;--acc:#7aa2ff;--on-acc:#0b1220;--acc-glow:rgba(122,162,255,.28);
+  --fg:#e7ecf5;--mut:#9aa7bd;--card:rgba(17,26,44,.72);--bd:rgba(200,215,255,.14);
+  --green:#4ade80;--green-bg:rgba(74,222,128,.16);--amber:#f4b740;--amber-bg:rgba(244,183,64,.16)
 }
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -27,7 +27,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;justify-content:
 .logo{font:700 1.1rem 'Unbounded',sans-serif;letter-spacing:-.03em;text-decoration:none;color:var(--fg);display:flex;align-items:center;gap:6px}
 .logo b{color:var(--acc)}
 .logo span{font-size:.68rem;padding:2px 7px;border-radius:6px;background:var(--acc-glow);color:var(--acc);font-weight:700;letter-spacing:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:.85em 1.6em;border-radius:99px;background:var(--fg);color:var(--bg);font:700 .95rem 'Hanken Grotesk',sans-serif;text-decoration:none;border:1px solid var(--fg);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:.85em 1.6em;border-radius:99px;background:var(--acc);color:var(--on-acc);font:700 .95rem 'Hanken Grotesk',sans-serif;text-decoration:none;border:1px solid var(--acc);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s}
 .btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 34px -8px var(--acc-glow)}
 .btn.g{background:transparent;color:var(--fg);border-color:var(--bd)}
 .btn.g:hover{background:var(--card);border-color:var(--acc)}
@@ -36,10 +36,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;justify-content:
 
 #hero{padding-top:clamp(108px,15vh,168px);justify-content:center;min-height:100svh}
 #hero>div{max-width:650px}
-main :is(h1,h2,h3,p,li,summary,.sub,.cue){text-shadow:0 0 14px var(--bg),0 0 30px var(--bg)}
+/* A soft halo keeps text readable over the 3D canvas. On light surfaces it
+   only washes the letters out, so it is dark-theme only. */
+main :is(h1,h2,h3,p,li,summary,.sub,.cue){text-shadow:none}
+@media (prefers-color-scheme: dark){
+  main :is(h1,h2,h3,p,li,summary,.sub,.cue){text-shadow:0 0 14px var(--bg),0 0 30px var(--bg)}
+}
+:root[data-theme="dark"] main :is(h1,h2,h3,p,li,summary,.sub,.cue){text-shadow:0 0 14px var(--bg),0 0 30px var(--bg)}
 section{min-height:100svh;padding:15vh 5vw 8vh;display:flex;flex-direction:column;justify-content:center}
 h1,h2{font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:-.04em;margin:0 0 .5em;line-height:1.04}
 h1{font-size:clamp(2.2rem,5.4vw,4.5rem)}
+h1 em{font-style:normal;color:var(--acc)}
 h2{font-size:clamp(1.8rem,4.2vw,3.4rem)}
 .ln{display:block;overflow:hidden;padding-bottom:.12em}
 .ln span{display:block;transform:translateY(115%) rotate(4deg);transform-origin:0 100%;animation:up 1.2s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}

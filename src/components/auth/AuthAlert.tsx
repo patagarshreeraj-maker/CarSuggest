@@ -14,11 +14,11 @@ const STYLES: Record<AlertVariant, { box: string; icon: React.ReactNode }> = {
     icon: <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />,
   },
   success: {
-    box: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200',
+    box: 'border-emerald-600/25 bg-emerald-600/10 text-emerald-700 dark:text-emerald-300',
     icon: <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />,
   },
   info: {
-    box: 'border-[#ff5a1f]/25 bg-[#ff5a1f]/10 text-[#b3410f] dark:text-[#ffb08c]',
+    box: 'border-[#1d4ed8]/25 bg-[#1d4ed8]/10 text-[#b3410f] dark:text-[#b9cdff]',
     icon: <Info className="mt-0.5 h-4 w-4 shrink-0" />,
   },
 };

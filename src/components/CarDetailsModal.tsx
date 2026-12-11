@@ -73,17 +73,17 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
       <div className="relative w-full max-w-4xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Modal Top Bar */}
-        <div className="p-4 sm:p-5 border-b border-[#101624]/10 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
+        <div className="p-4 sm:p-5 border-b border-[#172033]/10 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#ff5a1f]/10 border border-[#ff5a1f]/30 flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-[#ff5a1f]" />
+            <div className="w-8 h-8 rounded-full bg-[#1d4ed8]/10 border border-[#1d4ed8]/30 flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-[#ff5a1f] uppercase tracking-wider">{car.brand}</span>
+                <span className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wider">{car.brand}</span>
                 <span className="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] font-semibold">{car.bodyType}</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-extrabold text-[#101624] dark:text-[#eef2fb] font-['Unbounded',sans-serif]">{car.model}</h2>
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif]">{car.model}</h2>
             </div>
           </div>
 
@@ -100,7 +100,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
               onClick={() => onToggleCompare(car)}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-all ${
                 isCompared
-                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-600'
+                  ? 'bg-blue-500/20 border-blue-500/40 text-blue-600'
                   : 'bg-[#F8FAFC] hover:bg-slate-200 border-slate-200 text-slate-600'
               }`}
             >
@@ -135,7 +135,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
 
                 {/* Safety & ADAS Badges */}
                 <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 pointer-events-none">
-                  <span className="px-2.5 py-1 bg-black/70 backdrop-blur-md rounded-lg text-xs font-bold text-emerald-300 border border-white/10">
+                  <span className="px-2.5 py-1 bg-black/70 backdrop-blur-md rounded-lg text-xs font-bold text-blue-300 border border-white/10">
                     {car.safety.ratingStars}★ {car.safety.testingAgency} Safety
                   </span>
                   {car.safety.hasADAS && (
@@ -148,7 +148,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                 {/* Photo Counter Pill */}
                 {gallery.length > 1 && (
                   <div className="absolute top-3 right-3 px-2.5 py-1 bg-black/75 backdrop-blur-md rounded-lg text-[11px] font-semibold text-slate-100 border border-white/10 flex items-center gap-1.5">
-                    <Camera className="w-3 h-3 text-emerald-600" />
+                    <Camera className="w-3 h-3 text-blue-600" />
                     <span>{activeImageIdx + 1} / {gallery.length}</span>
                   </div>
                 )}
@@ -182,7 +182,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                       key={idx}
                       onClick={() => setActiveImageIdx(idx)}
                       className={`relative w-16 sm:w-20 h-11 sm:h-12 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
-                        activeImageIdx === idx ? 'border-emerald-400 ring-2 ring-emerald-400/20 scale-102' : 'border-slate-200 opacity-60 hover:opacity-100'
+                        activeImageIdx === idx ? 'border-blue-400 ring-2 ring-blue-400/20 scale-102' : 'border-slate-200 opacity-60 hover:opacity-100'
                       }`}
                     >
                       <img 
@@ -207,7 +207,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                 <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Manrope']">
                   ₹{car.priceMinLakh}L – ₹{car.priceMaxLakh}L
                 </div>
-                <div className="text-xs text-emerald-600 font-semibold flex items-center gap-1.5 pt-1">
+                <div className="text-xs text-blue-600 font-semibold flex items-center gap-1.5 pt-1">
                   <Calculator className="w-3.5 h-3.5" />
                   Estimated Monthly EMI from ~₹{quickTCO.monthlyEMI.toLocaleString('en-IN')}/mo
                 </div>
@@ -224,7 +224,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                 </div>
                 <div className="p-2.5 rounded-xl bg-white border border-slate-200">
                   <div className="text-[10px] text-slate-500">{isEV ? 'Certified Range' : 'ARAI Mileage'}</div>
-                  <div className="text-sm font-bold text-emerald-600 font-['Manrope']">
+                  <div className="text-sm font-bold text-blue-600 font-['Manrope']">
                     {isEV ? `${car.specs.rangeKm || 400} km` : `${car.specs.mileageKmPerLitreOrKWh} km/l`}
                   </div>
                 </div>
@@ -237,16 +237,16 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
               {/* Quick Ask AI Trigger */}
               <button
                 onClick={() => onAskAi(`${car.brand} ${car.model}`)}
-                className="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-500/20 to-teal-500/20 hover:from-emerald-500/30 hover:to-teal-500/30 border border-emerald-500/40 rounded-xl text-xs font-bold text-emerald-600 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full py-2.5 px-3 bg-gradient-to-r from-blue-500/20 to-teal-500/20 hover:from-blue-500/30 hover:to-teal-500/30 border border-blue-500/40 rounded-xl text-xs font-bold text-blue-600 flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-600" />
+                <MessageSquare className="w-4 h-4 text-blue-600" />
                 Ask DriveAI: Is this right for my family?
               </button>
             </div>
           </div>
 
           {/* Navigation Tabs */}
-          <div className="flex border-b border-[#101624]/10 dark:border-white/10 gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <div className="flex border-b border-[#172033]/10 dark:border-white/10 gap-2 overflow-x-auto pb-1 scrollbar-none">
             {[
               { id: 'overview', label: 'Overview & Pros/Cons' },
               { id: 'specs', label: 'Engine & Dimensions' },
@@ -261,7 +261,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all border-b-2 cursor-pointer ${
                   activeTab === tab.id
-                    ? 'border-[#ff5a1f] text-[#ff5a1f] bg-[#ff5a1f]/5 font-bold'
+                    ? 'border-[#1d4ed8] text-[#1d4ed8] bg-[#1d4ed8]/5 font-bold'
                     : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
                 }`}
               >
@@ -279,14 +279,14 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Pros */}
-                <div className="p-4 rounded-2xl bg-slate-50 border border-emerald-500/20 space-y-2">
-                  <h4 className="text-xs font-bold text-emerald-600 uppercase tracking-wider flex items-center gap-1.5">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-blue-500/20 space-y-2">
+                  <h4 className="text-xs font-bold text-blue-600 uppercase tracking-wider flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" /> Strongest Advantages
                   </h4>
                   <ul className="text-xs text-slate-800 space-y-1.5">
                     {car.pros.map((pro, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="text-emerald-600 font-bold">•</span>
+                        <span className="text-blue-600 font-bold">•</span>
                         <span>{pro}</span>
                       </li>
                     ))}
@@ -312,13 +312,13 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
               {/* Best Suited For Profile */}
               <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-2">
                 <h4 className="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-                  <Users className="w-4 h-4 text-emerald-600" /> Ideal Target Buyer Profile
+                  <Users className="w-4 h-4 text-blue-600" /> Ideal Target Buyer Profile
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {car.bestSuitedFor.map((item, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 text-xs font-medium rounded-lg"
+                      className="px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-600 text-xs font-medium rounded-lg"
                     >
                       ✓ {item}
                     </span>
@@ -333,7 +333,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
-                  <h4 className="text-xs font-bold text-emerald-600 uppercase">Engine & Powertrain</h4>
+                  <h4 className="text-xs font-bold text-blue-600 uppercase">Engine & Powertrain</h4>
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between py-1 border-b border-slate-200">
                       <span className="text-slate-500">Engine / Motor</span>
@@ -359,7 +359,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-2.5">
-                  <h4 className="text-xs font-bold text-emerald-600 uppercase">Capacity & Dimensions</h4>
+                  <h4 className="text-xs font-bold text-blue-600 uppercase">Capacity & Dimensions</h4>
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between py-1 border-b border-slate-200">
                       <span className="text-slate-500">Seating Capacity</span>
@@ -393,10 +393,10 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
           {/* TAB 3: Safety & ADAS */}
           {activeTab === 'safety' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-white border border-emerald-500/20 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-white border border-blue-500/20 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                    <ShieldCheck className="w-7 h-7 text-emerald-600" />
+                  <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                    <ShieldCheck className="w-7 h-7 text-blue-600" />
                   </div>
                   <div>
                     <div className="text-sm font-bold text-slate-900">
@@ -405,7 +405,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                     <div className="text-xs text-slate-500">Tested by {car.safety.testingAgency || car.safety.crashTestAgency || 'BNCAP'} (Adult & Child Occupant Safety)</div>
                   </div>
                 </div>
-                <div className="text-emerald-600 font-extrabold text-2xl font-['Manrope']">
+                <div className="text-blue-600 font-extrabold text-2xl font-['Manrope']">
                   {car.safety.ratingStars || car.safety.globalNcapStars || 5} / 5 ★
                 </div>
               </div>
@@ -415,7 +415,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {(car.safety.keySafetyFeatures || ['6 Airbags Standard', 'Electronic Stability Program (ESP)', 'Hill Hold Assist', 'ISOFIX Child Seat Anchors', 'ABS with EBD']).map((feat, idx) => (
                     <div key={idx} className="flex items-center gap-2 text-xs text-slate-800 p-2 rounded-lg bg-white">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -433,12 +433,12 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
 
               <div className="space-y-2.5">
                 {car.variants.map((v, idx) => (
-                  <div key={idx} className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-500/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div key={idx} className="p-3.5 rounded-2xl bg-white border border-slate-200 hover:border-blue-500/30 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-slate-900 font-['Manrope']">{v.name}</span>
                         <span className="px-2 py-0.2 rounded bg-slate-800 text-[10px] text-slate-600">{v.fuel}</span>
-                        <span className="px-2 py-0.2 rounded bg-emerald-500/10 text-emerald-600 text-[10px]">{v.transmission}</span>
+                        <span className="px-2 py-0.2 rounded bg-blue-500/10 text-blue-600 text-[10px]">{v.transmission}</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5 mt-1.5">
                         {v.keyFeatures.map((feat, i) => (
@@ -450,7 +450,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                     </div>
 
                     <div className="text-right shrink-0">
-                      <div className="text-base font-extrabold text-emerald-600 font-['Manrope']">
+                      <div className="text-base font-extrabold text-blue-600 font-['Manrope']">
                         ₹{v.priceLakh.toFixed(2)} Lakhs
                       </div>
                       <div className="text-[10px] text-slate-500">Ex-Showroom</div>
@@ -488,7 +488,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-3 rounded-xl bg-white border border-slate-200 text-center">
                   <div className="text-[10px] text-slate-500">Est. Monthly EMI</div>
-                  <div className="text-base font-bold text-emerald-600 font-['Manrope']">₹{quickTCO.monthlyEMI.toLocaleString('en-IN')}</div>
+                  <div className="text-base font-bold text-blue-600 font-['Manrope']">₹{quickTCO.monthlyEMI.toLocaleString('en-IN')}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-white border border-slate-200 text-center">
                   <div className="text-[10px] text-slate-500">Monthly Fuel / Power</div>
@@ -514,7 +514,7 @@ export const CarDetailsModal: React.FC<CarDetailsModalProps> = ({
                     onClose();
                     onOpenFullOwnership(car);
                   }}
-                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs rounded-xl shadow-md cursor-pointer shrink-0"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer shrink-0"
                 >
                   Open 5-Yr TCO Studio &rarr;
                 </button>

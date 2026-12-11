@@ -37,7 +37,7 @@ export const CarImage: React.FC<CarImageProps> = ({
     
     if (type.includes('sedan')) {
       return (
-        <svg viewBox="0 0 240 100" className="w-4/5 h-auto text-emerald-600/80 opacity-90 drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 240 100" className="w-4/5 h-auto text-blue-600/80 opacity-90 drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           {/* Sedan Silhouette */}
           <path d="M 20 70 L 45 70 M 75 70 L 165 70 M 195 70 L 225 70" />
           <path d="M 20 70 C 20 62, 35 58, 50 56 L 80 54 L 110 32 L 160 32 L 185 54 L 215 56 C 225 58, 228 64, 225 70" />
@@ -54,7 +54,7 @@ export const CarImage: React.FC<CarImageProps> = ({
 
     if (type.includes('hatchback')) {
       return (
-        <svg viewBox="0 0 240 100" className="w-4/5 h-auto text-emerald-600/80 opacity-90 drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 240 100" className="w-4/5 h-auto text-blue-600/80 opacity-90 drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           {/* Hatchback Silhouette */}
           <path d="M 25 70 L 45 70 M 75 70 L 165 70 M 195 70 L 220 70" />
           <path d="M 25 70 C 25 62, 38 58, 55 56 L 80 54 L 105 34 L 175 34 L 195 50 L 215 58 C 222 62, 222 66, 220 70" />
@@ -71,7 +71,7 @@ export const CarImage: React.FC<CarImageProps> = ({
 
     if (type.includes('mpv')) {
       return (
-        <svg viewBox="0 0 240 100" className="w-4/5 h-auto text-emerald-600/80 opacity-90 drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 240 100" className="w-4/5 h-auto text-blue-600/80 opacity-90 drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           {/* MPV Silhouette */}
           <path d="M 20 70 L 45 70 M 75 70 L 165 70 M 195 70 L 225 70" />
           <path d="M 20 70 C 20 60, 32 55, 50 52 L 80 44 L 105 28 L 190 28 L 210 50 L 225 60 C 228 65, 228 68, 225 70" />
@@ -89,7 +89,7 @@ export const CarImage: React.FC<CarImageProps> = ({
 
     // Default SUV Silhouette
     return (
-      <svg viewBox="0 0 240 100" className="w-4/5 h-auto text-emerald-600/80 opacity-90 drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 240 100" className="w-4/5 h-auto text-blue-600/80 opacity-90 drop-shadow-md" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         {/* SUV Silhouette */}
         <path d="M 15 72 L 45 72 M 75 72 L 165 72 M 195 72 L 225 72" />
         <path d="M 15 72 C 15 60, 30 52, 50 50 L 78 46 L 100 28 L 180 28 L 205 48 L 225 54 C 228 60, 228 66, 225 72" />
@@ -112,7 +112,7 @@ export const CarImage: React.FC<CarImageProps> = ({
       onClick={onClick}
     >
       {/* Background container */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#151923] via-[#0E121A] to-[#0A0D14]" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#151923] via-[#0b1220] to-[#0A0D14]" />
 
       {/* Main Image if available and not errored */}
       {src && !hasError ? (
@@ -135,10 +135,10 @@ export const CarImage: React.FC<CarImageProps> = ({
 
       {/* Accurate Branded Vehicle Silhouette Fallback when image is missing or failed */}
       {(!src || hasError || !isLoaded) && (
-        <div className={`absolute inset-0 flex flex-col items-center justify-between p-4 bg-gradient-to-b from-[#141A26] via-[#0E121A] to-[#090C12] ${hasError || !src ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
+        <div className={`absolute inset-0 flex flex-col items-center justify-between p-4 bg-gradient-to-b from-[#141A26] via-[#0b1220] to-[#090C12] ${hasError || !src ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}>
           {/* Top Model Badge */}
           <div className="w-full flex items-center justify-between">
-            <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold text-emerald-600 flex items-center gap-1 tracking-wide">
+            <span className="px-2 py-0.5 rounded-md bg-emerald-600/15 border border-emerald-600/30 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1 tracking-wide">
               {brand || 'Official Model'}
             </span>
             <span className="text-[10px] font-medium text-slate-500 uppercase tracking-wider bg-slate-50 px-2 py-0.5 rounded border border-slate-200">

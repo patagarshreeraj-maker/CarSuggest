@@ -3,8 +3,8 @@ export type Theme = 'light' | 'dark';
 const THEME_KEY = 'carsuggest_theme';
 
 export const PAGE_BACKGROUND: Record<Theme, string> = {
-  light: '#e8edf4',
-  dark: '#0a1020',
+  light: '#f7f9fc',
+  dark: '#0b1220',
 };
 
 export function getInitialTheme(): Theme {

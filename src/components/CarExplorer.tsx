@@ -344,15 +344,15 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ff5a1f]/10 text-[#ff5a1f] border border-[#ff5a1f]/20">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1d4ed8]/10 text-[#1d4ed8] border border-[#1d4ed8]/20">
               {cars.length} Verified Cars
             </span>
-            <span className="text-xs text-[#556078] dark:text-[#9aa6c0]">• Indian Market 2025-2026</span>
+            <span className="text-xs text-[#475569] dark:text-[#9aa7bd]">• Indian Market 2025-2026</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#101624] dark:text-[#eef2fb] font-['Unbounded',sans-serif] mt-1 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#172033] dark:text-[#e7ecf5] font-['Unbounded',sans-serif] mt-1 tracking-tight">
             Explore All Vehicles
           </h2>
-          <p className="text-xs text-[#556078] dark:text-[#9aa6c0] mt-0.5">
+          <p className="text-xs text-[#475569] dark:text-[#9aa7bd] mt-0.5">
             Filter by fuel type, crash test safety rating, budget, seating, and compare real specs side-by-side.
           </p>
         </div>
@@ -366,7 +366,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search Tata, Creta, Hybrid, SUV..."
-              className="w-full bg-white dark:bg-slate-900 border border-[#101624]/15 dark:border-white/15 rounded-full pl-9 pr-8 py-2 text-xs text-[#101624] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#ff5a1f] transition-colors"
+              className="w-full bg-white dark:bg-slate-900 border border-[#172033]/15 dark:border-white/15 rounded-full pl-9 pr-8 py-2 text-xs text-[#172033] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#1d4ed8] transition-colors"
             />
             {searchTerm && (
               <button
@@ -380,9 +380,9 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
 
           <button
             onClick={onOpenFinder}
-            className="flex items-center gap-1.5 px-4 py-2 bg-[#101624] dark:bg-[#eef2fb] hover:bg-black dark:hover:bg-white text-white dark:text-[#101624] font-bold text-xs rounded-full transition-all cursor-pointer shrink-0 shadow-sm hover:shadow-[0_8px_20px_-4px_#ff5a1f]"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[#172033] dark:bg-[#e7ecf5] hover:bg-black dark:hover:bg-white text-white dark:text-[#172033] font-bold text-xs rounded-full transition-all cursor-pointer shrink-0 shadow-sm hover:shadow-[0_8px_20px_-4px_#1d4ed8]"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#ff5a1f]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#1d4ed8]" />
             <span className="hidden sm:inline">AI Match Finder</span>
           </button>
         </div>
@@ -394,11 +394,11 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
           onClick={() => handlePresetSelect('all')}
           className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
             activePreset === 'all' && activeFiltersCount === 0
-              ? 'bg-[#101624] text-white dark:bg-white dark:text-[#101624] shadow-sm font-bold'
-              : 'bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-white border border-[#101624]/10 dark:border-white/10'
+              ? 'bg-[#172033] text-white dark:bg-white dark:text-[#172033] shadow-sm font-bold'
+              : 'bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-white border border-[#172033]/10 dark:border-white/10'
           }`}
         >
-          <CarIcon className="w-3.5 h-3.5 text-[#ff5a1f]" />
+          <CarIcon className="w-3.5 h-3.5 text-[#1d4ed8]" />
           <span>All Cars ({cars.length})</span>
         </button>
 
@@ -432,11 +432,11 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
           onClick={() => handlePresetSelect('hybrid')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
             activePreset === 'hybrid' || selectedFuel === 'Strong Hybrid'
-              ? 'bg-emerald-500 text-black shadow-md font-bold'
+              ? 'bg-blue-600 text-white shadow-md font-bold'
               : 'bg-white text-slate-600 hover:bg-[#F8FAFC] border border-slate-200'
           }`}
         >
-          <BatteryCharging className="w-3.5 h-3.5 text-emerald-600" />
+          <BatteryCharging className="w-3.5 h-3.5 text-blue-600" />
           <span>Strong Hybrids</span>
         </button>
 
@@ -444,11 +444,11 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
           onClick={() => handlePresetSelect('safety')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
             activePreset === 'safety' || only5StarSafety
-              ? 'bg-emerald-500 text-black shadow-md font-bold'
+              ? 'bg-blue-600 text-white shadow-md font-bold'
               : 'bg-white text-slate-600 hover:bg-[#F8FAFC] border border-slate-200'
           }`}
         >
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
           <span>5-Star Safety Kings</span>
         </button>
 
@@ -480,7 +480,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
           onClick={() => handlePresetSelect('budget')}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
             activePreset === 'budget' || (maxPrice <= 12 && maxPrice > 0)
-              ? 'bg-emerald-500 text-black shadow-md font-bold'
+              ? 'bg-blue-600 text-white shadow-md font-bold'
               : 'bg-white text-slate-600 hover:bg-[#F8FAFC] border border-slate-200'
           }`}
         >
@@ -519,7 +519,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-emerald-500 text-black shadow-sm font-bold scale-102'
+                        ? 'bg-blue-600 text-white shadow-sm font-bold scale-102'
                         : 'bg-white text-slate-600 hover:bg-[#F8FAFC] border border-slate-200'
                     }`}
                   >
@@ -567,7 +567,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
               {selectedBrand !== 'All' && (
                 <button 
                   onClick={() => setSelectedBrand('All')} 
-                  className="text-[11px] text-emerald-600 hover:underline"
+                  className="text-[11px] text-blue-600 hover:underline"
                 >
                   Clear
                 </button>
@@ -579,7 +579,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
                 setSelectedBrand(e.target.value);
                 setActivePreset('');
               }}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500/50 cursor-pointer"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500/50 cursor-pointer"
             >
               {brands.map((brand) => (
                 <option key={brand} value={brand} className="bg-white text-slate-900">
@@ -593,7 +593,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
           <div className="space-y-1">
             <div className="flex justify-between text-xs">
               <span className="text-slate-500 font-medium">Max Budget:</span>
-              <span className="font-bold text-emerald-600 font-['Manrope']">
+              <span className="font-bold text-blue-600 font-['Manrope']">
                 {maxPrice >= MAX_PRICE_CAP ? `Any (Up to ₹${MAX_PRICE_CAP}L)` : `Up to ₹${maxPrice} Lakhs`}
               </span>
             </div>
@@ -607,7 +607,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
                 setMaxPrice(Number(e.target.value));
                 setActivePreset('');
               }}
-              className="w-full accent-emerald-400 bg-slate-800 rounded-lg cursor-pointer h-1.5"
+              className="w-full accent-blue-500 bg-slate-800 rounded-lg cursor-pointer h-1.5"
             />
             <div className="flex justify-between text-[10px] text-slate-500">
               <span>₹6L</span>
@@ -634,7 +634,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
                   }}
                   className={`flex-1 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     selectedSeating === seat.value
-                      ? 'bg-emerald-500/20 text-emerald-600 border border-emerald-500/40 font-bold'
+                      ? 'bg-blue-500/20 text-blue-600 border border-blue-500/40 font-bold'
                       : 'bg-white text-slate-500 hover:text-slate-800 border border-slate-200'
                   }`}
                 >
@@ -650,7 +650,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500/50 cursor-pointer"
+              className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-blue-500/50 cursor-pointer"
             >
               <option value="match" className="bg-white">✨ Best AI Match</option>
               <option value="price-asc" className="bg-white">💰 Price: Low to High</option>
@@ -667,7 +667,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
         <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold text-slate-500 mr-1 flex items-center gap-1">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-600" /> Must-Haves:
+              <SlidersHorizontal className="w-3.5 h-3.5 text-blue-600" /> Must-Haves:
             </span>
 
             {/* 5-Star Safety */}
@@ -675,13 +675,13 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
               onClick={() => setOnly5StarSafety(!only5StarSafety)}
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 only5StarSafety
-                  ? 'bg-emerald-500/20 text-emerald-600 border border-emerald-500/50'
+                  ? 'bg-blue-500/20 text-blue-600 border border-blue-500/50'
                   : 'bg-white text-slate-500 hover:text-slate-800 border border-slate-200'
               }`}
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
               <span>5★ Safety</span>
-              {only5StarSafety && <Check className="w-3 h-3 text-emerald-600" />}
+              {only5StarSafety && <Check className="w-3 h-3 text-blue-600" />}
             </button>
 
             {/* Level 2 ADAS */}
@@ -747,7 +747,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 viewMode === 'grid'
-                  ? 'bg-emerald-500 text-black shadow-sm'
+                  ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
               title="Grid View"
@@ -759,7 +759,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
               onClick={() => setViewMode('list')}
               className={`p-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 viewMode === 'list'
-                  ? 'bg-emerald-500 text-black shadow-sm'
+                  ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
               title="Detailed Table View"
@@ -780,12 +780,12 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
           {filteredCars.length > 0 && (
             <>
               <span>•</span>
-              <span>Avg. Price: <strong className="text-emerald-600">₹{avgSelectionPrice} L</strong></span>
+              <span>Avg. Price: <strong className="text-blue-600">₹{avgSelectionPrice} L</strong></span>
             </>
           )}
 
           {activeFiltersCount > 0 && (
-            <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-600 rounded-full font-semibold border border-emerald-500/20">
+            <span className="px-2 py-0.5 bg-blue-500/10 text-blue-600 rounded-full font-semibold border border-blue-500/20">
               {activeFiltersCount} active filter{activeFiltersCount > 1 ? 's' : ''}
             </span>
           )}
@@ -794,7 +794,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
         {activeFiltersCount > 0 && (
           <button
             onClick={resetFilters}
-            className="flex items-center gap-1.5 text-xs text-emerald-600 hover:text-emerald-600 font-semibold cursor-pointer transition-colors"
+            className="flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-600 font-semibold cursor-pointer transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset All Filters</span>
@@ -806,7 +806,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
       {filteredCars.length === 0 ? (
         <div className="p-12 text-center bg-white border border-slate-200 rounded-3xl space-y-4 max-w-lg mx-auto">
           <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center mx-auto text-slate-500">
-            <Filter className="w-7 h-7 text-emerald-600" />
+            <Filter className="w-7 h-7 text-blue-600" />
           </div>
           <h3 className="text-lg font-bold text-slate-900 font-['Manrope']">No matching vehicles found</h3>
           <p className="text-xs text-slate-500 leading-relaxed">
@@ -815,7 +815,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
           <div className="pt-2 flex justify-center gap-3">
             <button
               onClick={resetFilters}
-              className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer"
             >
               Reset All Filters
             </button>
@@ -823,7 +823,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
               onClick={onOpenFinder}
               className="px-4 py-2 bg-slate-100 hover:bg-white/20 text-slate-900 font-medium text-xs rounded-xl transition-all cursor-pointer flex items-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
               Ask AI Finder
             </button>
           </div>
@@ -887,7 +887,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
                             />
                           </div>
                           <div>
-                            <div className="font-bold text-slate-900 text-sm group-hover:text-emerald-600 transition-colors font-['Manrope']">
+                            <div className="font-bold text-slate-900 text-sm group-hover:text-blue-600 transition-colors font-['Manrope']">
                               {car.brand} {car.model}
                             </div>
                             <div className="text-[11px] text-slate-500 flex items-center gap-1.5">
@@ -904,7 +904,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
 
                       {/* Price */}
                       <td className="py-3 px-3">
-                        <div className="font-extrabold text-emerald-600 font-['Manrope'] text-xs">
+                        <div className="font-extrabold text-blue-600 font-['Manrope'] text-xs">
                           ₹{car.priceMinLakh.toFixed(2)} – ₹{car.priceMaxLakh.toFixed(2)} L
                         </div>
                         <div className="text-[10px] text-slate-500">Ex-Showroom</div>
@@ -920,7 +920,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
                                 fuel === 'Electric' 
                                   ? 'bg-cyan-500/20 text-cyan-600 border border-cyan-500/30'
                                   : fuel === 'Strong Hybrid'
-                                  ? 'bg-emerald-500/20 text-emerald-600 border border-emerald-500/30'
+                                  ? 'bg-blue-500/20 text-blue-600 border border-blue-500/30'
                                   : 'bg-slate-50 text-slate-600'
                               }`}
                             >
@@ -943,7 +943,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
                             </>
                           ) : (
                             <>
-                              <Fuel className="w-3 h-3 text-emerald-600" />
+                              <Fuel className="w-3 h-3 text-blue-600" />
                               <span>{car.specs.mileageKmPerLitreOrKWh} km/l</span>
                             </>
                           )}
@@ -965,8 +965,8 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
 
                       {/* Safety */}
                       <td className="py-3 px-3">
-                        <div className="flex items-center gap-1 font-bold text-emerald-600">
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                        <div className="flex items-center gap-1 font-bold text-blue-600">
+                          <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
                           <span>{car.safety.ratingStars}★ {car.safety.testingAgency}</span>
                         </div>
                         <div className="text-[10px] text-slate-500">
@@ -1003,7 +1003,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
                             onClick={() => onToggleCompare(car)}
                             className={`p-2 rounded-xl transition-all cursor-pointer ${
                               isComp
-                                ? 'bg-emerald-500/20 text-emerald-600 border border-emerald-500/30'
+                                ? 'bg-blue-500/20 text-blue-600 border border-blue-500/30'
                                 : 'bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-900'
                             }`}
                             title={isComp ? 'Remove from Compare' : 'Add to Compare'}
@@ -1013,7 +1013,7 @@ export const CarExplorer: React.FC<CarExplorerProps> = ({
 
                           <button
                             onClick={() => onViewDetails(car)}
-                            className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-black font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all flex items-center gap-1 cursor-pointer"
                           >
                             <span>Specs</span>
                             <ChevronRight className="w-3 h-3" />

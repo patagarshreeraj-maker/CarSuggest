@@ -50,11 +50,11 @@ export default function App() {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
-      document.body.style.background = '#0a1020';
+      document.body.style.background = '#0b1220';
       localStorage.setItem('carsuggest_theme', 'dark');
     } else {
       root.classList.remove('dark');
-      document.body.style.background = '#e8edf4';
+      document.body.style.background = '#f7f9fc';
       localStorage.setItem('carsuggest_theme', 'light');
     }
   }, [isDark]);
@@ -446,7 +446,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#e8edf4] dark:bg-[#0a1020] text-[#101624] dark:text-[#eef2fb] flex flex-col font-['Hanken_Grotesk',system-ui,sans-serif] selection:bg-[#ff5a1f]/20 selection:text-[#ff5a1f]">
+    <div className="min-h-screen bg-[#f7f9fc] dark:bg-[#0b1220] text-[#172033] dark:text-[#e7ecf5] flex flex-col font-['Hanken_Grotesk',system-ui,sans-serif] selection:bg-[#1d4ed8]/20 selection:text-[#1d4ed8]">
       {/* Top Main Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -508,7 +508,7 @@ export default function App() {
               />
             ) : (
               <div className="py-20 text-center space-y-4 max-w-md mx-auto px-4">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-600">
+                <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center mx-auto text-blue-600">
                   <Sparkles className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 font-['Manrope']">No Recommendations Yet</h3>
@@ -517,7 +517,7 @@ export default function App() {
                 </p>
                 <button
                   onClick={() => setIsFinderOpen(true)}
-                  className="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs rounded-xl shadow-lg shadow-emerald-500/25 cursor-pointer"
+                  className="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/25 cursor-pointer"
                 >
                   Start AI Car Finder
                 </button>
@@ -582,19 +582,19 @@ export default function App() {
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#101624]/10 dark:border-white/10 bg-[#e8edf4]/90 dark:bg-[#0a1020]/90 py-8 text-xs text-[#556078] dark:text-[#9aa6c0] mt-auto">
+      <footer className="border-t border-[#172033]/10 dark:border-white/10 bg-[#f7f9fc]/90 dark:bg-[#0b1220]/90 py-8 text-xs text-[#475569] dark:text-[#9aa7bd] mt-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded-full bg-[#101624] dark:bg-white flex items-center justify-center font-bold text-white dark:text-[#101624] text-[10px]">
-              <span className="text-[#ff5a1f]">C</span>
+            <div className="w-6 h-6 rounded-full bg-[#172033] dark:bg-white flex items-center justify-center font-bold text-white dark:text-[#172033] text-[10px]">
+              <span className="text-[#1d4ed8]">C</span>
             </div>
-            <span className="font-['Unbounded',sans-serif] font-bold text-[#101624] dark:text-[#eef2fb]">
-              Car<b className="text-[#ff5a1f]">Suggest</b>
+            <span className="font-['Unbounded',sans-serif] font-bold text-[#172033] dark:text-[#e7ecf5]">
+              Car<b className="text-[#1d4ed8]">Suggest</b>
             </span>
             <span>— The right car for Indian roads</span>
           </div>
 
-          <div className="flex items-center gap-4 text-[#556078] dark:text-[#9aa6c0]">
+          <div className="flex items-center gap-4 text-[#475569] dark:text-[#9aa7bd]">
             <span>Verified Indian Market Specs (2025-2026)</span>
             <span>•</span>
             <span>Bharat NCAP & ARAI Standards</span>
@@ -607,9 +607,9 @@ export default function App() {
         <button
           id="floating-ai-chat-btn"
           onClick={() => setIsChatOpen(true)}
-          className="fixed bottom-6 right-6 z-40 px-5 py-3 rounded-full bg-[#101624] dark:bg-[#eef2fb] hover:bg-black dark:hover:bg-white text-white dark:text-[#101624] font-bold text-xs shadow-2xl hover:shadow-[0_12px_32px_-6px_#ff5a1f] hover:scale-105 transition-all flex items-center gap-2 cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 px-5 py-3 rounded-full bg-[#172033] dark:bg-[#e7ecf5] hover:bg-black dark:hover:bg-white text-white dark:text-[#172033] font-bold text-xs shadow-2xl hover:shadow-[0_12px_32px_-6px_#1d4ed8] hover:scale-105 transition-all flex items-center gap-2 cursor-pointer"
         >
-          <Sparkles className="w-4 h-4 text-[#ff5a1f]" />
+          <Sparkles className="w-4 h-4 text-[#1d4ed8]" />
           <span>Ask CarSuggest AI</span>
         </button>
       )}

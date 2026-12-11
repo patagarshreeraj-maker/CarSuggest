@@ -14,8 +14,8 @@ import { CheckoutPage } from './pages/CheckoutPage';
 const App = lazy(() => import('./App'));
 
 const AppFallback: React.FC = () => (
-  <div className="flex min-h-screen items-center justify-center bg-[#e8edf4] dark:bg-[#0a1020]">
-    <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#ff5a1f]/25 border-t-[#ff5a1f]" />
+  <div className="flex min-h-screen items-center justify-center bg-[#f7f9fc] dark:bg-[#0b1220]">
+    <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#1d4ed8]/25 border-t-[#1d4ed8]" />
   </div>
 );
 
